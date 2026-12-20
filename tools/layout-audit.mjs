@@ -18,7 +18,7 @@ check('內文分散對齊 justify', /text-align:justify/.test(html));
 check('觸控目標 ≥46px（分頁/晶片）', /min-height:46px/.test(html));
 check('手寫畫布 touch-action:none', /touch-action:none/.test(html));
 check('PWA manifest 連結', /rel="manifest"/.test(html));
-check('PWA icons 192/512 檔案存在', existsSync(join(root,'icons/icon-192.png')) && existsSync(join(root,'icons/icon-512.png')));
+check('PWA icons 192/512 檔案存在', existsSync(join(root,'icon-192.png')) && existsSync(join(root,'icon-512.png')));
 const sections = (html.match(/<section/g)||[]).length, closes = (html.match(/<\/section>/g)||[]).length;
 check(`section 開閉成對（${sections}/${closes}）`, sections === closes);
 console.log(fail ? `\n版面稽核：${fail} 項未通過` : '\n版面稽核：全數通過（靜態）');
