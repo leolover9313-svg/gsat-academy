@@ -1,0 +1,39 @@
+rules_version = '2';
+// 致知學堂 Firestore 規則（與菜鳥私塾分開專案）
+// 原則：學員只能讀寫自己資料；邀請碼清單只有管理員能 list；
+// 家長只看統計彙總，不看私人筆記／手寫／草稿。
+// 上線前把 ADMIN_EMAILS 換成掌門人信箱，並在 Firebase 主控台發布。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email in [
+        'REPLACE_WITH_ADMIN_EMAIL@example.com'
+      ];
+    }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // 學員個人資料：進度、錯題、筆記、手寫、草稿
+    match /users/{uid}/{document=**} {
+      allow read, write: if isOwner(uid) || isAdmin();
+    }
+    // 每日彙總統計（不含個人內容）：登入者可寫入自己的彙總、只管理員讀全站
+    match /analytics_daily/{day} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if signedIn();
+      allow delete: if isAdmin();
+    }
+    // 邀請碼：學員只能 get 單一碼驗證，不能 list 全部
+    match /inviteCodes/{code} {
+      allow get: if signedIn();
+      allow list, create, update, delete: if isAdmin();
+    }
+    // 公告：登入可讀，管理員可寫
+    match /announcements/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,1696 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>致知學堂・學測備考</title>
+<meta name="theme-color" content="#1b2a41">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="免費學測學習 APP：國文、英文、數學A／B、自然、社會課堂筆記、刷題、手寫演算、整卷模考、級分估算與國寫／英文作文練習。">
+<style>
+:root{--ink:#1b2a41;--ink2:#243650;--paper:#f6f2ea;--card:#fffdf8;--gold:#a98a5b;--gold2:#c9b083;--teal:#24565a;--muted:#68707d;--line:#e0d8c8;--soft:#efe9dc}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 96px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 2px 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand b{font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;letter-spacing:.22em}
+.brand span{color:var(--muted);font-size:13px;letter-spacing:.3em}
+.topmeta{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
+.topmeta b{color:var(--ink)}
+.hero{margin-top:18px;background:linear-gradient(150deg,var(--ink) 0%,var(--ink2) 72%,#2e425f 100%);color:#f3eee2;border-radius:6px;padding:34px 34px 28px;box-shadow:0 14px 34px #1b2a4126;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:10px;border:1px solid #c9b08355;border-radius:3px;pointer-events:none}
+.hero .kicker{color:var(--gold2);letter-spacing:.42em;font-size:12px;font-weight:700}
+.hero h1{margin:10px 0 8px;font-size:clamp(30px,5.4vw,48px);font-weight:600;letter-spacing:.06em;line-height:1.3}
+.hero p{max-width:640px;color:#d8dee9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff2b;margin-top:26px;position:relative}
+.stat{background:#ffffff0f;padding:16px 10px;text-align:center}
+.stat b{display:block;font-family:"Noto Serif TC",serif;font-size:26px;font-weight:600;color:#fff}
+.stat span{font-size:12.5px;color:#b9c3d4}
+nav.tabs{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:16px 0;position:sticky;top:8px;z-index:20;background:#fffdf8ee;backdrop-filter:blur(8px);padding:6px;border:1px solid var(--line);border-radius:6px}
+nav.tabs button{border:1px solid transparent;border-radius:4px;padding:11px 2px;background:transparent;color:var(--ink2);font-weight:700;min-height:46px;letter-spacing:.06em}
+nav.tabs button:hover{background:var(--soft)}
+nav.tabs button.on{background:var(--ink);color:#f3eee2}
+section{display:none}.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;margin:14px 0;box-shadow:0 4px 16px #1b2a410a}
+.card h2{margin:0 0 6px;font-size:22px;letter-spacing:.08em;font-weight:600}
+.card h2:before{content:"";display:inline-block;width:22px;height:2px;background:var(--gold);vertical-align:middle;margin-right:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini{background:#fbf8f1;border:1px solid var(--line);border-radius:6px;padding:18px}
+.mini h3{margin:0 0 6px;font-size:17px;letter-spacing:.05em}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{flex:1 1 22%;border:1px solid #cbbfa5;background:#fff;color:var(--ink2);border-radius:4px;padding:11px 6px;font-weight:700;min-height:46px}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#f3eee2}
+details{border-bottom:1px solid var(--line);padding:14px 2px}
+details:last-child{border-bottom:0}
+summary{font-weight:700;cursor:pointer;letter-spacing:.03em}
+details p,details li{line-height:1.85}
+.formula{font-family:Georgia,"Times New Roman",serif;background:#f8f3e7;border:1px solid var(--line);border-left:3px solid var(--gold);padding:12px;text-align:center;font-size:18px;margin:12px 0}
+.q{font-size:19px;line-height:1.85;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.opts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px;line-height:1.6;min-height:52px}
+.opts button:hover{border-color:var(--gold)}
+.opts button.right{border-color:#2e7d5b;background:#eef6f1}.opts button.selected{border-color:var(--ink);background:#e9e2d2;box-shadow:inset 0 0 0 1px var(--ink)}
+.opts button.wrong{border-color:#b23a3a;background:#faf0ef}
+.primary{background:var(--ink);color:#f3eee2;border:1px solid var(--ink);border-radius:4px;padding:12px 20px;font-weight:700;letter-spacing:.08em;min-height:48px}
+.primary:hover{background:var(--ink2)}
+.ghost{background:#fff;color:var(--ink);border:1px solid #cbbfa5;border-radius:4px;padding:11px 18px;font-weight:700;min-height:48px}
+.progress{height:6px;background:#e7e0d0;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:0;transition:.3s}
+input{width:100%;padding:13px;border:1px solid #cbbfa5;border-radius:4px;font:inherit;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1}
+.tag{display:inline-block;border:1px solid var(--gold2);color:#7d653c;border-radius:3px;padding:2px 9px;font-size:12px;font-weight:700;letter-spacing:.1em}
+.trackbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px}
+.trackbar b{letter-spacing:.12em}.trackbar .chips{flex:1;margin:0;min-width:240px}.trackbar p{flex:2 1 320px;margin:0}
+footer{text-align:center;color:var(--muted);padding:28px 12px;line-height:1.9;font-size:13.5px}
+/* 手寫演算 */
+.write-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.write-tools .group{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
+.write-tools button{flex:1 1 auto;border:1px solid #cbbfa5;background:#fff;color:var(--ink2);border-radius:4px;padding:10px 12px;font-weight:700;min-height:46px;white-space:nowrap}
+.write-tools button.on{background:var(--ink);border-color:var(--ink);color:#f3eee2}
+.swatch{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:6px;border:1px solid #0003}
+.canvas-wrap{border:1px solid #cbbfa5;border-radius:6px;background-color:#fffef9;overflow:hidden;box-shadow:inset 0 0 0 1px #fff}
+.canvas-wrap.grid-bg{background-image:linear-gradient(#e8e2d2 1px,transparent 1px),linear-gradient(90deg,#e8e2d2 1px,transparent 1px);background-size:28px 28px}
+.canvas-wrap.line-bg{background-image:linear-gradient(#e8e2d2 1px,transparent 1px);background-size:100% 36px}
+#pad{display:block;width:100%;height:min(68vh,640px);min-height:380px;touch-action:none;cursor:crosshair}
+.write-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:10px}
+.context-note{display:none;border-left:3px solid var(--gold);background:#f8f3e7;padding:10px 14px;margin:12px 0}
+
+textarea,select{width:100%;padding:13px;border:1px solid #cbbfa5;border-radius:4px;font:inherit;background:#fff;line-height:1.75}
+textarea{min-height:150px;resize:vertical}.essay-box{min-height:340px}
+label.field{display:block;font-weight:700;margin:14px 0 6px}
+.exam-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.exam-timer{font-family:"Noto Serif TC",serif;font-size:clamp(34px,6vw,52px);line-height:1;color:var(--ink)}
+.exam-nav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0}
+.exam-nav button{min-height:42px;border:1px solid #cbbfa5;background:#fff;border-radius:4px;font-weight:700;color:var(--ink2)}
+.exam-nav button.answered{background:#e9e2d2}.exam-nav button.current{outline:2px solid var(--ink);outline-offset:1px}
+.exam-nav button.flagged{box-shadow:inset 0 -4px 0 var(--gold)}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0}
+.score-grid>div{background:#fbf8f1;padding:16px 10px;text-align:center}.score-grid b{display:block;font-family:"Noto Serif TC",serif;font-size:28px}
+.bar-row{display:grid;grid-template-columns:minmax(92px,1.2fr) 3fr 64px;gap:10px;align-items:center;margin:8px 0}
+.bar-track{height:10px;background:#e7e0d0}.bar-track i{display:block;height:100%;background:var(--teal)}
+.notice{border-left:3px solid var(--gold);background:#f8f3e7;padding:12px 16px;margin:14px 0}
+.history-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 2px}
+.rubric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:760px){.exam-nav{grid-template-columns:repeat(6,1fr)}.score-grid{grid-template-columns:1fr 1fr}.rubric-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:82px 1fr 54px}}
+@media(max-width:760px){
+ .stats{grid-template-columns:1fr 1fr}.grid,.grid2{grid-template-columns:1fr}.opts{grid-template-columns:1fr}
+ nav.tabs{grid-template-columns:repeat(4,1fr)}nav.tabs button{font-size:14px;padding:10px 1px}
+ .hero{padding:26px 20px 22px}.card{padding:19px 16px}.topmeta{display:none}
+ #pad{height:62vh;min-height:340px}
+ .write-tools button{flex:1 1 30%}
+}
+</style></head><body><div class="wrap">
+<div class="topbar">
+  <div class="brand"><b>致知學堂</b><span>學測備考</span></div>
+  <div class="topmeta">免費・邀請制<br>學習點數 <b id="pointsTop">0</b></div>
+</div>
+
+<header class="hero">
+  <div class="kicker">格物致知・循序而進</div>
+  <h1>把學測，讀成自己的節奏。</h1>
+  <p id="heroDesc">先跟上學校進度，再走向整卷模考。目前數學分流：數學A。筆記講清楚、題目練扎實、演算寫得下手，比一次塞滿更重要。</p>
+  <div class="stats">
+    <div class="stat"><b id="countdown">—</b><span>距 2028 年 1 月學測約</span></div>
+    <div class="stat"><b id="points">0</b><span>學習點數（靠學習累積）</span></div>
+    <div class="stat"><b id="done">0</b><span>已完成題數</span></div>
+    <div class="stat"><b id="accuracy">—</b><span>刷題正確率</span></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="card trackbar"><b id="trackLabel">數學分流</b><div class="chips" id="trackChips"></div>
+<p class="muted" id="trackDesc"></p></div>
+
+<section id="home" class="show">
+  <div class="card"><h2>今日進度</h2><p class="muted">不必貪多：讀一節筆記、練五題、訂正一題、手寫演算一頁，就是扎實的一天。</p>
+    <div class="grid">
+      <div class="mini"><h3>課堂筆記</h3><p class="muted" id="homeNotesDesc">數學A：共同第一、二冊＋第三、四冊A，共十五章。</p><button class="primary" onclick="go('notes')">開始閱讀</button></div>
+      <div class="mini"><h3>刷題教室</h3><p class="muted" id="homePracticeDesc">依目前分流出題，作答後立即看解析。</p><button class="primary" onclick="go('practice')">開始練習</button></div>
+      <div class="mini"><h3>手寫演算</h3><p class="muted">平板觸控筆、手機手指都能寫，像在演算紙上算。</p><button class="primary" onclick="openPad()">開啟演算紙</button></div>
+    </div>
+  </div>
+  <div class="card"><h2>學科地圖</h2><div class="chips" id="subjects"></div>
+    <p class="muted">國文、英文、數學A／B、自然（物理／化學／生物／地科）、社會（歷史／地理／公民）全部可切換；筆記、刷題、圖鑑、錯題與模考依目前科目顯示，不混排。</p></div>
+  <div class="card"><h2>整卷與寫作</h2><p class="muted">平日刷題補單元，週末用正式時間跑整卷；國寫與英文作文另開限時工作區，先列提綱再成文。</p>
+    <div class="row"><button class="primary" onclick="go('exam')">整卷模考・級分估算</button><button class="ghost" onclick="go('writing')">國寫・英文作文</button></div></div>
+  <div class="card"><h2>每日簽到</h2><p id="checkinText" class="muted">簽到 +10 學習點數。點數永不過期，不急著消耗。</p>
+    <button class="primary" onclick="checkin()">今日簽到</button></div>
+</section>
+
+<section id="notes"><div class="card"><h2 id="notesTitle">數學A課堂筆記</h2>
+  <p class="muted" id="notesDesc"></p>
+  <div class="chips" id="chapters"></div><div id="lecture"></div>
+  <div class="row"><button class="ghost" onclick="openPad('筆記演算：把剛讀的公式自己推導一次')">開手寫演算</button></div>
+</div></section>
+
+<section id="practice"><div class="card"><h2 id="practiceTitle">刷題教室・數學A</h2><p class="muted" id="practiceDesc"></p>
+  <div class="chips" id="units"></div>
+  <p class="muted" id="qmeta"></p><div class="progress"><i id="qbar"></i></div>
+  <p class="q" id="question"></p><div class="opts" id="options"></div>
+  <div id="explain"></div>
+  <div class="row">
+    <button class="ghost" onclick="prevQ()">上一題</button>
+    <button class="ghost" onclick="openPad(currentQuestionText())">手寫演算這題</button>
+    <button class="primary" onclick="nextQ()">下一題</button>
+  </div>
+</div></section>
+
+<section id="write"><div class="card"><h2>手寫演算紙</h2>
+  <p class="muted">平板建議用觸控筆，開啟「只接受觸控筆」可防手掌誤觸；手機直接用手指寫。筆跡自動保存在這台裝置，換頁、重新整理都不會消失。</p>
+  <div class="context-note" id="padContext"></div>
+
+  <div class="write-tools" aria-label="筆與橡皮擦">
+    <div class="group" id="toolGroup">
+      <button data-tool="pen" class="on" onclick="setTool('pen',this)">筆</button>
+      <button data-tool="eraser" onclick="setTool('eraser',this)">橡皮擦</button>
+    </div>
+    <div class="group" id="colorGroup">
+      <button data-color="#1b2a41" class="on" onclick="setColor('#1b2a41',this)"><span class="swatch" style="background:#1b2a41"></span>墨藍</button>
+      <button data-color="#111111" onclick="setColor('#111111',this)"><span class="swatch" style="background:#111"></span>黑</button>
+      <button data-color="#b23a3a" onclick="setColor('#b23a3a',this)"><span class="swatch" style="background:#b23a3a"></span>紅</button>
+      <button data-color="#2456a6" onclick="setColor('#2456a6',this)"><span class="swatch" style="background:#2456a6"></span>藍</button>
+    </div>
+    <div class="group" id="widthGroup">
+      <button data-w="2" onclick="setWidth(2,this)">細</button>
+      <button data-w="3.5" class="on" onclick="setWidth(3.5,this)">中</button>
+      <button data-w="6" onclick="setWidth(6,this)">粗</button>
+    </div>
+  </div>
+
+  <div class="canvas-wrap grid-bg" id="canvasWrap"><canvas id="pad" aria-label="手寫演算畫布"></canvas></div>
+
+  <div class="write-tools" aria-label="畫布操作">
+    <div class="group">
+      <button onclick="undoStroke()">復原</button>
+      <button onclick="redoStroke()">重做</button>
+      <button onclick="clearPage()">清除本頁</button>
+      <button id="penOnlyBtn" onclick="togglePenOnly()">只接受觸控筆：關</button>
+    </div>
+    <div class="group" id="bgGroup">
+      <button data-bg="grid-bg" class="on" onclick="setBg('grid-bg',this)">方格紙</button>
+      <button data-bg="line-bg" onclick="setBg('line-bg',this)">橫線紙</button>
+      <button data-bg="" onclick="setBg('',this)">空白</button>
+    </div>
+  </div>
+
+  <div class="write-tools" aria-label="頁面操作">
+    <div class="group">
+      <button onclick="changePage(-1)">上一頁</button>
+      <button id="pageLabel" disabled style="cursor:default">第 1 / 1 頁</button>
+      <button onclick="changePage(1)">下一頁</button>
+      <button onclick="addPage()">新增一頁</button>
+      <button onclick="deletePage()">刪除本頁</button>
+      <button onclick="downloadPage()">下載本頁 PNG</button>
+    </div>
+  </div>
+  <div class="write-meta"><span id="saveState">筆跡會自動保存於本機</span><span>小提醒：寫錯用橡皮擦或復原，不必整頁重來。</span></div>
+</div></section>
+
+<section id="formulas"><div class="card"><h2 id="formulasTitle">公式・觀念圖鑑・數學A</h2><p class="muted" id="formulasDesc">共同公式兩邊都看得到；A／B 專屬公式只出現在該分流，不混排。</p>
+  <input id="search" placeholder="搜尋：例如 判別式、對數、餘弦" oninput="renderFormulas()">
+  <div class="grid2" id="formulaList" style="margin-top:14px"></div></div></section>
+
+<section id="wrong"><div class="card"><h2>錯題本</h2>
+  <p class="muted" id="wrongDesc">答錯自動收進來，只顯示目前分流的錯題。訂正時先分錯因：觀念／計算／看錯／時間，再用手寫演算重做一次。</p>
+  <div id="wrongList"></div><button class="ghost" onclick="clearWrong()">清空錯題本</button></div></section>
+
+<section id="mock"><div class="card"><h2>學測模擬小考</h2>
+  <p class="muted" id="mockDesc">正式數學A為 100 分鐘整卷；示範先做 5 題・10 分鐘，練配速與檢查。計算請開手寫演算紙。</p>
+  <h3 id="timer" class="serif">10:00</h3><div id="mockBody"></div>
+  <div class="row">
+    <button class="primary" onclick="startMock()">開始小考</button>
+    <button class="ghost" onclick="openPad('模擬小考演算')">手寫演算</button>
+    <button class="ghost" onclick="submitMock()">交卷看結果</button>
+  </div>
+  <div id="mockResult"></div></div></section>
+
+
+<section id="exam">
+  <div class="card"><h2>整卷模考</h2>
+    <p class="muted">照正式考試時間與交卷流程演練：作答中不公布答案，可標記待檢查、跳題、暫停續作；交卷後才批改，錯題自動進錯題本。</p>
+    <div id="examBlueprint"></div>
+    <div class="notice"><b>先講清楚：</b>目前使用站內原創題庫組卷，題型以單選為主，依答對率換算為該科原得總分尺度，再估計級分。正式歷屆卷匯入後，將依各大題配分、多選部分給分、選填與混合題規則逐題計分；國寫、英文作文與其他非選另在「寫作」練習，不會假裝由選擇題分數代表。</div>
+    <div class="row">
+      <button class="primary" onclick="startExam(false)">開始整卷模考</button>
+      <button class="ghost" id="resumeExamBtn" onclick="startExam(true)">續作未交卷試卷</button>
+      <button class="ghost" onclick="openPad('整卷模考演算')">手寫演算紙</button>
+    </div>
+    <p class="muted" id="examSessionHint"></p>
+  </div>
+
+  <div class="card" id="examRoom" style="display:none">
+    <div class="exam-head"><div><span class="tag" id="examRoomTag">整卷模考</span><h2 id="examRoomTitle" style="margin-top:8px">作答中</h2>
+    <p class="muted" id="examProgressText"></p></div><div style="text-align:right"><div class="exam-timer" id="examTimer">--:--</div><span class="muted">剩餘時間</span></div></div>
+    <div class="progress"><i id="examBar"></i></div>
+    <div class="exam-nav" id="examNav" aria-label="題號導覽"></div>
+    <div id="examQuestion"></div>
+    <div class="row">
+      <button class="ghost" onclick="moveExam(-1)">上一題</button>
+      <button class="ghost" id="flagExamBtn" onclick="toggleExamFlag()">標記待檢查</button>
+      <button class="ghost" onclick="openPad(currentExamQuestionText())">手寫演算這題</button>
+      <button class="primary" onclick="moveExam(1)">下一題</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="pauseExamBtn" onclick="toggleExamPause()">暫停計時</button>
+      <button class="ghost" onclick="saveExamSession(true)">保存進度</button>
+      <button class="primary" onclick="submitExam(false)">交卷批改</button>
+    </div>
+    <p class="muted">練習版可暫停；正式考試不能暫停，考前最後幾次建議不要按暫停，完整練配速。</p>
+  </div>
+
+  <div id="examResult"></div>
+
+  <div class="card"><h2>級分估算器</h2>
+    <p class="muted">正式級距每年、每科都不同：大考中心以該科原得總分前 1% 考生平均除以 15。下方預設用 115 學年度級距作參考，只能估計，不能當正式成績。</p>
+    <div class="grid2">
+      <div><label class="field" for="gradeSubject">考科</label><select id="gradeSubject" onchange="syncGradeEstimator()"></select></div>
+      <div><label class="field" for="gradeRaw">原得總分</label><input id="gradeRaw" type="number" min="0" step="0.01" placeholder="例如 68"></div>
+      <div><label class="field" for="gradeMax">該科原得總分滿分</label><input id="gradeMax" type="number" min="1" step="1"></div>
+      <div><label class="field" for="gradeInterval">參考級距（可改）</label><input id="gradeInterval" type="number" min="0.1" step="0.00001"></div>
+    </div>
+    <div class="row"><button class="primary" onclick="calculateGrade()">估算級分</button>
+    <button class="ghost" onclick="useCurrentExamGrade()">帶入目前科目</button></div>
+    <div id="gradeResult"></div>
+  </div>
+
+  <div class="card"><h2>模考紀錄</h2><p class="muted">只保存在這台裝置。看趨勢比看單次分數重要：同科至少三次，再判斷是否穩定進步。</p>
+  <div id="examHistory"></div><button class="ghost" onclick="clearExamHistory()">清空模考紀錄</button></div>
+</section>
+
+<section id="writing">
+  <div class="card"><h2>國寫・英文作文工作區</h2>
+    <p class="muted">先列提綱，再限時成文。草稿自動保存在這台裝置；本機檢核只看篇幅、段落與連接詞等表面訊號，AI 回饋也不等於正式閱卷。</p>
+    <div class="chips" id="writingTypes"></div>
+    <label class="field" for="writingPrompt">練習題目（原創題）</label>
+    <select id="writingPrompt" onchange="changeWritingPrompt()"></select>
+    <div class="notice" id="writingPromptDesc"></div>
+    <div class="chips" id="writingMinutes"></div>
+    <div class="exam-head"><div><span class="tag" id="writingTypeTag">國寫・知性</span><p class="muted" id="writingCount">0 字・0 段</p></div>
+    <div style="text-align:right"><div class="exam-timer" id="writingTimer">25:00</div><span class="muted">寫作計時</span></div></div>
+    <label class="field" for="writingOutline">提綱（先想清楚再寫）</label>
+    <textarea id="writingOutline" placeholder="立場／主題句：&#10;理由一＋例子：&#10;理由二＋例子：&#10;反方或轉折：&#10;結論："></textarea>
+    <label class="field" for="writingText">正文</label>
+    <textarea class="essay-box" id="writingText" placeholder="在這裡寫作。國寫先求切題與完整；英文作文先求段落清楚、文法穩定。"></textarea>
+    <div class="row">
+      <button class="primary" id="writingTimerBtn" onclick="toggleWritingTimer()">開始計時</button>
+      <button class="ghost" onclick="saveWritingDraft(true)">保存草稿</button>
+      <button class="ghost" onclick="analyzeWriting()">本機初步檢核</button>
+      <button class="ghost" onclick="copyWritingAiPacket()">複製 AI 回饋資料包</button>
+      <button class="ghost" onclick="downloadWritingDraft()">下載草稿</button>
+    </div>
+    <p class="muted" id="writingSaveHint">草稿會自動保存；家長只看學習統計，不看私人草稿。</p>
+    <div id="writingFeedback"></div>
+  </div>
+
+  <div class="card"><h2>評分向度自評</h2>
+    <p class="muted">每項 1–5 分。正式版 AI 會依同一套向度回覆證據句、問題與改寫建議，不只丟一個分數。</p>
+    <div class="rubric-grid" id="writingRubric"></div>
+    <div class="row"><button class="primary" onclick="saveWritingDraft(true);renderWritingRubricResult()">保存自評</button></div>
+    <div id="writingRubricResult"></div>
+  </div>
+
+  <div class="card"><h2>作文 AI 回饋架構</h2>
+    <div class="grid">
+      <div class="mini"><h3>1. 先檢核、再送 AI</h3><p class="muted">本機先查字數、段落、題目關鍵詞與連接詞；明顯未完成時先提醒，不浪費 AI 次數。</p></div>
+      <div class="mini"><h3>2. 分向度回饋</h3><p class="muted">切題、組織、論證／內容、語言、格式各給等級、證據句與下一版修改任務。</p></div>
+      <div class="mini"><h3>3. 不代寫、不冒充閱卷</h3><p class="muted">只給提示、局部改寫範例與練習建議；估計等第明標練習參考，正式評分仍由閱卷教師決定。</p></div>
+    </div>
+    <p class="muted">目前尚未接 Gemini 後端，所以「複製 AI 回饋資料包」會把題目、提綱、正文與評分向度整理好；正式版上線後改為站內一鍵送出，金鑰只放後端環境變數。</p>
+    <div id="writingDraftList"></div>
+  </div>
+</section>
+
+<section id="badges"><div class="card"><h2>學習徽章</h2>
+  <p class="muted">入門 → 勤學 → 博聞 → 精進 → 首席。封頂徽章以金邊標示，未達成時保持低調。</p>
+  <div class="grid" id="badgeList"></div></div></section>
+
+<section id="past"><div class="card"><h2 id="pastTitle">歷屆試題・數學A</h2>
+<p class="muted" id="pastDesc"></p>
+<div class="grid" id="pastList"></div></div>
+<div class="card"><h2>整卷作答架構</h2>
+<div class="grid">
+<div class="mini"><h3>練習模式</h3><p class="muted">逐題作答、立即看自寫解析，可開手寫演算；適合分單元補弱。</p></div>
+<div class="mini"><h3>考試模式</h3><p class="muted" id="pastExamDesc">100 分鐘倒數、交卷才批改；多選依官方部分給分，選填全對才給分。</p></div>
+<div class="mini"><h3>混合題自評</h3><p class="muted">非選先手寫，交卷後對照評分原則自評；未來可上傳演算紙給 AI 看步驟。</p></div>
+</div>
+<p class="muted" id="pastScoreDesc">成績呈現：原始分、估計級分（明標估計）、四冊與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。</p></div>
+<div class="card"><h2>歷屆匯入進度與預覽驗證</h2>
+<p class="muted">111–115 五年六科共 30 卷，逐題核對大考中心試題與答案、解析自寫、圖表原創重繪。
+未完成的卷誠實標示進度，不假裝已收錄。匯入順序：115、114 先，再 113→111。</p>
+<div class="score-grid" id="pastProgress"></div>
+<div class="progress" aria-label="歷屆匯入進度"><i id="pastProgressBar"></i></div>
+<p class="muted" id="pastProgressText"></p>
+<h3 class="serif">多選部分給分試算</h3>
+<p class="muted">n 個選項判錯 k 個（漏選＋誤選都算），得題分 × (n−2k)／n，低於 0 或整題未作答以 0 計。
+例：5 選項、5 分，錯 1 個得 3 分，錯 2 個得 1 分，錯 3 個以上 0 分。</p>
+<div class="row">
+<label>選項數 n<input id="msN" type="number" value="5" min="2" max="9"></label>
+<label>判錯 k<input id="msK" type="number" value="1" min="0" max="9"></label>
+<label>題分<input id="msPts" type="number" value="5" min="0" step="0.5"></label>
+</div>
+<div class="row"><button class="primary" onclick="calcMultiple()">試算多選得分</button>
+<button class="ghost" onclick="openPad('歷屆題演算')">手寫演算紙</button></div>
+<p id="msResult" class="notice">尚未試算。</p>
+<h3 class="serif">匯入 JSON 預覽（只存本機草稿，不會上線）</h3>
+<p class="muted">把一卷 JSON 貼上或選檔，先在這裡驗格式、配分、出處與自寫解析；
+正式上線仍須放進 <b>data/past-exams/papers/</b> 並跑驗證工具、複核後才標 ready。</p>
+<input id="pastFile" type="file" accept=".json,application/json">
+<textarea id="pastJson" placeholder="貼上歷屆卷 JSON（格式見 data/past-exams/template-paper.json）" style="min-height:140px;margin-top:10px"></textarea>
+<div class="row"><button class="primary" onclick="validatePastImport()">驗證並存本機草稿</button>
+<button class="ghost" onclick="clearPastImport()">清除草稿</button></div>
+<div id="pastImportResult"></div>
+</div></section>
+
+<section id="identity"><div class="card"><h2>學員身分</h2>
+  <p class="muted">免費使用、邀請制。訪客可閱讀筆記與練習；學員以邀請碼啟用，未來開雲端同步與更多 AI 助教次數。沒有價格、沒有付費牆。</p>
+  <div class="row"><input id="invite" placeholder="輸入邀請碼（示範碼：ZHIZHI）"><button class="primary" onclick="activate()">啟用學員身分</button></div>
+  <p id="identityText" class="muted">目前身分：訪客</p></div>
+  <div class="card"><h2>AI 助教</h2><p class="muted">正式版接 Gemini：先給提示、再給解法，不直接代寫。作文已可在「寫作」頁做本機檢核並複製 AI 回饋資料包；手寫演算可保存 PNG，未來上傳給 AI 看步驟、找錯在哪一步。</p><button class="primary" onclick="go('writing')">去寫作練習</button></div>
+  <div class="card"><h2>上線準備狀態</h2>
+  <p class="muted">靜態站、歷屆匯入架構、PWA、Vercel／Firestore／Gemini 代理骨架已備好；
+  GitHub、Vercel、Firebase 帳號與 Gemini 金鑰需掌門人本人建立後接通，未接通前不假裝雲端同步或 AI 已上線。
+  步驟見專案內「上線準備清單.md」。</p>
+  <div class="chips"><button class="on">靜態站可使用</button><button class="on">歷屆匯入架構</button>
+  <button>GitHub／Vercel 待開</button><button>Firebase 待開</button><button>Gemini 待接</button></div></div></section>
+
+<footer>致知學堂・學測備考<br>國文、英文、數學A／B、自然、社會全科；題目與解析為原創練習，歷屆題逐年匯入並標明大考中心出處、解析自寫。</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+/* 新名稱用新 key；舊示範資料自動沿用，不遺失點數與錯題 */
+const store={
+  get(k,d){try{const v=localStorage.getItem('zhizhi-'+k);if(v!==null)return JSON.parse(v);
+    const old=localStorage.getItem('qing-'+k);if(old!==null)return JSON.parse(old);return d}catch(e){return d}},
+  set(k,v){localStorage.setItem('zhizhi-'+k,JSON.stringify(v))}
+};
+let points=store.get('points',0),answers=store.get('answers',{}),wrong=store.get('wrong',[]),identity=store.get('identity','訪客');
+let mathTrack=store.get('mathTrack','A');if(mathTrack!=='B')mathTrack='A';
+const scienceFields={physics:'物理',chemistry:'化學',biology:'生物',earth:'地科'};
+const socialFields={history:'歷史',geography:'地理',civics:'公民'};
+let subject=store.get('subject','math');if(!['math','science','chinese','english','social'].includes(subject))subject='math';
+let scienceField=store.get('scienceField','physics');if(!scienceFields[scienceField])scienceField='physics';
+let socialField=store.get('socialField','history');if(!socialFields[socialField])socialField='history';
+const tabs=[['home','總覽'],['notes','筆記'],['practice','刷題'],['write','手寫'],['formulas','圖鑑'],['wrong','錯題'],['mock','小考'],['exam','整卷'],['writing','寫作'],['badges','徽章'],['past','歷屆'],['identity','身分']];
+$('tabs').innerHTML=tabs.map(([id,n])=>`<button data-t="${id}" onclick="go('${id}')">${n}</button>`).join('');
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===id));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='wrong')renderWrong();if(id==='badges')renderBadges();if(id==='exam'){renderExamHome();renderExamHistory()}if(id==='writing')renderWriting();
+  if(id==='write')requestAnimationFrame(resizePad);}
+go('home');
+function currentLabel(){return subject==='science'?'自然・'+scienceFields[scienceField]
+  :subject==='social'?'社會・'+socialFields[socialField]
+  :subject==='chinese'?'國文':subject==='english'?'英文':'數學'+mathTrack}
+function renderSubjects(){
+  $('subjects').innerHTML=
+    `<button class="${subject==='chinese'?'on':''}" onclick="setSubject('chinese')">國文</button>`+
+    `<button class="${subject==='english'?'on':''}" onclick="setSubject('english')">英文</button>`+
+    `<button class="${subject==='math'&&mathTrack==='A'?'on':''}" onclick="setTrack('A')">數學A</button>`+
+    `<button class="${subject==='math'&&mathTrack==='B'?'on':''}" onclick="setTrack('B')">數學B</button>`+
+    Object.entries(scienceFields).map(([k,n])=>`<button class="${subject==='science'&&scienceField===k?'on':''}" onclick="setScienceField('${k}')">自然・${n}</button>`).join('')+
+    Object.entries(socialFields).map(([k,n])=>`<button class="${subject==='social'&&socialField===k?'on':''}" onclick="setSocialField('${k}')">社會・${n}</button>`).join('');
+  if(subject==='science'){$('trackLabel').textContent='自然分科';
+    $('trackChips').innerHTML=Object.entries(scienceFields).map(([k,n])=>`<button class="${scienceField===k?'on':''}" onclick="setScienceField('${k}')">${n}</button>`).join('')}
+  else if(subject==='social'){$('trackLabel').textContent='社會分科';
+    $('trackChips').innerHTML=Object.entries(socialFields).map(([k,n])=>`<button class="${socialField===k?'on':''}" onclick="setSocialField('${k}')">${n}</button>`).join('')}
+  else if(subject==='chinese'){$('trackLabel').textContent='國文科';
+    $('trackChips').innerHTML='<button class="on" onclick="setSubject(\'chinese\')">國文綜合</button><button onclick="openWritingChapter()">國寫攻略</button>'}
+  else if(subject==='english'){$('trackLabel').textContent='英文科';
+    $('trackChips').innerHTML='<button class="on" onclick="setSubject(\'english\')">英文綜合</button><button onclick="openWritingChapter()">作文攻略</button>'}
+  else{$('trackLabel').textContent='數學分流';
+    $('trackChips').innerHTML=['A','B'].map(t=>`<button class="${mathTrack===t?'on':''}" onclick="setTrack('${t}')">數學${t}</button>`).join('')}
+  if(subject==='science'){
+    const n=scienceFields[scienceField];
+    $('trackDesc').textContent='自然考科含物理、化學、生物、地球科學與探究實作，四科比例相當。目前看'+n+'；切換分科後，筆記、刷題、圖鑑與錯題只顯示該科，不與其他科混排。';
+    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：自然・'+n+'。觀念講清楚、圖表讀得懂、題目練扎實，比一次塞滿更重要。';
+    $('homeNotesDesc').textContent='自然・'+n+'：必修核心六章，白話說明、關鍵關係與常見陷阱。';
+    $('notesTitle').textContent='自然・'+n+'課堂筆記';
+    $('notesDesc').textContent='依必修核心整理成六章；讀的時候建議同步開手寫演算或畫圖，把關係自己推一次。';
+    $('practiceTitle').textContent='刷題教室・自然・'+n;
+    $('practiceDesc').textContent='只出'+n+'原創練習；作答後立即看解析，答錯自動進錯題本。';
+    $('formulasTitle').textContent='公式・觀念圖鑑・'+n;
+    $('formulasDesc').textContent='只顯示'+n+'的公式與核心關係；先看懂每個符號代表什麼，再代數字。';
+    $('search').placeholder='搜尋'+n+'觀念或公式';
+    $('mockDesc').textContent='正式自然考科 110 分鐘、128 分；示範先做 5 題・10 分鐘，跨物理、化學、生物、地科抽題，練配速與檢查。計算與作圖請開手寫演算紙。';
+    $('pastTitle').textContent='歷屆試題・自然考科';
+    $('pastDesc').textContent='111–115 學年度自然考科每卷 60 題、128 分、110 分鐘：第壹部分選擇題 36 題占 72 分，第貳部分混合題或非選擇題占 56 分；物理、化學、生物、地球科學比例相當，並含探究與實作。題目匯入時逐題標年度、題號、科目、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
+    $('pastExamDesc').textContent='110 分鐘倒數、交卷才批改；第壹部分選擇題，第貳部分混合題與非選書寫，多選依官方部分給分。';
+    $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、物化生地四科與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
+  }else if(subject==='chinese'){
+    $('trackDesc').textContent='國文分國綜與國寫兩節，各 90 分鐘；國綜滿分 100 分、國寫滿分 50 分，兩部分各占一半。筆記含字音字形、文言、古文、詩詞、現代文學、素養閱讀、國學應用與國寫攻略。';
+    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：國文。文本讀懂、文言不怕、國寫寫得出自己的觀點，比死背更重要。';
+    $('homeNotesDesc').textContent='國文：八章筆記，從字音字形、文言文到國寫攻略，白話說明與關鍵對照。';
+    $('notesTitle').textContent='國文課堂筆記';
+    $('notesDesc').textContent='依必修核心整理成八章；文言章節建議同步開手寫紙逐句翻譯，國寫章節先審題再列提綱。';
+    $('practiceTitle').textContent='刷題教室・國文';
+    $('practiceDesc').textContent='只出國文原創練習；作答後立即看解析，答錯自動進錯題本。';
+    $('formulasTitle').textContent='觀念圖鑑・國文';
+    $('formulasDesc').textContent='只顯示國文觀念卡：字詞、文言虛詞、修辭與國寫架構，考前快速複習。';
+    $('search').placeholder='搜尋國文觀念：例如 虛詞、修辭、國寫';
+    $('mockDesc').textContent='正式國綜、國寫各 90 分鐘；示範先做 5 題・10 分鐘國綜小考，練閱讀配速。國寫請開手寫紙先列提綱再寫。';
+    $('pastTitle').textContent='歷屆試題・國文（國綜／國寫）';
+    $('pastDesc').textContent='111–115 學年度國綜 90 分鐘、滿分 100 分（選擇題與混合題），國寫 90 分鐘、滿分 50 分（知性與情意兩大題），兩部分各占國文成績一半。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
+    $('pastExamDesc').textContent='國綜 90 分鐘倒數交卷批改；國寫 90 分鐘手寫兩大題，交卷後對照評分原則自評，AI 回饋不等於正式閱卷。';
+    $('pastScoreDesc').textContent='成績呈現：國綜原始分、國寫自評、合併估計級分（明標估計）、各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
+  }else if(subject==='english'){
+    $('trackDesc').textContent='英文考科 100 分鐘：字彙、克漏字、文意選填、篇章結構、閱讀測驗、混合題、翻譯與英文作文。筆記含字彙字根、文法、閱讀策略與作文攻略；英聽只用大考中心官方示例，不自製音檔冒充。';
+    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：英文。單字每天累積、文法看懂句子結構、閱讀抓主旨，比一次背完更重要。';
+    $('homeNotesDesc').textContent='英文：八章筆記，從字彙字根、文法核心到閱讀策略與作文攻略。';
+    $('notesTitle').textContent='英文課堂筆記';
+    $('notesDesc').textContent='依必修核心整理成八章；例句先自己造句一次，作文章節先列提綱再寫段落。';
+    $('practiceTitle').textContent='刷題教室・英文';
+    $('practiceDesc').textContent='只出英文原創練習；作答後立即看中文解析，答錯自動進錯題本。';
+    $('formulasTitle').textContent='觀念圖鑑・英文';
+    $('formulasDesc').textContent='只顯示英文觀念卡：句型、文法判斷與閱讀策略，考前快速複習。';
+    $('search').placeholder='搜尋英文觀念：例如 關係子句、假設、轉折詞';
+    $('mockDesc').textContent='正式英文 100 分鐘整卷，含翻譯與作文；示範先做 5 題・10 分鐘選擇題小考，練閱讀配速。作文請開手寫紙列提綱。';
+    $('pastTitle').textContent='歷屆試題・英文';
+    $('pastDesc').textContent='111–115 學年度英文 100 分鐘：字彙、克漏字、文意選填、篇章結構、閱讀測驗等選擇題，加上混合題、中譯英與英文作文。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。英聽僅連結大考中心官方示例。';
+    $('pastExamDesc').textContent='100 分鐘倒數、交卷才批改；翻譯與作文手寫後對照評分原則自評，AI 回饋不等於正式閱卷。';
+    $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、各大題與單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
+  }else if(subject==='social'){
+    const n=socialFields[socialField];
+    $('trackDesc').textContent='社會考科含歷史、地理、公民與社會，三科占分比例相當，110 分鐘整卷。目前看'+n+'；切換分科後，筆記、刷題、圖鑑與錯題只顯示該科，不與其他科混排。';
+    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：社會・'+n+'。時間軸、圖表與概念對照讀懂，比死背名詞更重要。';
+    $('homeNotesDesc').textContent='社會・'+n+'：必修核心六章，白話說明、關鍵對照與常見陷阱。';
+    $('notesTitle').textContent='社會・'+n+'課堂筆記';
+    $('notesDesc').textContent='依必修核心整理成六章；讀的時候建議同步開手寫紙畫時間軸、地圖或概念圖。';
+    $('practiceTitle').textContent='刷題教室・社會・'+n;
+    $('practiceDesc').textContent='只出'+n+'原創練習；作答後立即看解析，答錯自動進錯題本。';
+    $('formulasTitle').textContent='觀念圖鑑・'+n;
+    $('formulasDesc').textContent='只顯示'+n+'的關鍵對照與概念關係；先看懂因果與比較，再記名詞。';
+    $('search').placeholder='搜尋'+n+'觀念';
+    $('mockDesc').textContent='正式社會考科 110 分鐘整卷，史地公比例相當、混合題占近半；示範先做 5 題・10 分鐘，跨歷史、地理、公民抽題，練圖表判讀與配速。';
+    $('pastTitle').textContent='歷屆試題・社會考科';
+    $('pastDesc').textContent='111–115 學年度社會考科 110 分鐘：單選題與混合題或非選擇題題組，歷史、地理、公民與社會占分比例相當。題目匯入時逐題標年度、題號、科目、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
+    $('pastExamDesc').textContent='110 分鐘倒數、交卷才批改；混合題手寫作答，交卷後對照評分原則自評。';
+    $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、史地公三科與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
+  }else{
+    $('trackDesc').textContent=mathTrack==='A'
+      ?'共同第一、二冊＋第三冊A（三角函數／指對數函數／平面向量）＋第四冊A（空間向量／平面與直線／條件機率／矩陣）。不含數B的圓錐曲線、平面比例、週期與成長模型專章。'
+      :'共同第一、二冊＋第三冊B（週期性模型／按比例成長／平面向量與比例）＋第四冊B（空間概念／圓錐曲線／矩陣與資料表格／條件機率）。不含數A的和差角疊合、外積、空間平面與直線方程式。';
+    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前數學分流：數學'+mathTrack+'。筆記講清楚、題目練扎實、演算寫得下手，比一次塞滿更重要。';
+    $('homeNotesDesc').textContent='數學'+mathTrack+'：共同第一、二冊＋第三、四冊'+mathTrack+'，共十五章，白話說明、公式與常見陷阱。';
+    $('notesTitle').textContent='數學'+mathTrack+'課堂筆記';
+    $('notesDesc').textContent='共同冊（第一、二冊）兩邊相同；第三、四冊只顯示'+mathTrack+'版。讀的時候建議同步開手寫演算，把公式自己推一次。';
+    $('practiceTitle').textContent='刷題教室・數學'+mathTrack;
+    $('practiceDesc').textContent='只出共同單元＋數學'+mathTrack+'專屬單元；另一分流的題目不會混進來。';
+    $('formulasTitle').textContent='公式・觀念圖鑑・數學'+mathTrack;
+    $('formulasDesc').textContent='共同公式兩邊都看得到；A／B 專屬公式只出現在該分流，不混排。';
+    $('search').placeholder='搜尋：例如 判別式、對數、餘弦';
+    $('mockDesc').textContent='正式數學'+mathTrack+'為 100 分鐘整卷；示範先做 5 題・10 分鐘，只抽目前分流題目，練配速與檢查。計算請開手寫演算紙。';
+    $('pastTitle').textContent='歷屆試題・數學'+mathTrack;
+    $('pastDesc').textContent='111–115 學年度為 108 課綱、數A／數B分卷後試卷；此頁只列數學'+mathTrack+'卷，不與另一分流混排。每卷 20 題、100 分、100 分鐘：單選 6 題（30 分）、多選 6 題（30 分）、選填 5 題（25 分）、混合題組 3 小題（15 分）。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
+    $('pastExamDesc').textContent='100 分鐘倒數、交卷才批改；多選依官方部分給分，選填全對才給分。';
+    $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、四冊與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
+  }
+  $('homePracticeDesc').textContent=currentLabel()+'目前 '+trackQuestions().length+' 題原創練習，作答後立即看解析。';
+}
+function rerenderSubject(){unit='全部';qi=0;mockIdx=[];mockAns={};
+  renderSubjects();renderPastProgress();renderChapters();renderUnits();renderQ();renderFormulas();renderWrong();renderPast();renderExamHome();refresh()}
+function setTrack(t){subject='math';mathTrack=t;store.set('subject',subject);store.set('mathTrack',t);rerenderSubject()}
+function setScienceField(f){subject='science';scienceField=f;store.set('subject',subject);store.set('scienceField',f);rerenderSubject()}
+function setSocialField(f){subject='social';socialField=f;store.set('subject',subject);store.set('socialField',f);rerenderSubject()}
+function setSubject(s){subject=s;store.set('subject',subject);rerenderSubject()}
+function openWritingChapter(){go('notes');showLecture(7)}
+const target=new Date('2028-01-15T00:00:00+08:00');
+$('countdown').textContent=Math.max(0,Math.ceil((target-Date.now())/86400000))+' 天';
+function refresh(){const vals=trackQuestions().filter(q=>q.i in answers).map(q=>answers[q.i]);
+  $('points').textContent=points;$('pointsTop').textContent=points;
+  $('done').textContent=vals.length;$('accuracy').textContent=vals.length?Math.round(vals.filter(Boolean).length/vals.length*100)+'%':'—';
+  $('identityText').textContent='目前身分：'+identity}
+function addPoints(n){points+=n;store.set('points',points);refresh()}
+function checkin(){const today=new Date().toDateString();
+  if(store.get('checkin','')===today){$('checkinText').textContent='今天已簽到，明天再來。';return}
+  store.set('checkin',today);addPoints(10);$('checkinText').textContent='簽到成功 +10 學習點數。';}
+
+const lectures=[
+{t:'第一冊・數與式',b:`<details open><summary>有理數與無理數</summary><p>能寫成 p/q 的是有理數；√2、π 是無理數。</p><div class="formula">有理數 ∪ 無理數 = 實數</div></details><details><summary>絕對值與距離</summary><p>|x-a| 是 x 到 a 的距離，永遠 ≥0。</p><div class="formula">|x-2|≤3 ⇔ -1≤x≤5</div></details><details><summary>根式與分式運算</summary><p>先化簡、注意分母不為 0；分母有理化用共軛。</p><div class="formula">1/(√3-1)=(√3+1)/2</div></details>`},
+{t:'第一冊・直線與圓',b:`<details open><summary>直線斜率與方程式</summary><p>斜率 m=(y2-y1)/(x2-x1)；垂直兩線斜率乘積 -1。</p><div class="formula">y-y0=m(x-x0)</div></details><details><summary>圓方程式</summary><p>圓心 (h,k)、半徑 r。</p><div class="formula">(x-h)²+(y-k)²=r²</div></details><details><summary>直線與圓關係</summary><p>圓心到直線距離 d 與 r 比較：d<r 相交、d=r 相切、d>r 相離。</p><div class="formula">d=|ax0+by0+c|/√(a²+b²)</div></details>`},
+{t:'第一冊・多項式函數',b:`<details open><summary>二次函數</summary><p>開口看 a、頂點 x=-b/(2a)、判別式看交點個數。</p><div class="formula">D=b²-4ac</div></details><details><summary>餘式與因式定理</summary><p>除以 (x-a) 餘式 f(a)；f(a)=0 則 (x-a) 為因式。</p><div class="formula">f(x)=(x-a)q(x)+f(a)</div></details><details><summary>多項式不等式</summary><p>求根標數線，依正負號選區間；分母挖洞。</p><div class="formula">(x-1)(x-3)<0 ⇔ 1<x<3</div></details>`},
+{t:'第一冊・指數與對數（共同）',b:`<details open><summary>指數的意義</summary><p>整數、分數、負指數先統一：a⁰=1、a⁻ⁿ=1/aⁿ、a^(1/2)=√a（a>0）。</p><div class="formula">a^m·a^n=a^(m+n)</div></details><details><summary>常用對數</summary><p>log x 是以 10 為底；log 1000=3。先估數量級，再談精確值。</p><div class="formula">log(10^k)=k</div></details><details><summary>指數與對數的應用</summary><p>複利、成長、酸鹼值 pH 都先列式；求時間時取對數。此章是共同基礎，第三冊A／B再各走函數與模型。</p><div class="formula">A=P(1+r)^t</div></details>`},
+{t:'第二冊・三角比',b:`<details open><summary>銳角三角比</summary><p>sin=對邊/斜邊、cos=鄰邊/斜邊、tan=對邊/鄰邊。</p><div class="formula">sin²θ+cos²θ=1</div></details><details><summary>正弦與餘弦定理</summary><p>已知邊角互換；餘弦定理處理兩邊夾角。</p><div class="formula">c²=a²+b²-2ab cos C</div></details><details><summary>面積與測量</summary><p>三角形面積可用兩邊夾角；仰角俯角先畫圖。</p><div class="formula">面積=(1/2)ab sin C</div></details>`},
+{t:'第二冊・數列與級數',b:`<details open><summary>等差與等比</summary><p>等差看公差、等比看公比；先分清第 n 項與前 n 項和。</p><div class="formula">a_n=a_1+(n-1)d；a_n=a_1 r^(n-1)</div></details><details><summary>級數求和</summary><p>等差用首末平均；等比用公式，r=1 另外算。</p><div class="formula">S_n=n(a_1+a_n)/2</div></details><details><summary>遞迴與歸納</summary><p>遞迴先寫前幾項找規律；數學歸納法驗起點與遞推。</p><div class="formula">a_{n+1}=a_n+d</div></details>`},
+{t:'第二冊・數據分析',b:`<details open><summary>平均數與標準差</summary><p>平均看中心、標準差看分散；單位跟著資料。</p><div class="formula">σ=√[Σ(x_i-μ)²/n]</div></details><details><summary>相關與迴歸</summary><p>相關係數 -1 到 1，只看線性關係強弱與方向。</p><div class="formula">r>0 正相關，r<0 負相關</div></details><details><summary>百分位數與盒狀圖</summary><p>中位數、四分位數看分布位置，不受極端值太大影響。</p><div class="formula">IQR=Q3-Q1</div></details>`},
+{t:'第二冊・排列組合與機率',b:`<details open><summary>排列與組合</summary><p>有順序用排列、無順序用組合；先問要不要排隊。</p><div class="formula">P(n,r)=n!/(n-r)!；C(n,r)=n!/(r!(n-r)!)</div></details><details><summary>古典機率</summary><p>等可能時，機率=有利結果/全部結果。</p><div class="formula">P(A)=n(A)/n(S)</div></details><details><summary>期望值</summary><p>每個結果乘機率再加總，是長期平均。</p><div class="formula">E(X)=Σ x_i p_i</div></details>`},
+{t:'第三冊A・三角函數',b:`<details open><summary>弧度與圖形</summary><p>180°=π 弧度；sin、cos 週期 2π，tan 週期 π。</p><div class="formula">弧長 s=rθ</div></details><details><summary>和差角與倍角</summary><p>和差角是核心，倍角由和角推出。</p><div class="formula">sin2θ=2sinθcosθ；cos2θ=2cos²θ-1</div></details><details><summary>疊合與極值</summary><p>a sinθ+b cosθ 化成 R sin(θ+φ)。</p><div class="formula">R=√(a²+b²)</div></details>`},
+{t:'第三冊A・指數與對數函數',b:`<details open><summary>指數函數</summary><p>y=a^x 過 (0,1)，a>1 遞增、0<a<1 遞減。</p><div class="formula">a^(m+n)=a^m·a^n</div></details><details><summary>對數律</summary><p>log_a b=c ⇔ a^c=b；乘變加、次方拉下來。</p><div class="formula">log(xy)=log x+log y</div></details><details><summary>成長衰減模型</summary><p>人口、複利、衰變先列指數式，求時間取對數。</p><div class="formula">A=P(1+r)^t</div></details>`},
+{t:'第三冊A・平面向量',b:`<details open><summary>向量運算</summary><p>加減看分量；係數積改變長度與方向。</p><div class="formula">a=(x1,y1), b=(x2,y2)</div></details><details><summary>內積與夾角</summary><p>內積為 0 表示垂直。</p><div class="formula">a·b=|a||b|cosθ=x1x2+y1y2</div></details><details><summary>投影與面積</summary><p>投影長用內積除以被投影向量長；面積用行列式絕對值一半。</p><div class="formula">面積=(1/2)|x1y2-x2y1|</div></details>`},
+{t:'第四冊A・空間向量',b:`<details open><summary>空間坐標與向量</summary><p>三維分量運算同平面；長度用三平方和開根號。</p><div class="formula">|a|=√(x²+y²+z²)</div></details><details><summary>內積與外積</summary><p>外積方向垂直兩向量，長度等於平行四邊形面積。</p><div class="formula">|a×b|=|a||b|sinθ</div></details><details><summary>三階行列式與體積</summary><p>平行六面體體積=純量三重積絕對值。</p><div class="formula">V=|a·(b×c)|</div></details>`},
+{t:'第四冊A・空間平面與直線',b:`<details open><summary>平面方程式</summary><p>法向量決定平面方向；點法式最常用。</p><div class="formula">a(x-x0)+b(y-y0)+c(z-z0)=0</div></details><details><summary>空間直線</summary><p>方向向量加一點，用參數式表示。</p><div class="formula">(x,y,z)=(x0,y0,z0)+t(a,b,c)</div></details><details><summary>距離與夾角</summary><p>點到平面距離用公式；兩平面夾角看法向量夾角。</p><div class="formula">d=|ax0+by0+cz0+d|/√(a²+b²+c²)</div></details>`},
+{t:'第四冊A・條件機率與貝氏定理',b:`<details open><summary>條件機率</summary><p>已知 B 發生後，樣本空間縮小到 B。</p><div class="formula">P(A|B)=P(A∩B)/P(B)</div></details><details><summary>獨立事件</summary><p>獨立表示互不影響，交集機率可相乘。</p><div class="formula">P(A∩B)=P(A)P(B)</div></details><details><summary>貝氏定理</summary><p>先驗機率經證據更新成後驗機率；畫樹狀圖最穩。</p><div class="formula">P(A|B)=P(B|A)P(A)/P(B)</div></details>`},
+{t:'第四冊A・二階矩陣',b:`<details open><summary>矩陣運算</summary><p>加減同位置；乘法列乘行，順序不可交換。</p><div class="formula">(AB)≠(BA) 一般而言</div></details><details><summary>反矩陣</summary><p>二階反矩陣先交換對角、變號非對角，再除行列式。</p><div class="formula">A⁻¹=1/(ad-bc) [[d,-b],[-c,a]]</div></details><details><summary>線性變換與方程組</summary><p>矩陣可表示旋轉、伸縮、推移；方程組可用反矩陣解。</p><div class="formula">AX=B ⇒ X=A⁻¹B</div></details>`},
+];
+/* 分流：前 8 章共同（第一、二冊），其後 7 章為第三、四冊A；B 版另列，不混排 */
+const lecturesCommon=lectures.slice(0,8),lecturesA=lectures.slice(8);
+const lecturesB=[
+{t:'第三冊B・週期性數學模型',b:`<details open><summary>弧度與正弦函數</summary><p>180°=π 弧度。y=sin x 週期 2π、值域 [-1,1]，先看圖形再談公式。</p><div class="formula">y=A sin(Bx)+D</div></details><details><summary>振幅、週期與平移</summary><p>A 管振幅、B 管週期（2π/B）、D 管上下平移；對照潮汐、溫度、日照情境讀圖。</p><div class="formula">週期 T=2π/B</div></details><details><summary>週期模型建模</summary><p>先找最大值、最小值與週期，再寫模型；數B重情境判讀，不推和差角與疊合（那是數A）。</p><div class="formula">A=(max-min)/2，D=(max+min)/2</div></details>`},
+{t:'第三冊B・按比例成長模型',b:`<details open><summary>指數成長與衰減</summary><p>每期乘固定倍數就是按比例成長；倍數大於 1 成長、小於 1 衰減。</p><div class="formula">A(t)=A0·r^t</div></details><details><summary>連續複利與 e</summary><p>計息次數越來越密，趨近連續複利；e 是自然成長的底數，約 2.718。</p><div class="formula">A=Pe^(rt)</div></details><details><summary>對數與成長時間</summary><p>問「多久變兩倍」就取對數；數B重模型與估計，不做數A式的對數函數圖形深究。</p><div class="formula">倍增時間 t=ln2/r</div></details>`},
+{t:'第三冊B・平面向量與平面上的比例',b:`<details open><summary>平面向量運算</summary><p>分量加減、係數積、內積判垂直，與數A共同基礎相同。</p><div class="formula">a·b=x1x2+y1y2</div></details><details><summary>比例、相似與縮放</summary><p>地圖比例尺、影長、相似形都先寫比例式；長度比 k，面積比 k²。</p><div class="formula">面積比=(長度比)²</div></details><details><summary>設計與透視</summary><p>平面上的比例用在設計圖、透視與投影判讀；這是數B專屬，數A沒有這一章。</p><div class="formula">圖上長：實際長=比例尺</div></details>`},
+{t:'第四冊B・空間概念與坐標',b:`<details open><summary>空間坐標</summary><p>三個坐標定位置；兩點距離用三個差的平方和開根號。</p><div class="formula">d=√[(Δx)²+(Δy)²+(Δz)²]</div></details><details><summary>球面與經緯線</summary><p>經度、緯度是球面上的角度座標；同緯線是小圓、經線是大圓。</p><div class="formula">緯度 φ、經度 λ</div></details><details><summary>由經緯度看空間位置</summary><p>把地球看成球，經緯度可換成空間坐標概念；數B重判讀，不推空間平面與直線方程式（那是數A）。</p><div class="formula">x=R cosφ cosλ（概念）</div></details>`},
+{t:'第四冊B・圓錐曲線',b:`<details open><summary>截痕從哪來</summary><p>平面截圓錐，截痕依角度不同得到圓、橢圓、拋物線、雙曲線。</p><div class="formula">截面角度決定曲線種類</div></details><details><summary>四種曲線辨識</summary><p>封閉卵形是橢圓、開口單支是拋物線、兩支分開是雙曲線；數B只辨識與應用，不推方程式。</p><div class="formula">橢圓／拋物線／雙曲線</div></details><details><summary>生活中的圓錐曲線</summary><p>衛星軌道、拋物面天線、冷卻塔外形，先連情境再記名稱。此章數B專屬。</p><div class="formula">先辨形、再連情境</div></details>`},
+{t:'第四冊B・矩陣與資料表格',b:`<details open><summary>資料表格與矩陣</summary><p>矩陣先當資料表：列、行意義要標清，加減與係數積同位置運算。</p><div class="formula">同型矩陣才能相加</div></details><details><summary>矩陣乘法</summary><p>列乘行再相加，意義常是加權總和；順序不可交換。</p><div class="formula">(AB)ij=Σ aik·bkj</div></details><details><summary>二階反方陣</summary><p>行列式不為 0 才有反方陣；數B到此為止，線性變換深究是數A。</p><div class="formula">A⁻¹=1/(ad-bc) [[d,-b],[-c,a]]</div></details>`},
+{t:'第四冊B・條件機率',b:`<details open><summary>條件機率</summary><p>已知條件發生，樣本空間縮小；先畫樹狀圖或列聯表。</p><div class="formula">P(A|B)=P(A∩B)/P(B)</div></details><details><summary>獨立事件</summary><p>互不影響才可把機率相乘；不要把互斥誤當獨立。</p><div class="formula">P(A∩B)=P(A)P(B)</div></details><details><summary>貝氏定理的生活判讀</summary><p>篩檢、品質檢驗先分先驗與後驗；數B重情境判讀與列聯表。</p><div class="formula">P(A|B)=P(B|A)P(A)/P(B)</div></details>`},
+];
+const lecturesPhysics=[
+{t:'物理・運動與力',b:`<details open><summary>一、描述運動：位置、速度與加速度</summary><p>物理學描述運動時，先選定參考點與正方向，再談位置如何隨時間改變。位移是末位置減初位置，具有方向；路程則是實際走過的長度，沒有方向。平均速度等於位移除以時間，瞬時速度則是某一時刻速度的大小與方向，行車速度表顯示的接近後者。</p><p>加速度描述速度改變的快慢。速度變大、變小或方向改變，都可能有加速度；在彎道上即使速率不變，方向持續改變，仍存在指向彎道內側的加速度。判讀圖形時要分清：位置—時間圖的斜率代表速度，速度—時間圖的斜率代表加速度，速度—時間圖與時間軸圍成的面積代表位移。</p><div class="formula">平均速度 v＝Δx／Δt　｜　加速度 a＝Δv／Δt</div><p>等加速度直線運動可用三條關係整理：末速等於初速加加速度乘時間；位移等於初速乘時間再加二分之一加速度乘時間平方；末速平方等於初速平方加兩倍加速度乘位移。選公式的訣竅是先列已知量，再找缺少哪一個量，避免盲目代入。</p></details><details><summary>二、牛頓運動定律與受力分析</summary><p>牛頓第一定律說明：物體所受合力為零時，靜者恆靜，動者維持等速度直線運動。這不是說運動需要力維持，而是說改變運動狀態需要合力。日常生活中物體常因摩擦力而停下，正是合力不為零的結果。</p><p>第二定律把合力、質量與加速度連在一起。質量代表物體抗拒速度改變的程度，稱為慣性；同一合力作用下，質量越大，加速度越小。第三定律則指出作用力與反作用力大小相等、方向相反，但作用在兩個不同物體上，因此不能互相抵消。例如人推牆時，牆也推人，兩股力分別作用於牆與人。</p><div class="formula">合力 F＝ma　（F、a 同方向；單位：N、kg、m/s²）</div><p>解題先畫受力圖：重力、支持力、摩擦力、張力與外加推拉力逐一標出，再選座標軸分解。靜摩擦力會隨外力調整，上限與正向力有關；動摩擦力方向與相對滑動方向相反。不要先猜加速度方向，應由合力方向決定。</p></details><details><summary>三、重力、拋體與圓周運動</summary><p>在地表附近，自由落體的加速度約為 9.8 m/s²，方向向下，與物體質量無關，前提是空氣阻力可忽略。水平拋射可拆成水平等速度運動與鉛直自由落體兩部分，兩者共用同一段時間；斜向拋射則把初速分解為水平與鉛直分量，最高點鉛直速度為零，但水平速度仍存在。</p><p>萬有引力使物體彼此吸引，大小與兩質量乘積成正比、與距離平方成反比。衛星繞地球運行時，重力提供向心力；所謂失重並非沒有重力，而是太空人與太空站一起自由落下，彼此間支持力近乎為零。</p><div class="formula">重力 W＝mg　｜　向心加速度 a＝v²／r　｜　萬有引力 F＝Gm₁m₂／r²</div><p>圓周運動的向心力不是額外多出的一股力，而是重力、張力、摩擦力或其合力扮演的角色。分析時先問「哪一股力指向圓心」，再寫方程式，觀念便不會混亂。</p></details>`},
+{t:'物理・功與能量',b:`<details open><summary>一、功：力沿位移方向做的事</summary><p>物理學的「功」有嚴格定義：力使物體沿力的分量方向移動，才算做功。提著書包水平走路，手的向上拉力與水平位移垂直，對書包做功為零；人感到疲累，是肌肉內部消耗化學能，並不違反物理定義。</p><p>功是純量，可正可負。力與位移同方向做正功，相反做負功，垂直不做功。摩擦力通常做負功，把力學能轉為熱；重力做功只與起訖高度差有關，與路徑無關，這類力稱為保守力。</p><div class="formula">功 W＝F·d·cosθ　｜　功率 P＝W／t＝F·v（同方向時）</div><p>功率表示做功快慢，單位瓦特。同一件事做得越快，所需平均功率越大；電器標示的瓦數，說的正是每秒消耗或轉換能量的速率。</p></details><details><summary>二、動能、位能與力學能守恆</summary><p>運動中的物體具有動能，與質量成正比、與速率平方成正比，因此速率加倍，動能變為四倍，這也是高速行車煞車距離大幅增加的原因。重力位能則與質量、高度有關；高度的零點可任意選定，重要的是高度差。</p><p>合力做的功等於動能變化，稱為功能定理。若只有重力等保守力做功，動能與位能之和保持不變，稱為力學能守恆；若有摩擦力，力學能會減少，差額轉為熱能等其他形式，總能量仍守恆。</p><div class="formula">動能 K＝½mv²　｜　重力位能 U＝mgh　｜　K＋U＝定值（僅保守力做功）</div><p>滑水道、單擺與自由落體都可用能量觀點快速求速率，不必追蹤每一瞬間的加速度。前提是先確認摩擦與空氣阻力是否可忽略，否則必須把損失的能量計入。</p></details><details><summary>三、動量、衝量與碰撞</summary><p>動量是質量與速度的乘積，具有方向。力作用一段時間造成的動量變化稱為衝量；同樣的動量變化，作用時間越長，平均力越小。安全氣囊、跳高墊與接球時手往後收，都是延長作用時間以降低衝擊力。</p><p>系統所受外力衝量可忽略時，總動量守恆。碰撞可分為彈性與非彈性：彈性碰撞同時守恆動量與動能；非彈性碰撞動量守恆但動能減少，兩物黏在一起時動能損失最多。爆炸與反衝則是內力把化學能轉為動能，總動量仍守恆。</p><div class="formula">動量 p＝mv　｜　衝量 J＝F·Δt＝Δp</div><p>處理碰撞先選系統與正方向，寫碰撞前後總動量，再依題意判斷動能是否守恆。方向符號錯誤是最常見的失分來源。</p></details>`},
+{t:'物理・電與磁',b:`<details open><summary>一、電荷、電場與電位</summary><p>物質由帶正電的質子與帶負電的電子組成，摩擦起電是電子轉移，不是創造電荷，總電荷守恆。同性電荷相斥、異性相吸，庫侖定律指出電力與電荷乘積成正比、與距離平方成反比，形式與萬有引力相似，但電力可吸引也可排斥。</p><p>電場描述單位正電荷在某處所受的力，方向即正電荷受力方向。電位則是單位電荷的電位能；電荷由高電位移向低電位時，電場做正功。閃電、靜電吸附與電容器儲能，背後都是電荷分離與電場作用。</p><div class="formula">庫侖力 F＝kq₁q₂／r²　｜　電場 E＝F／q　｜　電位差 ΔV＝W／q</div><p>導體內自由電子容易移動，絕緣體則不易。接地是提供電荷進出的通路，使物體電位與大地接近，常用於消除靜電與安全防護。</p></details><details><summary>二、電流、電阻與電路</summary><p>電流是單位時間通過截面的電荷量，方向約定為正電荷流動方向，與電子實際移動方向相反。電壓推動電荷，電阻阻礙電流；歐姆定律適用於許多金屬導體，但溫度改變時電阻也會改變，燈絲便是明顯例子。</p><p>串聯電路電流相同、電壓分配，總電阻為各電阻之和；並聯電路電壓相同、電流分配，總電阻比任一支路都小。家庭插座採並聯，使各電器得到相同電壓且可獨立開關；但並聯電器越多，總電流越大，超過負載便可能使電線過熱，保險絲與無熔絲開關因此重要。</p><div class="formula">歐姆定律 V＝IR　｜　電功率 P＝VI＝I²R＝V²／R</div><p>電費以度計算，一度等於一千瓦使用一小時的電能。估算家電耗電時，用功率乘使用時間，再換算為度，便能比較不同使用習慣的成本。</p></details><details><summary>三、磁場、電磁感應與電磁波</summary><p>移動電荷產生磁場，通電導線周圍有環形磁場，線圈通電後行為類似磁鐵。磁場對運動電荷與通電導線施力，馬達利用此原理把電能轉為動能；方向判斷可用右手定則，重點是力同時垂直於電流與磁場。</p><p>法拉第定律指出，穿過線圈的磁通量改變時會產生感應電動勢；磁鐵插入或抽出線圈、線圈轉動、電流大小改變，都能造成變化。發電機與變壓器皆由此而來，變壓器只能改變交流電壓，正因需要持續變化的磁通量。</p><div class="formula">感應電動勢大小 ∝ 磁通量變化率　｜　電磁波速 c＝fλ</div><p>變化的電場與磁場彼此生成，形成電磁波，在真空中以光速傳播。無線電波、微波、紅外線、可見光、紫外線與 X 射線本質相同，差別只在頻率與波長，能量則隨頻率增加。</p></details>`},
+{t:'物理・波動、光與聲',b:`<details open><summary>一、波的基本性質</summary><p>波是擾動與能量的傳播，介質本身只在原地附近振動，不隨波整體前進。繩波與水波屬於力學波，需要介質；電磁波可在真空中傳播。波長是一次完整振動的空間長度，頻率是每秒振動次數，週期則是完成一次振動所需時間。</p><p>波速由介質性質決定，頻率由波源決定；波進入另一介質時頻率不變，波速與波長隨之改變。兩波相遇時位移相加，稱為疊加原理；同相加強、反相減弱，形成干涉。波繞過障礙物或通過小孔後散開，稱為繞射，波長與孔徑越接近，現象越明顯。</p><div class="formula">波速 v＝fλ　｜　週期 T＝1／f</div><p>駐波由兩列反向行進的同頻率波疊加而成，節點不振動、腹點振幅最大。弦樂器與管樂器的音高，正是由弦長或管長決定的駐波條件控制。</p></details><details><summary>二、聲音的產生與傳播</summary><p>聲音源於物體振動，經介質以疏密波傳播，需要介質，真空中無法傳聲。聲速在固體中通常最快、液體次之、氣體最慢，且隨溫度上升而增加；光速遠大於聲速，因此先見閃電、後聞雷聲，可用時間差估計距離。</p><p>音調由頻率決定，響度與振幅及距離有關，音色則取決於泛音組成。聲音遇到界面會反射形成回聲；波源與觀察者相對運動時，接收頻率改變，稱為都卜勒效應，救護車接近時音調較高、遠離時較低即為例證。</p><div class="formula">距離估計 d≈聲速×時間差　（空氣中聲速約 340 m/s，視溫度而定）</div><p>分貝以對數尺度表示聲音強度，增加 10 分貝約代表強度變為十倍。長時間暴露於高分貝環境會損傷聽力，降噪耳機多利用反相聲波抵消環境噪音。</p></details><details><summary>三、光的反射、折射與成像</summary><p>光在均勻介質中直線傳播，遇到光滑表面遵循反射定律：入射角等於反射角。平面鏡成正立、等大、左右相反的虛像；凹面鏡可匯聚光線，凸面鏡視野較廣，常用於路口與車輛後視。</p><p>光進入不同介質時速度改變，方向隨之偏折，稱為折射。由光疏介質進入光密介質時偏向法線，反之偏離法線；角度夠大時可能發生全反射，光纖通訊與鑽石閃耀皆與此有關。透鏡成像可用光線追跡判斷：凸透鏡可成實像或放大虛像，凹透鏡恆成縮小正立虛像。</p><div class="formula">折射定律 n₁sinθ₁＝n₂sinθ₂　｜　透鏡公式 1／f＝1／p＋1／q</div><p>光的色散是因不同顏色在介質中折射率略有不同，稜鏡與彩虹皆由此形成。眼睛的近視與遠視，則是影像焦點落在視網膜前或後，需以凹透鏡或凸透鏡校正。</p></details>`},
+{t:'物理・熱與能量',b:`<details open><summary>一、溫度、熱與熱平衡</summary><p>溫度反映物質粒子平均動能的高低，熱則是因溫度差而傳遞的能量，兩者不可混為一談。一杯熱水溫度高但總熱能未必多於一大桶溫水，因為熱能還與質量有關。兩物接觸後熱由高溫流向低溫，直到溫度相同，達到熱平衡。</p><p>熱傳播有三種方式：傳導靠粒子碰撞，金屬通常良好；對流靠流體整體流動，暖空氣上升、冷空氣下降；輻射以電磁波傳遞，不需介質，太陽熱量即以此抵達地球。保溫瓶同時減少三者：真空層阻傳導與對流，鍍銀表面減少輻射。</p><div class="formula">熱平衡：高溫物放熱＝低溫物吸熱（忽略散失時）</div><p>攝氏與絕對溫度換算為 K＝°C＋273.15。涉及氣體定律與輻射時必須使用絕對溫度，因為零下攝氏溫度不代表粒子停止運動。</p></details><details><summary>二、比熱、熱容量與相變</summary><p>比熱表示單位質量物質溫度升高一度所需的熱量。水的比熱大，升溫與降溫都慢，因此沿海地區日夜溫差較小，水也常作冷卻劑。熱容量則是整個物體的吸熱能力，等於質量乘比熱。</p><p>物質熔化、汽化時吸收的熱用於改變粒子排列與間距，溫度保持不變，稱為潛熱；凝固與凝結則放出潛熱。流汗散熱利用汗水蒸發帶走潛熱，冰箱與冷氣則藉冷媒相變搬運熱量。</p><div class="formula">熱量 Q＝mcΔT　｜　相變熱 Q＝mL</div><p>計算混合溫度時，先寫放熱等於吸熱，再解未知溫度。若過程包含相變，必須分段處理：先升溫、再相變、再升溫，不可只套一條公式。</p></details><details><summary>三、氣體、熱力學與能量轉換</summary><p>理想氣體的壓力、體積、溫度與莫耳數滿足 PV＝nRT。定溫時壓力與體積成反比，定壓時體積與絕對溫度成正比。氣體壓力源於粒子撞擊容器壁，溫度越高、粒子越快，撞擊越劇烈。</p><p>熱力學第一定律即能量守恆：系統內能變化等於吸收的熱減去對外做的功。第二定律指出熱不會自發由低溫流向高溫而不造成其他變化，任何熱機效率都無法達到百分之百，必有部分熱排到低溫處。</p><div class="formula">理想氣體 PV＝nRT　｜　ΔU＝Q－W　｜　效率 η＝有用輸出／總輸入</div><p>發電、交通與家電的每一次能量轉換都有損失，多半最終變為熱。節能的物理意義，是減少不必要的轉換與散失，而非創造能量。</p></details>`},
+{t:'物理・現代物理與探究實作',b:`<details open><summary>一、光電效應與量子觀念</summary><p>十九世紀末，古典物理無法解釋光電效應：照射金屬的光頻率低於門檻時，無論多亮都打不出電子；頻率夠高時，即使微弱也能立刻產生光電流。愛因斯坦提出光由光子組成，每顆光子能量與頻率成正比，電子吸收一顆光子後，扣除逃逸所需的功函數，剩餘成為動能。</p><p>量子觀念也出現在原子光譜：原子只能處於特定能階，電子躍遷時吸收或放出特定頻率的光，因此每種元素有獨特光譜，如同指紋。波粒二象性則指出光與電子同時具有波與粒子性質，實驗安排決定我們觀察到哪一面。</p><div class="formula">光子能量 E＝hf　｜　光電效應 hf＝功函數＋最大動能</div><p>雷射、太陽能電池、條碼掃描與夜視設備，都建立在光與物質能量交換的量子圖像上。亮度增加代表光子數目變多，頻率增加才代表每顆光子能量變大，兩者務必分清。</p></details><details><summary>二、原子核、輻射與相對論入門</summary><p>原子核由質子與中子組成，質子數決定元素種類。部分原子核不穩定，會自發放出α、β或γ輻射而衰變，半衰期表示半數原子核衰變所需的時間，可用於考古定年與醫學示蹤。核分裂與核融合中，質量略有減少，轉換為巨大能量。</p><p>狹義相對論以光速不變為出發點，推得高速運動時時間膨脹、長度收縮，質量與能量可互相轉換。這些效應在日常速度下微乎其微，但在粒子加速器與衛星定位系統中必須計入，否則誤差會迅速累積。</p><div class="formula">質能關係 E＝mc²　｜　半衰期：每經一個半衰期，數量減半</div><p>輻射防護三原則是縮短時間、拉開距離、設置屏蔽。輻射本身無所謂好壞，劑量與用途決定風險與效益，醫療影像便是在資訊與劑量之間取捨。</p></details><details><summary>三、探究實作：從問題到證據</summary><p>探究始於可檢驗的問題與假設，接著設計實驗：一次只改變一個自變因，控制其他條件，量測應變因，並重複多次以評估隨機誤差。對照組的意義，是讓結果差異能歸因於所改變的條件，而非其他因素。</p><p>數據處理要交代單位、有效數字與不確定度；圖表應標明軸名、單位與趨勢。相關不必然代表因果，結論只能在證據支持的範圍內陳述，並指出限制與改進方向。單擺週期與擺長、自由落體與質量、摩擦力與正向力等主題，都是練習控制變因的經典題材。</p><div class="formula">自變因（改變）→ 應變因（量測）；控制變因（保持相同）</div><p>學測探究題常給情境與數據表，要求判斷變因、讀圖趨勢或指出設計缺陷。作答時先圈出「改變什麼、量什麼、什麼不變」，再看結論是否超出數據範圍，通常即可排除多數選項。</p></details>`}
+];
+const questionsPhysics=[
+{subject:'science',field:'physics',u:'運動與力',q:'某物體的速度—時間圖為一條斜率為正的直線。下列敘述何者正確？',o:['物體作等速度運動','圖線與時間軸圍成的面積代表加速度','圖線斜率代表物體的加速度','物體的位移必為零'],a:2,e:'速度—時間圖的斜率為速度變化除以時間，即加速度；圖線下面積代表位移。斜率為正且不為零，表示速度持續增加，不是等速度運動。'},
+{subject:'science',field:'physics',u:'運動與力',q:'質量 2 kg 的物體在光滑水平面上受到 10 N 的水平合力，其加速度大小為何？',o:['5 m/s²','0.2 m/s²','12 m/s²','20 m/s²'],a:0,e:'依牛頓第二定律 a＝F／m＝10／2＝5 m/s²，方向與合力相同。'},
+{subject:'science',field:'physics',u:'運動與力',q:'忽略空氣阻力，一顆球自高處水平拋出。飛行過程中，下列何者保持不變？',o:['鉛直速度','速率','加速度方向與大小皆改變','水平速度'],a:3,e:'水平方向不受力，水平速度不變；鉛直方向受重力加速，速率因此增加，加速度恆為重力加速度向下。'},
+{subject:'science',field:'physics',u:'功與能量',q:'一人提著行李沿水平路面等速行走，手的向上拉力對行李所做的功為何？',o:['正功','零','負功','與行李重量成正比'],a:1,e:'拉力向上、位移水平，兩者垂直，cos90°＝0，故做功為零。人感到疲累源於肌肉內部消耗化學能。'},
+{subject:'science',field:'physics',u:'功與能量',q:'忽略摩擦與空氣阻力，物體自靜止由高度 h 處落下，著地速率與下列何者成正比？',o:['h 的平方根','h','h 的平方','質量'],a:0,e:'力學能守恆 mgh＝½mv²，得 v＝√(2gh)，速率與高度平方根成正比，且與質量無關。'},
+{subject:'science',field:'physics',u:'電與磁',q:'兩個電阻 6 Ω 與 3 Ω 串聯後接上 18 V 電源，電路中的電流為何？',o:['1 A','3 A','6 A','2 A'],a:3,e:'串聯總電阻為 6＋3＝9 Ω，電流 I＝V／R＝18／9＝2 A，串聯各處電流相同。'},
+{subject:'science',field:'physics',u:'電與磁',q:'一電器接在 110 V 電源上，消耗功率 550 W，則通過的電流為何？',o:['0.2 A','5 A','2 A','20 A'],a:1,e:'由 P＝VI 得 I＝P／V＝550／110＝5 A。'},
+{subject:'science',field:'physics',u:'電與磁',q:'磁鐵靜止放在線圈旁邊不動時，線圈中沒有感應電流，主要原因為何？',o:['磁鐵的磁場太弱','線圈電阻為零','穿過線圈的磁通量沒有改變','磁場無法穿過線圈'],a:2,e:'電磁感應需要磁通量隨時間改變；磁鐵靜止時磁通量恆定，不產生感應電動勢。'},
+{subject:'science',field:'physics',u:'波動、光與聲',q:'一列波的頻率為 5 Hz、波長為 0.4 m，其波速為何？',o:['2 m/s','0.08 m/s','1.25 m/s','12.5 m/s'],a:0,e:'波速 v＝fλ＝5×0.4＝2 m/s。'},
+{subject:'science',field:'physics',u:'波動、光與聲',q:'光由水中斜射入空氣時，下列敘述何者正確？',o:['頻率改變，波長不變','折射光偏向法線','光速變慢','折射光偏離法線'],a:3,e:'水為光密介質、空氣為光疏介質，光進入空氣後速度變快、偏離法線；頻率由光源決定，保持不變，波長隨波速改變。'},
+{subject:'science',field:'physics',u:'熱與能量',q:'質量相同的水與沙子吸收相同熱量，沙子升溫較多，主要原因為何？',o:['沙子的比熱較大','沙子的比熱較小','水不會吸熱','沙子的質量較大'],a:1,e:'由 Q＝mcΔT，質量與熱量相同時，比熱越小，溫度變化越大。水的比熱大，升溫較慢。'},
+{subject:'science',field:'physics',u:'現代物理與探究',q:'以低頻率的強光照射金屬表面，始終無法打出光電子；改用高頻率的弱光卻能打出。此現象說明何者？',o:['光的能量只與亮度有關','電子質量隨光強改變','每顆光子能量與頻率有關，須超過門檻','金屬溫度決定光電流'],a:2,e:'光電效應顯示光子能量 E＝hf，頻率低於門檻時單顆光子能量不足以使電子逃逸，增加亮度只是增加光子數目，無濟於事。'}
+];
+const formulasPhysics=[
+['牛頓第二定律','F＝ma','合力決定加速度：力越大、質量越小，速度改變越快，方向與合力相同。','science:physics'],
+['等加速度運動','v＝v₀＋at；Δx＝v₀t＋½at²','加速度固定時，用初速、時間與加速度推算末速和位移，先列已知量再選公式。','science:physics'],
+['功與功率','W＝Fd·cosθ；P＝W／t','力沿位移方向的分量才做功；功率表示做功的快慢，單位為瓦特。','science:physics'],
+['力學能守恆','½mv²＋mgh＝定值','只有重力等保守力做功時，動能與重力位能互相轉換而總和不變。','science:physics'],
+['歐姆定律與電功率','V＝IR；P＝VI','電壓推動電流、電阻阻礙電流；功率等於電壓乘電流，可估算耗電與電費。','science:physics'],
+['波速關係','v＝fλ','波速等於頻率乘波長；換介質時頻率不變，波速與波長一起改變。','science:physics'],
+['熱量與比熱','Q＝mcΔT','吸熱多寡由質量、比熱與溫差決定；水的比熱大，升降溫都慢。','science:physics'],
+['光子能量','E＝hf','光的能量以光子為單位，每顆能量隨頻率增加；亮度代表光子數目多寡。','science:physics']
+];
+
+const lecturesChemistry=[
+{t:'化學・物質的量與計量',b:`<details open><summary>一、莫耳：把微觀粒子換算成可秤量的數量</summary><p>原子與分子小到無法逐一清點，化學家因此使用「莫耳」作為計量單位。1 莫耳物質含有約 6.02×10<sup>23</sup> 個粒子，這個數稱為亞佛加厥常數。莫耳數不是質量，也不是體積，而是粒子數量的單位；同樣 1 莫耳的水與 1 莫耳的二氧化碳，分子數相同，質量卻不同。</p><p>判斷題目時先分清楚所求的是粒子數、莫耳數、質量還是氣體體積，再選用對應關係，避免把不同物理量直接相加或比較。</p><div class="formula">粒子數 N ＝ 莫耳數 n × 6.02×10<sup>23</sup></div></details><details><summary>二、莫耳質量與化學式</summary><p>1 莫耳物質的質量稱為莫耳質量，數值上等於相對原子質量或相對分子質量，單位為 g/mol。例如水的相對分子質量約為 18，1 莫耳水約重 18 公克；二氧化碳的相對分子質量約為 44，1 莫耳約重 44 公克。</p><p>化學式中的下標代表一個分子或式單位中所含的原子個數。計算莫耳質量時，要把每種元素的相對原子質量乘上個數後加總；遇到括號時，括號內的原子個數都要乘上括號外的下標。</p><div class="formula">莫耳數 n ＝ 質量 m ÷ 莫耳質量 M</div></details><details><summary>三、化學反應的定量關係</summary><p>平衡後的化學反應式中，係數表示反應物與產物的莫耳數比例，而不是質量比例。例如氫氣與氧氣生成水的反應，2 莫耳氫氣與 1 莫耳氧氣生成 2 莫耳水；換算成質量時，必須再乘上各自的莫耳質量。</p><p>解題步驟是：先平衡反應式，再把已知量換成莫耳數，依係數比例求出目標物的莫耳數，最後換回題目要求的質量、體積或粒子數。若一種反應物不足，它會先耗盡，稱為限量試劑，產量由它決定。</p><div class="formula">反應式係數比 ＝ 莫耳數比（不是質量比）</div></details>`},
+{t:'化學・原子構造與週期性',b:`<details open><summary>一、原子核與電子排布</summary><p>原子由原子核與核外電子組成。原子核含質子與中子，質子數決定元素種類，稱為原子序；質子數與中子數之和稱為質量數。同位素是質子數相同、中子數不同的原子，化學性質相近，但質量不同。</p><p>中性原子的電子數等於質子數。電子依能量高低分布在不同殼層，最外層電子稱為價電子，對化學反應的影響最大。離子是原子得失電子後形成的粒子：失去電子帶正電，得到電子帶負電，但質子數不變。</p><div class="formula">質量數 ＝ 質子數 ＋ 中子數；中性原子：電子數 ＝ 質子數</div></details><details><summary>二、週期表的組織邏輯</summary><p>元素週期表依原子序排列，同一橫列稱為週期，同一縱行稱為族。同族元素價電子數相同，因此化學性質相似；例如鹼金屬容易失去 1 個電子，鹵素容易得到 1 個電子，鈍氣的價電子層已填滿，性質最安定。</p><p>週期表不是背誦清單，而是一張性質地圖。知道元素的位置，就能初步推測它的價電子數、常見離子電荷、與氧或水反應的傾向，以及它屬於金屬、非金屬或類金屬。</p><div class="formula">同族 → 價電子數相同 → 化學性質相似</div></details><details><summary>三、週期性趨勢</summary><p>同一週期由左向右，原子核電荷增加，對電子的吸引增強，原子半徑大致減小，金屬性減弱、非金屬性增強。同一族由上向下，電子殼層增加，原子半徑增大，最外層電子受核吸引較弱，金屬的反應性通常增強。</p><p>這些趨勢是「大致」規律，遇到具體元素仍要結合電子排布判斷。學測常以圖表或未知元素位置出題，關鍵是先定位族與週期，再推論性質，而不是只背單一元素的事實。</p><div class="formula">同週期左→右：半徑漸小；同族上→下：半徑漸大</div></details>`},
+{t:'化學・化學鍵與物質性質',b:`<details open><summary>一、離子鍵、共價鍵與金屬鍵</summary><p>化學鍵是原子間的吸引作用。金屬原子把電子轉移給非金屬原子，形成正、負離子並互相吸引，稱為離子鍵；非金屬原子之間共用電子對，稱為共價鍵；金屬內部則是金屬陽離子與自由移動的電子之間的吸引，稱為金屬鍵。</p><p>判斷鍵型時先看組成元素的種類與電負度差異。電負度是原子吸引共用電子的能力，差異越大，電子分布越偏向一方，鍵的離子性越明顯。</p><div class="formula">離子鍵：電子轉移；共價鍵：電子共用；金屬鍵：陽離子＋自由電子</div></details><details><summary>二、分子形狀與極性</summary><p>分子中電子對彼此排斥，會採取使排斥最小的空間排列，這決定了分子的形狀。例如甲烷呈四面體形，水分子因氧原子上有未共用電子對，呈彎曲形。</p><p>鍵的極性與分子形狀共同決定分子整體是否為極性分子。二氧化碳的兩個碳氧鍵雖有極性，但分子呈直線形、方向相反而互相抵消，整體為非極性；水分子呈彎曲形，極性無法抵消，整體為極性分子。極性相近的物質較容易互溶，這就是「相似相溶」的概念。</p><div class="formula">分子極性 ＝ 鍵極性 ＋ 分子形狀是否對稱抵消</div></details><details><summary>三、由結構推測性質</summary><p>離子化合物通常熔點較高，固態不導電，熔融或溶於水後離子可自由移動而導電。金屬因自由電子而導電、導熱且具延展性。分子化合物多半熔沸點較低，多數不導電，但酸溶於水會解離出離子而導電。</p><p>分子間作用力也會影響沸點與溶解度。氫鍵是較強的分子間作用力，存在於含氫與氮、氧、氟結合的分子之間，是水沸點異常高、冰密度小於液態水的重要原因。把「結構—作用力—性質」連起來思考，是本章最重要的解題主線。</p><div class="formula">結構決定作用力，作用力決定熔沸點、導電性與溶解度</div></details>`},
+{t:'化學・酸鹼與氧化還原',b:`<details open><summary>一、酸鹼的概念與 pH 值</summary><p>在水溶液中能釋放氫離子（H<sup>+</sup>）的物質表現出酸性，能釋放氫氧根離子（OH<sup>-</sup>）或接受氫離子的物質表現出鹼性。pH 值用來表示溶液的酸鹼程度：pH 小於 7 為酸性，等於 7 為中性，大於 7 為鹼性（在 25°C 時）。</p><p>pH 是對數尺度，pH 每相差 1，氫離子濃度相差 10 倍。例如 pH＝2 的溶液，氫離子濃度是 pH＝4 溶液的 100 倍。稀釋酸性溶液會使 pH 上升並趨近 7，但單靠加水稀釋不會使酸性溶液變成鹼性。</p><div class="formula">pH ＝ －log[H<sup>+</sup>]；pH 差 1 → [H<sup>+</sup>] 差 10 倍</div></details><details><summary>二、中和反應與鹽類</summary><p>酸與鹼反應生成鹽與水，稱為中和反應，本質是氫離子與氫氧根離子結合生成水。中和後溶液是否呈中性，要看酸與鹼是否恰好完全反應，以及生成的鹽溶於水後是否水解，不能一概而論。</p><p>滴定是利用已知濃度的溶液測定未知濃度的實驗方法。操作時要使用指示劑判斷終點，並重複測量取合理平均；探究實作中還應注意滴定管讀數、氣泡排除與逐滴加入等細節，減少系統誤差。</p><div class="formula">H<sup>+</sup> ＋ OH<sup>-</sup> → H<sub>2</sub>O（中和反應的本質）</div></details><details><summary>三、氧化還原與日常生活</summary><p>氧化與還原同時發生：失去電子的過程稱為氧化，得到電子的過程稱為還原。判斷時可看氧化數的變化，氧化數上升代表被氧化，下降代表被還原。燃燒、金屬生鏽、電池放電與呼吸作用都涉及氧化還原。</p><p>鐵生鏽需要氧氣與水同時存在，防鏽方法包括塗漆隔絕、鍍鋅保護，以及利用更活潑金屬優先氧化的犧牲陽極法。電池則是把氧化還原反應的電子流引出做功，負極發生氧化、正極發生還原。</p><div class="formula">氧化：失電子、氧化數上升；還原：得電子、氧化數下降</div></details>`},
+{t:'化學・反應能量、速率與平衡',b:`<details open><summary>一、放熱與吸熱反應</summary><p>化學反應伴隨能量變化。反應後能量降低、向外界釋放熱量的稱為放熱反應，例如燃燒與中和；需要從外界吸收熱量才能進行的稱為吸熱反應，例如碳酸鈣受熱分解。</p><p>判斷時可比較反應物與產物的總能量：產物能量較低為放熱，產物能量較高為吸熱。能量圖還能顯示活化能，也就是反應物要先跨越的能量障礙；活化能越高，反應通常越慢，但與整體放熱或吸熱是兩件不同的事。</p><div class="formula">產物能量 ＜ 反應物能量 → 放熱；反之 → 吸熱</div></details><details><summary>二、影響反應速率的因素</summary><p>反應速率表示單位時間內反應物減少或產物增加的快慢。提高溫度使粒子動能增加、有效碰撞更頻繁；提高濃度或氣體壓力使單位體積粒子數增加；增大固體表面積使接觸機會增加，這些都會加快反應。</p><p>催化劑提供活化能較低的反應途徑，能加快反應但本身在反應前後不被消耗，也不改變產物的總能量。探究實驗設計時，每次只改變一個變因、其餘條件保持相同，才能把速率變化歸因於該變因。</p><div class="formula">升溫、增濃、增表面積、加催化劑 → 速率通常加快</div></details><details><summary>三、可逆反應與化學平衡</summary><p>有些反應能同時向正、逆兩個方向進行，稱為可逆反應。當正反應速率等於逆反應速率時，系統達到化學平衡；此時各物質濃度不再改變，但微觀上反應仍持續進行，屬於動態平衡。</p><p>改變濃度、溫度或氣體壓力會使平衡移動，系統會朝減弱外加改變的方向調整，這稱為勒沙特列原理。例如增加反應物濃度，平衡向生成產物方向移動；升溫則使平衡向吸熱方向移動。催化劑只縮短達到平衡的時間，不改變平衡位置。</p><div class="formula">平衡時：正速率 ＝ 逆速率，濃度不變但反應不停</div></details>`},
+{t:'化學・有機化學、生活與永續',b:`<details open><summary>一、有機化合物的骨架</summary><p>有機化合物以碳為骨架，碳原子能形成四個共價鍵，並能彼此連接成長鏈、支鏈或環狀結構，因此種類極多。只含碳與氫的稱為烴類：烷類只有單鍵，烯類含碳碳雙鍵，炔類含碳碳參鍵；不飽和程度越高，通常反應性越強。</p><p>官能基是決定有機物主要性質的原子團，例如醇類的羥基、羧酸的羧基、酯類的酯基。辨識官能基，就能推測物質的溶解性、酸鹼性與典型反應，這是閱讀生活化學題目的基本功。</p><div class="formula">碳形成四鍵；官能基決定有機物的主要性質</div></details><details><summary>二、聚合物與生活材料</summary><p>許多小分子（單體）連接成長鏈大分子，稱為聚合物。聚乙烯由乙烯加成聚合而成，廣泛用於塑膠袋與容器；蛋白質、澱粉與纖維素則是天然聚合物，分別由胺基酸或葡萄糖單位組成。</p><p>塑膠質輕、耐用、成本低，但多數不易分解。認識塑膠分類標誌有助於回收，但回收前仍需清潔與分類；減量、重複使用與選擇可分解材料，則是從源頭減少廢棄物的作法。</p><div class="formula">單體聚合 → 聚合物；材料選擇要同時考慮性能與廢棄去向</div></details><details><summary>三、化學與環境永續</summary><p>化石燃料燃燒產生二氧化碳，加劇溫室效應；含硫、含氮物質排放則可能形成酸雨。改善方向包括提高能源效率、使用再生能源、發展碳捕捉，以及在工業製程中減少有害副產物。</p><p>綠色化學主張從設計階段就預防污染：使用較安全的原料與溶劑、提高原子經濟性、減少廢棄物，並設計可分解的產品。面對環境議題時，應同時評估效益、成本、風險與證據品質，避免只憑單一數據下結論，這也是探究實作強調的科學素養。</p><div class="formula">綠色化學：預防勝於治理，從源頭減少污染與浪費</div></details>`}
+];
+const questionsChemistry=[
+{subject:'science',field:'chemistry',u:'物質的量與計量',q:'已知水的莫耳質量約為 18 g/mol。36 公克的水約含有多少莫耳的水分子？',o:['0.5 莫耳','1 莫耳','2 莫耳','18 莫耳'],a:2,e:'莫耳數＝質量÷莫耳質量＝36÷18＝2 莫耳。'},
+{subject:'science',field:'chemistry',u:'物質的量與計量',q:'在反應 2H2＋O2→2H2O 中，若 4 莫耳氫氣與足量氧氣完全反應，生成水的莫耳數為何？',o:['2 莫耳','6 莫耳','8 莫耳','4 莫耳'],a:3,e:'反應式係數比顯示氫氣與水的莫耳數比為 2：2＝1：1，故生成 4 莫耳水。'},
+{subject:'science',field:'chemistry',u:'原子構造與週期性',q:'某原子的質子數為 11、中子數為 12，下列敘述何者正確？',o:['原子序為 23','質量數為 23','中性時電子數為 12','與質子數 12 的原子互為同位素'],a:1,e:'質量數＝質子數＋中子數＝11＋12＝23；原子序等於質子數 11，中性時電子數也是 11。'},
+{subject:'science',field:'chemistry',u:'原子構造與週期性',q:'關於同一族元素性質的敘述，下列何者最正確？',o:['原子半徑完全相同','質量數相同','價電子數相同，化學性質相似','熔點必然相同'],a:2,e:'同族元素價電子數相同，因此化學性質相似；但半徑、質量與熔點仍會隨週期改變。'},
+{subject:'science',field:'chemistry',u:'化學鍵與物質性質',q:'下列哪一種物質在固態不導電，但熔融或溶於水後可以導電？',o:['氯化鈉','金屬銅','聚乙烯','蔗糖晶體'],a:0,e:'氯化鈉是離子化合物，固態時離子被固定無法移動；熔融或溶解後離子可自由移動而導電。'},
+{subject:'science',field:'chemistry',u:'化學鍵與物質性質',q:'二氧化碳分子整體為非極性，主要原因為何？',o:['碳氧鍵完全沒有極性','二氧化碳是離子化合物','二氧化碳不含電子','分子呈直線形，兩端鍵極性互相抵消'],a:3,e:'碳氧鍵有極性，但二氧化碳呈直線對稱形，兩鍵極性方向相反而抵消，整體為非極性。'},
+{subject:'science',field:'chemistry',u:'酸鹼與氧化還原',q:'在 25°C 時，某溶液 pH＝3，另一溶液 pH＝5。前者氫離子濃度約為後者的多少倍？',o:['2 倍','5 倍','20 倍','100 倍'],a:3,e:'pH 每差 1，氫離子濃度差 10 倍；相差 2，濃度相差 10 的 2 次方＝100 倍。'},
+{subject:'science',field:'chemistry',u:'酸鹼與氧化還原',q:'鐵釘生鏽的過程中，鐵發生了下列哪一種變化？',o:['得到電子，被還原','失去電子，被氧化','質子數增加','變成另一種元素'],a:1,e:'生鏽時鐵失去電子、氧化數上升，屬於氧化；鐵的質子數不變，仍是鐵元素。'},
+{subject:'science',field:'chemistry',u:'反應能量、速率與平衡',q:'下列哪一項作法通常能加快固體與溶液之間的反應速率？',o:['降低溶液溫度','減少溶液濃度','把反應容器密封避光','把固體磨成粉末以增大表面積'],a:3,e:'磨成粉末增大接觸表面積，粒子碰撞機會增加，反應速率加快。'},
+{subject:'science',field:'chemistry',u:'反應能量、速率與平衡',q:'關於催化劑的敘述，下列何者正確？',o:['降低活化能並加快達到平衡','會被反應消耗掉','能改變平衡時產物的比例','使吸熱反應變成放熱反應'],a:0,e:'催化劑提供活化能較低的途徑，加快反應並縮短達到平衡的時間，但不改變平衡位置與反應熱。'},
+{subject:'science',field:'chemistry',u:'有機化學、生活與永續',q:'乙烯分子含有碳碳雙鍵，許多乙烯分子連接成長鏈可形成聚乙烯。此過程稱為何？',o:['中和反應','氧化還原反應','聚合反應','沉澱反應'],a:2,e:'許多單體連接成聚合物的過程稱為聚合反應，乙烯聚合生成聚乙烯即為一例。'},
+{subject:'science',field:'chemistry',u:'有機化學、生活與永續',q:'下列哪一項最符合綠色化學「從源頭預防污染」的精神？',o:['先大量生產，再把廢棄物掩埋','設計製程時選用較安全原料並減少副產物','把污染物稀釋後排放','只在產品上市後加強回收宣導'],a:1,e:'綠色化學強調在設計階段預防污染，例如選用較安全原料、提高原子經濟性、減少廢棄物。'}
+];
+const formulasChemistry=[
+['莫耳與粒子數','N ＝ n × 6.02×10^23','粒子數等於莫耳數乘上亞佛加厥常數，把微觀數量換算成可計算的單位。','science:chemistry'],
+['莫耳數與質量','n ＝ m ÷ M','莫耳數等於質量除以莫耳質量，是質量與粒子數之間換算的橋梁。','science:chemistry'],
+['反應式係數比','係數比 ＝ 莫耳數比','平衡反應式的係數表示莫耳數比例，不是質量比例。','science:chemistry'],
+['質量數','質量數 ＝ 質子數 ＋ 中子數','質子數決定元素種類，質量數反映原子核中核子的總數。','science:chemistry'],
+['pH 值','pH ＝ －log[H+]','pH 差 1，氫離子濃度差 10 倍；小於 7 為酸性，大於 7 為鹼性。','science:chemistry'],
+['中和反應','H+ ＋ OH- → H2O','酸鹼中和的本質是氫離子與氫氧根離子結合生成水。','science:chemistry'],
+['氧化還原','氧化失電子，還原得電子','氧化數上升為氧化，下降為還原，兩者同時發生。','science:chemistry'],
+['化學平衡','正速率 ＝ 逆速率','平衡是動態的：濃度不變，但正逆反應仍持續進行。','science:chemistry']
+];
+
+const lecturesBiology=[
+{t:'生物・細胞與酵素',b:`<details open><summary>一、細胞是生命的基本單位，構造決定功能</summary><p>細胞由細胞膜界定內外，膜主要由磷脂雙層與蛋白質組成，具有選擇性通透：小而非極性的分子較易直接通過，離子、葡萄糖等則多需通道或載體蛋白協助。真核細胞內有膜狀胞器分工：粒線體進行有氧呼吸並產生多數 ATP，葉綠體進行光合作用，內質網與高基氏體參與蛋白質與脂質的合成、修飾與運送，溶體含消化酵素。原核細胞沒有細胞核與多數膜狀胞器，但仍有細胞膜、細胞質、核糖體與 DNA。比較細胞時，先問三件事：有沒有真正的細胞核、有沒有葉綠體或細胞壁、能量主要在哪裡產生，許多判斷題都能由此切入。</p><div class="formula">細胞膜：磷脂雙層＋蛋白質 → 選擇性通透；粒線體：呼吸作用產 ATP；葉綠體：光合作用固定碳</div></details><details><summary>二、物質進出細胞：濃度梯度與能量是關鍵</summary><p>擴散是分子由高濃度往低濃度的淨移動，不耗 ATP；滲透是水通過選擇性通透膜的擴散，水往溶質濃度較高、水勢較低的一側移動。促進性擴散仍順著濃度梯度，只是需要膜蛋白協助；主動運輸則逆濃度梯度，必須耗能，例如鈉鉀幫浦。胞吞與胞吐用膜囊泡運送大分子或顆粒。判斷運輸方式時，不要只看物質大小，要同時看方向是否逆梯度、是否需要蛋白質、是否耗能。植物細胞在低張溶液中吸水膨脹但受細胞壁限制；動物細胞缺乏細胞壁，在低張溶液中可能脹破。</p><div class="formula">順梯度不耗能：擴散／滲透／促進性擴散；逆梯度耗能：主動運輸；大分子進出：胞吞／胞吐</div></details><details><summary>三、酵素降低活化能，但不改變反應的總能量差</summary><p>酵素多為蛋白質，少數 RNA 也具催化功能。受質與酵素活性部位結合形成酵素受質複合體，酵素降低反應所需的活化能，使反應在溫和條件下更快進行；反應前後酵素本身不被消耗。溫度、酸鹼值、受質濃度與抑制劑都會影響速率：溫度太高或酸鹼值偏離最適範圍，可能使酵素變性而失去活性；受質增加到活性部位接近飽和時，速率趨於平台。競爭性抑制劑與受質爭奪活性部位，非競爭性抑制劑則結合其他位置並改變酵素形狀。探究實驗要控制單一變因，並設置對照組，才能把速率變化歸因於所操縱的因素。</p><div class="formula">酵素作用：降低活化能、加快速率；不改變反應物與產物的總能量差</div></details>`},
+{t:'生物・細胞分裂與分子遺傳',b:`<details open><summary>一、有絲分裂維持染色體數，減數分裂產生配子</summary><p>細胞週期包括間期與分裂期，DNA 在間期的 S 期複製，使每條染色體由兩條姊妹染色分體組成。有絲分裂依序經前期、中期、後期、末期，姊妹染色分體分離，產生兩個遺傳組成大致相同、染色體數與母細胞相同的子細胞，用於生長、修復與無性生殖。減數分裂進行兩次分裂：第一次同源染色體配對、可能發生互換，之後同源染色體分離，染色體數減半；第二次姊妹染色分體分離。結果形成四個單倍體細胞，遺傳組合彼此不同。受精使精卵的單倍體染色體組合，恢復二倍體，這是維持物種染色體數穩定的關鍵。</p><div class="formula">有絲分裂：2n → 2 個 2n；減數分裂：2n → 4 個 n；受精：n＋n → 2n</div></details><details><summary>二、DNA、RNA 與蛋白質：遺傳訊息的流向</summary><p>DNA 由核苷酸組成，含氮鹼基配對為 A 配 T、C 配 G，兩股反向平行。DNA 複製為半保留方式，每個新 DNA 分子保留一股舊股、合成一股新股。轉錄以 DNA 一股為模板合成 RNA，RNA 以 U 取代 T；轉譯在核糖體進行，mRNA 的三個鹼基為一個密碼子，對應一種胺基酸或終止訊號，tRNA 依反密碼子攜帶胺基酸，逐步形成多肽。真核生物的初級轉錄產物通常還要經剪接等加工才成為成熟 mRNA。理解這條流向，就能判斷突變發生在 DNA、轉錄或轉譯階段時，影響範圍有何不同。</p><div class="formula">DNA 轉錄成 RNA，RNA 轉譯成蛋白質；DNA 配對 A–T、C–G，RNA 中 A 配 U</div></details><details><summary>三、突變與基因表現調控</summary><p>突變是 DNA 序列的改變，包括鹼基取代、插入與缺失。插入或缺失若不是三的倍數，會造成讀框位移，後續胺基酸序列大幅改變；鹼基取代可能造成胺基酸改變、提前終止，或因密碼子簡併而無胺基酸變化。突變若發生在體細胞，通常只影響該個體部分細胞；發生在生殖細胞或形成配子的細胞，才可能傳給子代。基因表現也受調控：啟動子、轉錄因子、染色質狀態與 RNA 加工都會影響某個基因何時、何地、表現多少。同一生物不同細胞 DNA 大致相同，形態功能不同，主要來自基因表現組合不同。</p><div class="formula">突變影響大小：看位置、是否改變胺基酸、是否讀框位移、是否進入配子</div></details>`},
+{t:'生物・遺傳與演化',b:`<details open><summary>一、孟德爾遺傳：先分清基因型與表現型</summary><p>基因是控制性狀的 DNA 片段，同一基因的不同版本稱為等位基因。個體的基因組合是基因型，實際呈現的性狀是表現型；顯性等位基因在雜合狀態下表現，隱性性狀通常要在同型合子時才表現。單基因雜交可用棋盤格推算子代比例，例如 Aa 與 Aa 交配，基因型比例為 1 AA：2 Aa：1 aa，完全顯性時表現型比例為 3：1。雙基因遺傳還要考慮基因是否位於同一染色體：位在不同染色體或相距很遠時較接近獨立分配；連鎖越緊密，親代組合越常一起傳遞。解題先寫親代基因型，再列配子，最後才算比例，避免直接背答案。</p><div class="formula">Aa × Aa → 基因型 1 AA：2 Aa：1 aa；完全顯性時表現型 3 顯性：1 隱性</div></details><details><summary>二、性聯遺傳、血型與多基因性狀</summary><p>人類性染色體為 XX 女性、XY 男性。位於 X 染色體上的隱性等位基因，男性只有一個 X，因此較容易表現；女性通常需兩個隱性等位基因才表現，但可能是帶原者。ABO 血型是複等位基因遺傳，I^A 與 I^B 為共顯性，i 為隱性，基因型不同可造成相同血型，判讀親子關係時只能排除、不能單憑血型確認。身高、膚色等許多性狀受多個基因與環境共同影響，表現常呈連續分布。遺傳諮詢與篩檢能提供風險資訊，但涉及隱私與自主，判讀結果時要區分機率與確定性。</p><div class="formula">X 連鎖隱性：男性一個隱性等位基因即表現；ABO：I^A、I^B 共顯性，i 隱性</div></details><details><summary>三、演化是族群遺傳組成的改變</summary><p>演化不是個體一生中的改變，而是族群中等位基因頻率隨世代改變。天擇使較能適應當時環境、留下較多子代的遺傳變異增加；突變與基因重組提供新變異，遺傳漂變在小族群中影響較大，基因流動則因個體遷移而改變族群組成。化石、同源構造、胚胎發育與 DNA 序列相似度，都可作為共同祖先的證據。適應是相對且受環境限制的：環境改變後，原本有利的性狀未必仍有利。抗藥性演化就是典型例子，藥物不是讓每個個體主動變強，而是篩選出原本就存在或新產生的抗藥變異。</p><div class="formula">演化動力：突變與重組產生變異，天擇、漂變、基因流動改變等位基因頻率</div></details>`},
+{t:'生物・植物生理',b:`<details open><summary>一、光合作用：光反應產能量，碳反應固定二氧化碳</summary><p>光合作用在葉綠體進行。光反應位於類囊體膜，吸收光能，分解水釋放氧氣，並產生 ATP 與 NADPH；碳反應在葉綠體基質進行，利用 ATP 與 NADPH 將二氧化碳固定並合成醣類。光合速率受光強度、二氧化碳濃度與溫度影響，任一因素不足都可能成為限制因子；光太強、溫度太高時，速率不一定持續上升。葉片氣孔由保衛細胞調節開閉，開氣孔利於吸收二氧化碳，卻也增加水分散失，植物必須在碳吸收與保水之間取得平衡。乾旱或強光下氣孔關閉，會使二氧化碳供應下降，光合速率隨之降低。</p><div class="formula">光合作用總式：6CO2＋12H2O → C6H12O6＋6O2＋6H2O（光能、葉綠體）</div></details><details><summary>二、水分與養分運輸：木質部向上，韌皮部雙向分配</summary><p>根毛增加吸收表面積，水分經根部進入木質部。蒸散作用使葉片水分散失，形成拉力，配合水分子間的內聚力與附著力，將水柱由根往葉運送；根壓也能推水，但通常不是高大植物輸水的主要動力。木質部主要運送水與礦物質，方向多由根往地上部；韌皮部運送醣類等有機物，由供應部位往需求部位移動，方向可上可下，例如果實成熟時醣類往果實輸送、春季萌芽時儲存養分往芽輸送。判斷運輸路徑時，先辨認物質是水與礦物質，還是有機養分，再看來源與去向。</p><div class="formula">木質部：水與礦物質，根往葉；韌皮部：有機物，供應部位往需求部位</div></details><details><summary>三、植物激素與環境反應</summary><p>植物沒有神經系統，卻能以激素與訊號傳遞協調生長。生長素與細胞伸長、頂芽優勢及向光性有關：光照下生長素分布不均，背光側伸長較多，莖因此彎向光源。吉貝素促進莖伸長與種子萌發，離層酸與休眠、氣孔關閉及逆境反應有關，乙烯促進果實成熟與老化，細胞分裂素促進細胞分裂。激素效果取決於濃度、作用部位與其他激素的平衡，不能只記單一功能。光週期也影響開花，植物感測的是連續黑暗長度等訊號，短日照與長日照植物的反應方向不同。</p><div class="formula">生長素：伸長與向性；吉貝素：伸長萌發；離層酸：休眠保水；乙烯：成熟老化</div></details>`},
+{t:'生物・動物生理與免疫',b:`<details open><summary>一、神經與內分泌：快訊號與慢調節互相配合</summary><p>神經元以電位變化傳遞訊息：靜止時膜內相對膜外為負，刺激達閾值後鈉離子大量流入產生動作電位，訊號沿軸突傳遞；到達突觸末端時，神經傳遞物質釋放到突觸間隙，影響下一個細胞。動作電位具有全有或全無的特性，刺激強度多以頻率編碼。內分泌系統以激素經血液運送，作用較慢但持久且範圍廣，例如胰島素降低血糖、升糖素提高血糖，兩者形成負回饋調節。恆定不是數值完全不變，而是感測、整合與反應共同把內在環境維持在可接受範圍。</p><div class="formula">神經：電訊號＋突觸傳遞，快速局部；內分泌：激素經血液，較慢持久；恆定靠負回饋</div></details><details><summary>二、循環、呼吸、消化與排泄的整體配合</summary><p>人體心臟分為左右兩側，右心將缺氧血送往肺，左心將充氧血送往全身；動脈多半把血帶離心臟，靜脈把血帶回心臟，不能只用含氧量定義動靜脈。肺泡與微血管間以擴散交換氧氣與二氧化碳，表面積大、壁薄且保持濕潤有利交換。消化包括機械性分解與酵素化學分解，小腸絨毛與微絨毛大幅增加吸收面積。腎臟的腎元過濾血液，回收水、葡萄糖與所需離子，排出尿素等廢物；抗利尿激素增加腎臟水分回收，使尿量減少。這些系統共同維持氧氣、養分、水分與廢物的平衡。</p><div class="formula">右心往肺、左心往全身；肺泡擴散交換氣體；腎元過濾、回收、排泄</div></details><details><summary>三、免疫防禦：先天防線與專一性記憶</summary><p>免疫系統分為先天與後天兩大類。皮膚、黏膜、胃酸、吞噬細胞與發炎反應屬於先天防禦，反應快但不具專一記憶。後天免疫由淋巴球主導：B 細胞產生抗體，協助標記病原體並促進清除；T 細胞辨識受感染細胞或調節免疫反應。初次接觸抗原時反應較慢，留下記憶細胞後，再次接觸同一抗原能更快、更強地反應，這是疫苗的原理。疫苗通常提供抗原訊號讓免疫系統預先建立記憶，不等同於直接注入現成抗體。過敏是免疫反應過度，自體免疫則是免疫系統攻擊自身組織。</p><div class="formula">先天免疫：快、非專一；後天免疫：專一、有記憶；疫苗先建立記憶細胞</div></details>`},
+{t:'生物・生態與生物多樣性',b:`<details open><summary>一、族群與群集：生物之間彼此影響</summary><p>族群是同一地區同種個體的集合，族群大小受出生、死亡、遷入與遷出影響；資源有限時，成長會受環境負荷量限制。群集包含多個物種，物種間關係包括競爭、捕食、寄生、共生與互利共生。競爭可能使生態區位分化，捕食者與獵物數量常互相牽動，關鍵物種數量雖不一定最多，卻對群集結構影響巨大。判讀族群圖表時，要分清個體數、成長率與環境負荷量，也要注意取樣方法與時間尺度，避免把短期波動誤認為長期趨勢。</p><div class="formula">族群變化＝出生＋遷入－死亡－遷出；資源有限時成長受環境負荷量限制</div></details><details><summary>二、能量流動與物質循環</summary><p>生態系由生物群集與非生物環境組成。生產者把光能或化學能轉成有機物，消費者取食其他生物，分解者分解遺體與廢物並釋放無機養分。能量沿食物鏈傳遞時，大部分以呼吸熱、排泄與未被取食等形式散失，因此營養階層越高，可利用的能量通常越少，食物鏈長度受限制。物質則可在生物與環境間循環，例如碳經光合作用固定、經呼吸與分解釋回，氮需靠固氮、硝化、反硝化等微生物過程轉換形式。能量是單向流動並逐漸散失，物質是循環利用，這是生態系最核心的區別。</p><div class="formula">能量：單向流動、逐層減少；物質：碳氮等在生物與環境間循環</div></details><details><summary>三、生物多樣性與保育：遺傳、物種、生態系三層次</summary><p>生物多樣性包含遺傳多樣性、物種多樣性與生態系多樣性。遺傳多樣性越高，族群面對環境改變時越可能保有適應變異；物種多樣性不只看物種數，也看各物種數量是否均衡；生態系多樣性則關係到棲地類型與生態功能。棲地破壞與破碎化、外來入侵種、過度利用、污染與氣候變遷，都是主要威脅。保育不只是保護單一明星物種，也要維護棲地連通性、族群大小與生態過程。評估保育措施時，應提出可量測指標，例如族群趨勢、棲地面積、入侵種覆蓋率與繁殖成功率，並持續監測修正。</p><div class="formula">生物多樣性三層次：遺傳、物種、生態系；保育重棲地、連通性與長期監測</div></details>`}
+];
+const questionsBiology=[
+{subject:'science',field:'biology',u:'細胞與酵素',q:'某細胞在顯微鏡下可見細胞核、粒線體與葉綠體，且外有細胞壁。下列判斷何者最合理？',o:['它是原核細胞，因為具有細胞壁','它是植物細胞，因為同時具有葉綠體與細胞壁','它是動物細胞，因為具有粒線體','它不能進行呼吸作用，因為具有葉綠體'],a:1,e:'同時具有細胞核、葉綠體與細胞壁，符合植物細胞特徵；植物細胞也有粒線體，可進行呼吸作用。'},
+{subject:'science',field:'biology',u:'細胞與酵素',q:'酵素催化反應時，下列敘述何者正確？',o:['酵素會被反應消耗，必須不斷補充同量酵素','酵素提高反應物與產物的總能量差','酵素降低活化能，使反應較快進行','溫度越高，酵素活性必定持續上升'],a:2,e:'酵素降低活化能並加快速率，反應後不被消耗，也不改變總能量差；過高溫度可能使酵素變性。'},
+{subject:'science',field:'biology',u:'細胞分裂與分子遺傳',q:'人類體細胞有 46 條染色體。正常減數分裂完成後，每個配子通常有幾條染色體？',o:['23 條','46 條','69 條','92 條'],a:0,e:'減數分裂使染色體數減半，46 條的體細胞產生含 23 條染色體的配子。'},
+{subject:'science',field:'biology',u:'細胞分裂與分子遺傳',q:'DNA 模板股序列為 3′-TAC GGA-5′，轉錄出的 RNA 序列應為何？',o:['5′-AUG CCU-3′','5′-ATG CCT-3′','3′-AUG CCU-5′','5′-UAC GGA-3′'],a:0,e:'轉錄依鹼基配對合成 RNA，A 配 U、T 配 A、C 配 G、G 配 C，且方向與模板股相反，得到 5′-AUG CCU-3′。'},
+{subject:'science',field:'biology',u:'遺傳與演化',q:'某性狀由單一基因控制且完全顯性。Aa 與 Aa 交配，子代出現隱性表現型的機率為何？',o:['四分之一','二分之一','四分之三','百分之百'],a:0,e:'子代基因型比例為 1 AA：2 Aa：1 aa，只有 aa 表現隱性性狀，占四分之一。'},
+{subject:'science',field:'biology',u:'遺傳與演化',q:'細菌族群使用抗生素後抗藥比例上升，最符合演化觀點的解釋為何？',o:['抗生素使每隻細菌主動產生抗藥基因','抗藥變異個體較能存活繁殖，抗藥等位基因頻率上升','細菌為了適應而改變自身 DNA 並傳給子代','所有細菌同時變成抗藥型，與天擇無關'],a:1,e:'抗生素形成篩選壓力，具抗藥變異者留下較多子代，使族群中等位基因頻率改變。'},
+{subject:'science',field:'biology',u:'植物生理',q:'光合作用釋放的氧氣主要來自下列何者的分解？',o:['二氧化碳','葡萄糖','水','ATP'],a:2,e:'光反應分解水，釋放氧氣並提供電子與氫離子，進而產生 ATP 與 NADPH。'},
+{subject:'science',field:'biology',u:'植物生理',q:'果實成熟時，葉片製造的醣類主要經何種組織運送到果實？',o:['木質部','韌皮部','形成層','表皮'],a:1,e:'韌皮部運送醣類等有機物，由供應部位往需求部位移動；木質部主要運送水與礦物質。'},
+{subject:'science',field:'biology',u:'動物生理與免疫',q:'關於人體動脈與靜脈的定義，下列何者正確？',o:['動脈一定含充氧血，靜脈一定含缺氧血','動脈把血帶離心臟，靜脈把血帶回心臟','動脈只分布在肺部，靜脈只分布在全身','動脈管壁一定比靜脈薄'],a:1,e:'動靜脈依血流方向定義；肺動脈帶缺氧血離開心臟，肺靜脈帶充氧血回到心臟，是重要例外。'},
+{subject:'science',field:'biology',u:'動物生理與免疫',q:'接種疫苗後再次接觸同一病原體時反應較快，主要原因為何？',o:['皮膚變厚，病原體完全無法進入','體內已形成記憶淋巴球，能迅速活化','疫苗使所有吞噬細胞變成抗體','病原體失去全部抗原'],a:1,e:'疫苗先刺激後天免疫並形成記憶細胞，再次接觸同一抗原時能更快產生專一性反應。'},
+{subject:'science',field:'biology',u:'生態與生物多樣性',q:'生態系中能量與物質的流動方式，下列何者正確？',o:['能量循環利用，物質單向散失','能量單向流動並逐層減少，物質可循環','能量與物質都完全不散失','分解者能把熱能重新變成光能'],a:1,e:'能量沿營養階層傳遞時多以熱等形式散失；碳、氮等物質可在生物與環境間循環。'},
+{subject:'science',field:'biology',u:'生態與生物多樣性',q:'下列何者屬於遺傳多樣性的例子？',o:['一片森林中有許多樹種','同一物種族群內個體具有不同等位基因','一個地區同時有濕地、草原與森林','食物鏈中有生產者與消費者'],a:1,e:'遺傳多樣性指同種族群內基因與等位基因的差異；多樹種屬物種多樣性，多棲地屬生態系多樣性。'}
+];
+const formulasBiology=[
+['細胞膜運輸','順梯度：擴散／滲透／促進性擴散；逆梯度耗能：主動運輸','先看移動方向是否逆濃度梯度，再看是否需要膜蛋白與 ATP。','science:biology'],
+['酵素作用','降低活化能 → 反應速率上升；總能量差不變','酵素像降低門檻，讓反應更容易發生，但不改變起點與終點的能量差。','science:biology'],
+['細胞分裂','有絲分裂 2n → 2 個 2n；減數分裂 2n → 4 個 n','有絲分裂供生長修復，減數分裂產生配子並增加遺傳組合。','science:biology'],
+['遺傳訊息流向','DNA 轉錄成 RNA，RNA 轉譯成蛋白質','DNA 保存訊息，RNA 傳遞訊息，核糖體依密碼子合成多肽。','science:biology'],
+['單基因雜交','Aa × Aa → 1 AA：2 Aa：1 aa','完全顯性時表現型比例為 3 顯性：1 隱性。','science:biology'],
+['光合作用','6CO2＋12H2O → C6H12O6＋6O2＋6H2O','光反應分解水產氧與能量載體，碳反應利用能量固定二氧化碳。','science:biology'],
+['血糖恆定','血糖高：胰島素作用使血糖下降；血糖低：升糖素作用使血糖上升','兩種激素互相拮抗並形成負回饋，把血糖維持在適當範圍。','science:biology'],
+['生態系流動','能量單向流動逐層減少；物質在生物與環境間循環','營養階層越高可用能量越少，碳氮等物質則靠生產、消費與分解循環。','science:biology']
+];
+
+const lecturesEarth=[
+{t:'地科・地球內部與板塊',b:`<details open><summary>一、看不見的地球內部，怎麼推知？</summary><p>我們無法鑽穿地球，只能靠間接證據。地震波是最重要的工具：P波是縱波，能穿過固體與液體；S波是橫波，只能穿過固體。全球測站記錄到S波在某些角度消失，形成S波陰影區，顯示地核外層是液態。波速在不同深度突然改變的位置稱為不連續面，例如地殼與地函之間的莫霍面。</p><div class="formula">P波：固、液皆可傳；S波：僅固體可傳</div><p>依化學組成可分地殼、地函、地核；依力學性質可分堅硬的岩石圈與較軟、能緩慢流動的軟流圈。板塊指的就是岩石圈碎片，包含地殼與最上部地函。</p></details><details><summary>二、板塊邊界決定地貌與災害</summary><p>張裂邊界是板塊互相分離，岩漿上湧形成中洋脊與新海洋地殼，常見淺源地震與裂谷。聚合邊界是板塊互相擠壓：海洋板塊密度較大，常隱沒到另一板塊下方，形成海溝、火山弧與深源地震；兩塊大陸板塊相撞則隆起高大山脈，如喜馬拉雅山。錯動邊界是板塊水平擦過，不產生也不消滅地殼，但累積的應力會引發地震，如美國聖安地列斯斷層。</p><div class="formula">張裂：中洋脊；聚合：海溝、火山、造山；錯動：水平位移與地震</div></details><details><summary>三、台灣為什麼多地震與高山？</summary><p>台灣位於歐亞板塊與菲律賓海板塊的聚合帶。菲律賓海板塊向西北推擠，在台灣東部與歐亞板塊碰撞、隱沒，長期擠壓使地層褶皺、斷層錯動並隆起中央山脈。板塊以每年數公分的速率移動，日常感覺不到，但應力累積到超過岩石強度時便瞬間釋放，形成地震。理解台灣地質，關鍵是把地形、地震與火山放在同一個板塊框架中看。</p><div class="formula">台灣：歐亞板塊與菲律賓海板塊聚合擠壓</div></details>`},
+{t:'地科・岩石與地表作用',b:`<details open><summary>一、三大岩類與岩石循環</summary><p>火成岩由岩漿或熔岩冷卻凝固而成，冷卻慢的礦物結晶較大，如花崗岩；冷卻快的結晶細小或呈玻璃質，如玄武岩。沉積岩由碎屑或生物遺骸經壓密、膠結形成，常有層理與化石。變質岩是原有岩石在高溫高壓下改變礦物與結構，如石灰岩變大理岩、頁岩變板岩。三者可經風化、侵蝕、沉積、埋藏、熔融互相轉換，稱為岩石循環。</p><div class="formula">火成岩：冷卻；沉積岩：沉積膠結；變質岩：高溫高壓改變</div></details><details><summary>二、風化、侵蝕、搬運與沉積</summary><p>風化是岩石在原地崩解或分解：物理風化如熱脹冷縮、凍融作用；化學風化如水與二氧化碳形成弱酸溶解石灰岩。侵蝕是風、水、冰把碎屑帶離原地，搬運過程中顆粒逐漸磨圓、變小；流速降低時沉積，先沉積粗顆粒，後沉積細顆粒，形成粒級層理。河流上游多侵蝕與V形谷，下游多沉積與沖積平原、三角洲。</p><div class="formula">流速大：侵蝕搬運；流速小：沉積，粗粒先落</div></details><details><summary>三、地表作用與人類活動</summary><p>地表作用同時塑造景觀也帶來風險。山坡開發若移除植被，雨水入滲與沖刷增加，容易發生土石流與崩塌。河川整治若只束窄河道，可能把洪水壓力推向下游。判讀地形圖與衛星影像時，可用等高線疏密判斷坡度，用河道彎曲與沉積扇判斷水流能量。探究實作的重點，是用證據連結作用力、物質與地貌，而不是只背名詞。</p><div class="formula">等高線密：坡陡；等高線疏：坡緩</div></details>`},
+{t:'地科・大氣與天氣',b:`<details open><summary>一、大氣分層與能量來源</summary><p>大氣依溫度隨高度的變化分層。對流層最接近地面，溫度大致隨高度降低，天氣現象多發生於此。平流層含臭氧層，吸收紫外線而使溫度隨高度上升，空氣穩定，適合飛機巡航。太陽輻射是地球能量的主要來源，地表吸收後以紅外線輻射回大氣，水氣、二氧化碳等溫室氣體吸收部分紅外線，使地表比沒有大氣時溫暖。</p><div class="formula">對流層：天氣主場；平流層：臭氧吸收紫外線</div></details><details><summary>二、氣壓、風與科氏力</summary><p>氣壓是空氣柱重量造成的壓力。空氣受熱上升，近地面氣壓降低形成低壓；空氣冷卻下沉，近地面氣壓升高形成高壓。風由高壓吹向低壓，但在地球自轉影響下，北半球運動方向向右偏轉，稱為科氏力。因此北半球低壓中心氣流逆時針旋入，高壓中心順時針旋出。等壓線越密，氣壓梯度越大，風通常越強。</p><div class="formula">北半球低壓：逆時針旋入；高壓：順時針旋出</div></details><details><summary>三、鋒面、颱風與台灣天氣</summary><p>冷鋒是冷空氣推向暖空氣，暖空氣被迫快速抬升，常帶來短暫強降雨與降溫。暖鋒是暖空氣爬升到冷空氣上方，降雨範圍較廣、較持久。颱風形成於溫暖洋面，水氣凝結釋放潛熱維持低壓與強風，北半球呈逆時針旋轉。台灣夏季受太平洋高壓與西南季風影響，午後雷陣雨常見；冬季東北季風帶來北部與東部降雨，中南部相對乾燥。</p><div class="formula">颱風能量：溫暖海水蒸發，凝結釋放潛熱</div></details>`},
+{t:'地科・海洋',b:`<details open><summary>一、海水性質與分層</summary><p>海水鹽度平均約千分之三十五，主要來自岩石風化與火山作用帶入的離子。溫度、鹽度共同決定海水密度：水溫越低、鹽度越高，密度通常越大。表層海水受陽光加熱與風攪拌，溫度較高；深層水溫低而穩定，中間有溫度快速下降的斜溫層。密度差異使海洋不易完全混合，影響養分與氧氣的垂直輸送。</p><div class="formula">密度大：低溫、高鹽；密度小：高溫、低鹽</div></details><details><summary>二、洋流、潮汐與波浪</summary><p>表層洋流主要受盛行風推動，並受科氏力與陸地形狀偏轉；深層洋流由密度差驅動，稱為溫鹽環流。黑潮是流經台灣東部的暖流，帶來溫暖海水與豐富漁場。潮汐主要由月球引力造成，海水在地球兩側隆起，地球自轉使多數海岸每天經歷約兩次漲退。波浪多由風吹拂海面形成，傳播的是能量，水分子主要在原地附近作圓周運動。</p><div class="formula">表層洋流：風驅動；深層洋流：密度差驅動</div></details><details><summary>三、海洋與氣候、資源</summary><p>海洋比熱大，能吸收與釋放大量熱量，緩和沿海氣候。聖嬰現象是赤道太平洋海溫與大氣環流的異常耦合，會改變全球降雨型態。湧升流把深層富含養分的水帶到表層，促進浮游生物生長與漁業。海洋也吸收人類排放的部分二氧化碳，減緩大氣增溫，卻導致海水酸化，影響珊瑚與貝類形成碳酸鈣外殼。保護海洋需要同時考量氣候、漁業與污染。</p><div class="formula">湧升流：深層養分上升，漁場常較豐富</div></details>`},
+{t:'地科・天文與地球運動',b:`<details open><summary>一、自轉、公轉與四季</summary><p>地球自轉造成晝夜交替與星星東升西落，方向由西向東。地球公轉加上地軸傾斜約23.5度，造成四季與晝夜長短變化。當北半球傾向太陽時，陽光照射角度較大、日照時間較長，進入夏季；南半球則相反。四季主因不是地球與太陽距離遠近，而是陽光入射角與日照時間改變。</p><div class="formula">四季成因：地軸傾斜加公轉，改變入射角與日照長度</div></details><details><summary>二、月相、日月食與潮汐</summary><p>月相是太陽照亮月球的半面與我們觀測角度共同造成的結果。新月時月球在太陽與地球之間，亮面背對地球；滿月時地球在太陽與月球之間，亮面正對地球。日食發生在新月且三者近乎一直線，月影落在地球；月食發生在滿月，月球進入地球影子。不是每月都有食，是因為月球軌道面與地球公轉面有傾角，多數時候影子錯開。</p><div class="formula">新月可能日食；滿月可能月食</div></details><details><summary>三、太陽系與恆星演化入門</summary><p>太陽系由太陽、八大行星與小天體組成。類地行星體積小、密度大、表面多岩石；類木行星體積大、主要由氫與氦等氣體組成。恆星靠核心核融合發光，質量決定演化路徑：太陽這類恆星晚年膨脹為紅巨星，最後留下白矮星；質量大得多的恆星可能以超新星爆炸結束，留下中子星或黑洞。觀測星光光譜可推知恆星溫度與組成，視差與亮度則幫助估計距離。</p><div class="formula">恆星能量：核心核融合；質量決定演化結局</div></details>`},
+{t:'地科・氣候變遷與災害永續',b:`<details open><summary>一、氣候系統與溫室效應</summary><p>氣候是長時間的天氣統計狀態，由大氣、海洋、陸地、冰雪與生物圈共同決定。自然溫室效應使地球適合生命；人類燃燒化石燃料、砍伐森林增加二氧化碳與甲烷，增強溫室效應，導致全球平均溫度上升。證據包括地表與海洋升溫、海平面上升、冰川退縮與極端天氣型態改變。單一炎熱日子不是氣候證據，長期趨勢與多重指標才是。</p><div class="formula">增強溫室效應：溫室氣體增加，吸收更多紅外線</div></details><details><summary>二、地震、颱風與坡地災害防減</summary><p>災害風險由危害、暴露與脆弱度共同決定。同樣強度的地震，發生在人口密集且建築耐震不足的地區，損失更大。防減災包括監測預警、土地使用規劃、耐震補強、排水改善與疏散演練。地震預警利用P波較快、破壞較大的S波較慢的時間差，爭取數秒到數十秒反應。颱風防災則需同時看風力、雨量、暴潮與土石流潛勢，不能只看路徑中心。</p><div class="formula">風險等於危害、暴露與脆弱度共同作用</div></details><details><summary>三、永續發展與探究決策</summary><p>永續不是不用資源，而是讓資源使用速度不超過環境更新與承受能力。能源轉型需比較碳排放、土地需求、穩定性與成本；水資源管理需兼顧供水、防洪與生態流量。面對爭議議題，探究實作要求先界定問題、蒐集可靠資料、檢查證據品質，再提出可檢驗的方案。好的決策會說明取捨與不確定性，而不是只挑支持自己立場的數據。</p><div class="formula">永續判準：使用速率不超過更新與承受能力</div></details>`}
+];
+const questionsEarth=[
+{subject:'science',field:'earth',u:'地球內部',q:'地震發生後，某些測站記錄不到S波，最能支持下列哪一項推論？',o:['地函完全是液態','外核為液態，S波無法穿過','地殼厚度處處相同','P波無法穿過固體'],a:1,e:'S波是橫波，只能在固體中傳播。S波陰影區顯示地球內部存在液態層，即外核。'},
+{subject:'science',field:'earth',u:'板塊構造',q:'中洋脊最常出現在哪一種板塊邊界？',o:['聚合邊界','錯動邊界','張裂邊界','板塊內部中央'],a:2,e:'張裂邊界板塊分離，岩漿上湧冷卻形成新的海洋地殼，隆起為中洋脊。'},
+{subject:'science',field:'earth',u:'台灣地質',q:'台灣中央山脈隆起與頻繁地震，主要與下列何者有關？',o:['歐亞板塊與菲律賓海板塊聚合擠壓','台灣位於中洋脊上方','月球引力直接抬升山脈','海水侵蝕使山脈自動升高'],a:0,e:'台灣位於兩板塊聚合帶，長期推擠造成褶皺、斷層與山脈隆起，應力釋放形成地震。'},
+{subject:'science',field:'earth',u:'岩石',q:'石灰岩受高溫高壓作用後，最可能轉變為哪一種岩石？',o:['玄武岩','砂岩','大理岩','花崗岩'],a:2,e:'石灰岩經變質作用重新結晶形成大理岩，屬於變質岩。'},
+{subject:'science',field:'earth',u:'地表作用',q:'河流流速逐漸降低時，沉積物的沉積順序通常為何？',o:['細顆粒先沉積，粗顆粒後沉積','粗顆粒先沉積，細顆粒後沉積','所有顆粒同時沉積','只有溶解物質會沉積'],a:1,e:'流速降低時搬運能力下降，較粗、較重的顆粒先沉積，細顆粒可被帶得更遠。'},
+{subject:'science',field:'earth',u:'大氣',q:'多數天氣現象發生在哪一層大氣？',o:['平流層','中氣層','增溫層','對流層'],a:3,e:'對流層最接近地表，水氣與空氣垂直運動集中，天氣現象多發生於此。'},
+{subject:'science',field:'earth',u:'天氣系統',q:'在北半球，低壓中心的近地面氣流方向為何？',o:['順時針旋出','逆時針旋入','完全靜止','只向上不水平移動'],a:1,e:'空氣由高壓流向低壓，受科氏力右偏，北半球低壓呈逆時針旋入。'},
+{subject:'science',field:'earth',u:'海洋',q:'下列哪一組海水性質通常使密度最大？',o:['高溫、高鹽','高溫、低鹽','低溫、高鹽','低溫、低鹽'],a:2,e:'水溫降低使水收縮，鹽度提高增加溶解物質，兩者都使海水密度增加。'},
+{subject:'science',field:'earth',u:'海洋',q:'流經台灣東部的黑潮屬於哪一類洋流？',o:['寒流','暖流','潮汐流','深層密度流'],a:1,e:'黑潮源自低緯度溫暖海域，沿台灣東部向北流動，屬於暖流。'},
+{subject:'science',field:'earth',u:'地球運動',q:'造成四季變化的主要原因為何？',o:['地球與太陽距離大幅改變','地軸傾斜且地球公轉','月球遮住陽光','太陽亮度每季劇烈變化'],a:1,e:'地軸傾斜使南北半球受光角度與日照時間隨公轉改變，形成四季。'},
+{subject:'science',field:'earth',u:'月相與食',q:'日食發生時，月相與三者位置關係為何？',o:['滿月，地球在太陽與月球之間','新月，月球在太陽與地球之間','上弦月，月球在地球側方','下弦月，太陽在地球與月球之間'],a:1,e:'日食是月球遮住太陽，必須是新月且月球位於太陽與地球之間並近乎一直線。'},
+{subject:'science',field:'earth',u:'氣候與災害',q:'地震預警能爭取反應時間，主要利用下列哪一項差異？',o:['P波傳播較快，S波較慢且破壞較大','光速比聲速慢','潮汐每天漲退兩次','颱風移動速度固定'],a:0,e:'測站先偵測到較快的P波並發出警報，在破壞較大的S波抵達前爭取數秒至數十秒。'}
+];
+const formulasEarth=[
+['地震波判讀','P波可穿固液，S波僅穿固體','S波消失處提示有液態層，可推知外核為液態。','science:earth'],
+['板塊邊界','張裂成脊，聚合造山，錯動水平移','先看板塊相對運動方向，就能預測地貌與災害類型。','science:earth'],
+['岩石循環','冷卻成火成，沉積成沉積，高溫高壓成變質','岩石不是固定身分，會隨環境改變而轉換。','science:earth'],
+['河流沉積','流速降，粗粒先沉，細粒後沉','水流搬不動的先放下，所以下游沉積通常較細。','science:earth'],
+['北半球氣流','低壓逆時針旋入，高壓順時針旋出','記住科氏力使北半球運動向右偏轉。','science:earth'],
+['海水密度','低溫加高鹽，密度大','冷而鹹的海水會下沉，推動深層環流。','science:earth'],
+['四季成因','地軸傾斜約23.5度加地球公轉','季節看陽光角度與日照長度，不看距離遠近。','science:earth'],
+['災害風險','風險由危害、暴露、脆弱度共同決定','同樣危害，人口與建築越脆弱，損失越大。','science:earth']
+];
+
+// 致知學堂・國文科內容（108課綱學測國文必修）
+// 原創講義與題目；古文僅引公版短句並自寫白話說明。
+
+const lecturesChinese=[
+{t:'字音字形與詞彙',b:`<details open><summary>一、字音：形聲字與破音字</summary><p>多數字音可從聲符推測，但形聲字讀音常與聲符不完全相同，須靠詞彙記憶。破音字依詞義改讀，如「行」在行走讀ㄒㄧㄥˊ、行業讀ㄏㄤˊ，先判詞義再選讀音。遇到生字先看上下文詞組，不要只憑單字外形猜音。</p><div class="formula">判音口訣：先定詞義，再定讀音；形近字比聲符，破音字看詞組</div></details><details><summary>二、字形：形近、音近與義近辨析</summary><p>錯別字多來自形近（如戊、戌、戍）、音近（如再接再厲誤作再勵）與義近混用。解題時把選項詞語拆開，逐字想它的本義與搭配，如「厲」是磨刀石引申為奮勉，「勵」是勉勵。成語用字多有典故來源，理解典故比死背更穩。</p><div class="formula">戊（ㄨˋ）戌（ㄒㄩ）戍（ㄕㄨˋ）：點戊、橫戌、戍邊一點空</div></details><details><summary>三、詞彙：成語、熟語與語境義</summary><p>成語意義常不能逐字直譯，如「不刊之論」指不可更改的至理，「望其項背」指趕得上。判讀詞義要放回句子，看褒貶色彩與搭配對象是否合宜。學測常以一句話測詞語是否用得恰當，先抓句意主軸再逐一淘汰。</p><div class="formula">詞義三看：看典故本義、看褒貶色彩、看搭配對象</div></details>`},
+{t:'文言文閱讀基礎',b:`<details open><summary>一、虛詞：之、其、而、以、於、乃</summary><p>虛詞沒有固定譯法，要依位置判斷功能。「之」可作代詞、助詞「的」，或置於主謂之間取消句子獨立性；「而」可表並列、轉折、承接或修飾。先找出句子主幹，再判斷虛詞連接的是哪兩個成分。</p><div class="formula">之：代他／的／主謂之間；而：並列・轉折・承接・修飾，看前後關係</div></details><details><summary>二、句式：判斷、被動、倒裝與省略</summary><p>判斷句常用「者……也」或「為」；被動句有「見、被、為……所、於」等標誌。倒裝常見賓語前置，如疑問代詞作賓語置於動詞前；省略則多省主語或賓語，須依上下文補回。認出句式，翻譯就不會把施受關係弄反。</p><div class="formula">被動標誌：見／被／為……所；賓語前置：何、誰、之、是 常提前</div></details><details><summary>三、翻譯：留、刪、補、換、調</summary><p>翻譯文言文先保留專名與古今同義詞，刪去無實義的語氣詞，補出省略成分，把古義詞換成今義，再調整倒裝語序。關鍵是信實完整，不增添原文沒有的意思。實詞要留意古今異義，如「妻子」古指妻與子女、「走」古指跑。</p><div class="formula">翻譯五法：留專名、刪虛詞、補省略、換古義、調語序</div></details>`},
+{t:'古文經典選讀',b:`<details open><summary>一、論語與孟子：仁、義與修身</summary><p>論語重仁與禮，強調修身待人，如「學而不思則罔」提醒學思並重。孟子主張性善與仁政，由「老吾老，以及人之老」把親情推及他人。讀經典先抓核心概念，再看作者如何用生活例子論證，不要只背譯文。</p><div class="formula">論語：仁・禮・學思並重；孟子：性善・仁政・推己及人</div></details><details><summary>二、荀子、老子與莊子：學習與自然</summary><p>荀子重後天學習與禮法，「青，取之於藍，而青於藍」比喻學習可超越本來條件。老子主張道法自然、無為而治；莊子以寓言談逍遙與齊物，提醒人不被外物與成見束縛。三家對人性與秩序的看法不同，比較著讀最清楚。</p><div class="formula">荀子重學與禮／老子貴無為／莊子求逍遙：同題比較最易記</div></details><details><summary>三、史傳與唐宋古文：敘事與說理</summary><p>史傳文以人物言行呈現品格與時代，讀時留意作者選材與褒貶。唐宋古文如韓愈、柳宗元、蘇軾等人的作品，常由日常小事或景物切入說理，結構多是敘事在前、議論收束。抓「事」與「理」的銜接處，就是文章主旨所在。</p><div class="formula">古文讀法：先理敘事脈絡，再找議論句，最後歸納主旨</div></details>`},
+{t:'詩詞曲鑑賞',b:`<details open><summary>一、近體詩格律與意象</summary><p>絕句四句、律詩八句，律詩中間兩聯（頷聯、頸聯）須對仗，平仄與押韻也有規範。鑑賞先抓意象，如明月多寄思念、落花常感時傷逝，再看意象如何組合出情感。不要逐字翻譯，先問詩人看見什麼、感受什麼。</p><div class="formula">律詩四聯：首聯・頷聯・頸聯・尾聯，中間兩聯對仗</div></details><details><summary>二、詞的婉約與豪放</summary><p>詞分小令、中調、長調，依詞牌填詞。婉約派如李清照、柳永，語言細膩多寫離情閨思；豪放派如蘇軾、辛棄疾，境界開闊多寫家國抱負。判風格看題材、意象與語氣，不只看作者名字。</p><div class="formula">婉約：細膩含蓄寫情；豪放：開闊雄健寫志</div></details><details><summary>三、曲與古典詩歌表現手法</summary><p>元曲語言較口語，散曲抒情、雜劇敘事，常加襯字使語氣活潑。詩歌手法包括借景抒情、託物言志、對比、襯托、典故與雙關。答題時要指出手法並說明效果，只寫手法名稱而無文本證據通常拿不到分。</p><div class="formula">鑑賞答法：引詩句證據 → 指出手法 → 說明情感效果</div></details>`},
+{t:'現代文學閱讀',b:`<details open><summary>一、現代散文：敘事、抒情與說理</summary><p>現代散文常以生活經驗為材料，表面寫人寫景，背後寄託情感或人生體會。閱讀時分清寫了什麼事、作者的感受如何轉折、結尾點出什麼領悟。意象反覆出現處，往往就是情感線索。</p><div class="formula">散文三層：事件表層 → 情感轉折 → 主旨領悟</div></details><details><summary>二、現代小說：人物、情節與敘事觀點</summary><p>小說以人物、情節、環境為三要素，衝突推動情節發展。第一人稱敘事親切真實但視角受限，第三人稱全知觀點能交代各方心理。判讀人物性格要看言行與選擇，不要只看作者的直接評語。</p><div class="formula">小說三要素：人物・情節・環境；觀點決定讀者知道多少</div></details><details><summary>三、新詩：意象、象徵與節奏</summary><p>新詩不拘格律，靠意象組合與語言節奏營造感受。象徵是把抽象情感寄託在具體事物上，如以候鳥寫漂泊、以燈火寫希望。讀新詩先抓核心意象與重複詞句，再推想詩人的情感與主題。</p><div class="formula">新詩讀法：抓核心意象 → 看象徵意義 → 歸納情感主題</div></details>`},
+{t:'跨領域文本與圖表閱讀',b:`<details open><summary>一、素養題的文本類型</summary><p>學測素養題結合語文與社會、自然等跨領域文本，可能有新聞、說明文、法規或研究摘要。先讀題幹問什麼，再回文本找對應段落，避免通篇細讀耗時。區分事實陳述、作者觀點與推論，是這類題的核心能力。</p><div class="formula">素養題步驟：先看題幹 → 定位段落 → 分事實／觀點／推論</div></details><details><summary>二、圖表判讀：軸、單位與趨勢</summary><p>看圖表先確認標題、橫縱軸、單位與圖例，再描述趨勢與極值。折線圖看變化方向，長條圖比大小，圓餅圖看比例。選項若把相關說成因果、或把局部數據擴大為全體結論，多半是陷阱。</p><div class="formula">圖表四看：標題、軸與單位、圖例、趨勢；相關不等於因果</div></details><details><summary>三、多文本比較與證據判斷</summary><p>多文本題要比較不同作者的立場、證據與結論，先各用一句話摘要每篇主旨。判斷選項時回到原文找依據，沒有文本支持的推論即使合理也不能選。注意限定詞如「所有、必然、完全」，常是錯誤選項的標誌。</p><div class="formula">多文本：各篇一句主旨 → 比立場與證據 → 回原文驗選項</div></details>`},
+{t:'國學常識與應用文',b:`<details open><summary>一、書信格式與稱謂敬辭</summary><p>傳統書信含提稱語、啟事敬辭、結尾敬辭與署名。對師長提稱可用「函丈」，結尾敬請「教安」；對父母長輩結尾多用「福安」。稱呼對方家人用令、稱自己家人用舍或家，敬謙方向不可顛倒。</p><div class="formula">對方家人用「令」，自己家人用「舍／家」；師長教安、長輩福安</div></details><details><summary>二、對聯與題辭</summary><p>對聯上下聯字數相等、詞性相對、平仄相對，上聯末字多仄聲、下聯末字多平聲。題辭依場合選用：賀結婚用珠聯璧合，賀喬遷用新居誌喜，賀壽用福壽雙全。先判場合與對象，再選詞語才不會失禮。</p><div class="formula">對聯：字數等、詞性對、平仄對；上仄下平</div></details><details><summary>三、經史子集與文體常識</summary><p>傳統圖書分經、史、子、集四部：經為儒家經典，史為史書，子為諸子百家，集為詩文總集。文體上，詩詞曲屬韻文，散文、駢文各有形式特點。國學常識題多考分類與代表作，建立架構比零碎背誦有效。</p><div class="formula">四部分類：經（儒典）・史（史書）・子（諸子）・集（詩文）</div></details>`},
+{t:'國寫攻略',b:`<details open><summary>一、知性題：審題、立場與論證</summary><p>知性題先圈出題目關鍵詞與限定條件，明確表態或提出判斷，再以理由與例證支持。結構可用「提出觀點—分點論證—回應反方—總結」，每段有主題句。論據要具體可信，空泛口號與堆砌名言都難以說服閱卷者。</p><div class="formula">知性題結構：觀點 → 理由與例證 → 回應反方 → 總結</div></details><details><summary>二、情意題：取材與細節描寫</summary><p>情意題重真情實感，取材宜選自己熟悉、有轉折的生活經驗。與其直說「我很感動」，不如寫出具體場景、對話與感官細節，讓情感自然浮現。結尾收束到領悟或餘韻，避免口號式說教。</p><div class="formula">情意題：具體場景＋細節描寫＋情感轉折，勝過空泛抒情</div></details><details><summary>三、時間分配與自我檢核</summary><p>國寫兩題應先各花數分鐘列綱，再依配分控制篇幅，預留時間檢查錯別字與標點。練習時可用AI回饋檢查結構與表達，但要明講：AI回饋不等於正式閱卷，分數與評語僅供參考，不能當作學測成績預測。正式評分由閱卷教師依評分原則判斷。</p><div class="formula">提醒：AI回饋≠正式閱卷，僅供練習參考；先列綱、後成文、留時間檢查</div></details>`}
+];
+
+const questionsChinese=[
+{subject:'chinese',u:'字音字形',q:'「莘莘學子」一詞中，「莘」字的讀音為何？',o:['ㄕㄣ','ㄒㄧㄣ','ㄕㄥ','ㄒㄧㄥ'],a:0,e:'「莘莘」形容眾多，「莘」讀ㄕㄣ。莘莘學子指眾多的學生，讀音不可依「辛」的聲符誤讀為ㄒㄧㄣ。'},
+{subject:'chinese',u:'字音字形',q:'下列詞語，何者用字完全正確？',o:['再接再勵','迫不急待','一愁莫展','甘拜下風'],a:3,e:'「甘拜下風」用字正確。其餘應為再接再厲、迫不及待、一籌莫展，皆屬音近或義近的錯別字。'},
+{subject:'chinese',u:'字音字形',q:'「他的見解堪稱不刊之論」一句中，「不刊之論」的意思是？',o:['不值得刊登的言論','不可磨滅更改的至理','尚未刊登發表的言論','被禁止刊登的言論'],a:1,e:'「刊」是削除、更改之意，「不刊之論」指不可更改的至理名言。不可誤解為與刊登發表有關。'},
+{subject:'chinese',u:'文言基礎',q:'「師道之不傳也久矣」一句中，「之」字的作用是？',o:['代詞，指代老師','助詞，相當於「的」','置於主謂之間，取消句子獨立性','動詞，表示前往'],a:2,e:'「師道不傳」本是主謂結構，加「之」後成為名詞性成分作主語。這是文言文常見的主謂之間加「之」的用法。'},
+{subject:'chinese',u:'文言基礎',q:'「信而見疑，忠而被謗」一句中，「見」與「被」的作用是？',o:['表示被動','表示看見與覆蓋','表示疑問語氣','表示並列關係'],a:0,e:'此句意為誠信卻被懷疑、忠誠卻被毀謗，「見」與「被」都是被動標誌。施受關係不可譯反。'},
+{subject:'chinese',u:'文言基礎',q:'「學而不思則罔，思而不學則殆」下列翻譯何者正確？',o:['只學習不思考就忙碌，只思考不學習就懶惰','只學習不思考就迷惘，只思考不學習就危殆','學習而不思考是錯誤，思考而不學習是失敗','學習要思考，思考也要學習，兩者一樣重要'],a:1,e:'「罔」是迷惘而無所得，「殆」是危殆不安。此句強調學與思必須並重，缺一不可。'},
+{subject:'chinese',u:'古文經典',q:'「君子喻於義，小人喻於利」一句中，「喻」字的意思是？',o:['比喻、比方','教導、訓誨','告諭、命令','明白、通曉'],a:3,e:'「喻」在此是明白、通曉之意，意謂君子明白道義，小人只明白利益。不是比喻或教導的意思。'},
+{subject:'chinese',u:'古文經典',q:'孟子說「老吾老，以及人之老」，最能表現下列何種思想？',o:['獨善其身，退隱山林','嚴刑峻法，以法治國','推己及人，施行仁政','順應自然，無為而治'],a:2,e:'此句意謂敬愛自家長輩，並推廣到敬愛別人的長輩。孟子以此說明推己及人的仁政理想。'},
+{subject:'chinese',u:'古文經典',q:'「青，取之於藍，而青於藍」一句，荀子用來比喻什麼？',o:['天賦決定一切成就','後天學習可以超越原有條件','顏色調配的化學原理','出身高貴者必勝過平民'],a:1,e:'靛青從藍草提煉卻比藍草更青，荀子藉此說明學習能使人超越原有資質。強調後天努力的重要。'},
+{subject:'chinese',u:'詩詞曲',q:'王維「明月松間照，清泉石上流」兩句，營造的主要意境是？',o:['邊塞征戰的悲壯','都市繁華的熱鬧','幽靜清新的山林夜景','秋風落葉的蕭瑟'],a:2,e:'明月、松林、清泉、石上等意象組合出幽靜清新的山林夜景。動靜相映，是王維山水詩的代表筆法。'},
+{subject:'chinese',u:'詩詞曲',q:'下列詞句，何者最能表現豪放派的風格？',o:['大江東去，浪淘盡，千古風流人物','今宵酒醒何處，楊柳岸，曉風殘月','尋尋覓覓，冷冷清清，淒淒慘慘戚戚','多情自古傷離別，更那堪，冷落清秋節'],a:0,e:'蘇軾此句境界開闊、氣勢雄健，屬豪放派。其餘三者語言細膩、多寫離情，屬婉約派。'},
+{subject:'chinese',u:'詩詞曲',q:'近體詩中，律詩的第三、四句稱為？',o:['首聯','頸聯','尾聯','頷聯'],a:3,e:'律詩八句分首聯、頷聯、頸聯、尾聯，第三、四句是頷聯。頷聯與頸聯依格律須對仗。'},
+{subject:'chinese',u:'現代文學',q:'一篇散文通篇描寫老榕樹的年輪與氣根，結尾寫作者想起祖父的守護。此文主要手法是？',o:['直抒胸臆，毫無寄託','科學說明，介紹植物','託物言志，借景抒情','諷刺時事，針砭社會'],a:2,e:'作者借老榕樹寄託對祖父守護的情感，屬託物言志、借景抒情。表面寫景，背後抒情。'},
+{subject:'chinese',u:'現代文學',q:'小說以第一人稱「我」敘述故事，最主要的效果是？',o:['能交代所有人物的內心想法','敘事親切真實，但視角受限','完全客觀，不帶任何情感','情節必然倒敘進行'],a:1,e:'第一人稱讓讀者跟隨敘述者經歷，親切真實。但敘述者不知道的事無法交代，視角受限。'},
+{subject:'chinese',u:'現代文學',q:'新詩寫「候鳥年年飛過這座城市，卻從不停留」，「候鳥」最可能象徵？',o:['漂泊不定、無法安頓的人生','季節變換的自然規律','鳥類保育的重要性','城市生態的豐富多樣'],a:0,e:'候鳥遷徙不停留的特性，被用來象徵漂泊無依的人生狀態。這是新詩以具體意象寄託抽象情感的象徵手法。'},
+{subject:'chinese',u:'素養閱讀',q:'某調查顯示，使用電子支付的比例由2020年的30％上升至2024年的45％。下列推論何者最恰當？',o:['電子支付已完全取代現金','電子支付使用比例呈上升趨勢','2024年使用電子支付者已過半','上升主因是年輕人不用現金'],a:1,e:'資料只顯示比例由30％升至45％，可推論呈上升趨勢。45％未過半，也不能推論完全取代現金或上升原因。'},
+{subject:'chinese',u:'素養閱讀',q:'一篇科普文章引用實驗數據支持結論，並註明樣本數與誤差範圍。這種寫法的主要作用是？',o:['增加文章的文學美感','使結論有證據支持且可檢驗','證明作者的學歷背景','讓讀者無法提出質疑'],a:1,e:'註明數據、樣本與誤差，使結論建立在證據上並可被檢驗。這是科學文本重視證據的寫法。'},
+{subject:'chinese',u:'素養閱讀',q:'折線圖顯示某地冰淇淋銷量與溺水事件數在夏季同時上升。下列敘述何者正確？',o:['冰淇淋銷量上升導致溺水增加','溺水事件增加導致冰淇淋熱賣','兩者同時上升，可能同受季節因素影響','只要禁售冰淇淋就能減少溺水'],a:2,e:'兩者相關不代表因果，夏季炎熱可能同時推高兩者。把相關誤作因果是圖表判讀常見陷阱。'},
+{subject:'chinese',u:'國學應用',q:'寫信給老師，結尾敬辭最合宜的是？',o:['敬請教安','敬請福安','敬請鈞安','敬請大安'],a:0,e:'對師長結尾多用「敬請教安」或「道安」。福安用於父母長輩，鈞安用於長官，須依對象選用。'},
+{subject:'chinese',u:'國學應用',q:'關於對聯的平仄，下列敘述何者正確？',o:['上聯末字平聲，下聯末字仄聲','上下聯末字皆須平聲','上聯末字多仄聲，下聯末字多平聲','對聯不講究平仄，只講字數'],a:2,e:'對聯講究平仄相對，上聯末字多用仄聲、下聯末字多用平聲。同時字數相等、詞性相對。'},
+{subject:'chinese',u:'國學應用',q:'賀朋友新婚，下列題辭何者最合宜？',o:['新居誌喜','福壽雙全','金榜題名','珠聯璧合'],a:3,e:'「珠聯璧合」比喻佳偶天成，適用於新婚賀辭。新居誌喜賀喬遷、福壽雙全賀壽、金榜題名賀考試及第。'},
+{subject:'chinese',u:'國寫攻略',q:'國寫知性題動筆前，最重要的第一步是？',o:['先寫名言佳句充實篇幅','盡量寫長，不必列綱','先寫結尾再補中間段落','圈出關鍵詞與限定，確定立場'],a:3,e:'知性題先審題，圈關鍵詞與限定條件並確定立場，再列綱論證。立場不清，後文再長也難以切題。'},
+{subject:'chinese',u:'國寫攻略',q:'國寫情意題要感動讀者，最有效的做法是？',o:['寫具體場景與細節，讓情感自然浮現','反覆直說自己非常感動','堆砌成語與名言增加文采','只寫結論，不寫經過'],a:0,e:'具體場景、對話與感官細節能讓情感自然浮現。空泛直說感動或堆砌辭藻，效果反而薄弱。'},
+{subject:'chinese',u:'國寫攻略',q:'關於用AI回饋練習國寫，下列敘述何者正確？',o:['AI分數等於學測正式成績','AI回饋可取代閱卷教師評分','AI只能檢查錯別字，毫無其他用途','AI回饋僅供練習參考，不等於正式閱卷'],a:3,e:'AI回饋可協助檢查結構與表達，但不等於正式閱卷。正式評分由閱卷教師依評分原則判斷，分數不可當成績預測。'}
+];
+
+const formulasChinese=[
+['破音字判讀','先定詞義，再定讀音','同一個字在不同詞裡讀音不同，先想這個詞是什麼意思，再選讀音。','chinese'],
+['錯別字辨析','形近、音近、義近三類','拆開詞語逐字想本義，如再接再厲的厲是奮勉，不要寫成勉勵的勵。','chinese'],
+['虛詞「之」','代詞／的／主謂之間','看之的位置：作賓語多是代詞，名詞前多是的，主謂之間則取消獨立性。','chinese'],
+['被動句標誌','見、被、為……所、於','看到這些字先確認誰被誰如何，避免把施受關係譯反。','chinese'],
+['翻譯五法','留、刪、補、換、調','留專名、刪虛詞、補省略、換古義、調語序，譯文要完整不增減。','chinese'],
+['論孟核心','論語重仁禮，孟子重仁政','論語談修身待人，孟子由性善推到推己及人的仁政。','chinese'],
+['荀老莊比較','荀重學禮，老貴無為，莊求逍遙','同樣談人生秩序，三家主張不同，比較著記最不容易混。','chinese'],
+['律詩四聯','首聯、頷聯、頸聯、尾聯','律詩八句，中間頷聯與頸聯必須對仗。','chinese'],
+['詞的兩派','婉約細膩寫情，豪放開闊寫志','看題材、意象與語氣判斷風格，不只背作者名字。','chinese'],
+['圖表判讀','看標題、軸、單位、圖例、趨勢','先確認圖在說什麼，再看趨勢；相關不等於因果。','chinese'],
+['對聯規則','字數等、詞性對、平仄對，上仄下平','上下聯要相對應，上聯末字多仄聲，下聯末字多平聲。','chinese'],
+['國寫結構','知性：觀點論證；情意：細節轉折','知性題先表態再論證，情意題用具體細節帶出情感；AI回饋不等於正式閱卷。','chinese']
+];
+const lecturesEnglish=[
+{t:'核心字彙與字根字首',b:`<details open><summary>一、先學高頻核心字，再擴充同義與反義</summary><p>學測字彙重在能在句子裡辨認意思與用法，不必只背中文對照。讀到生字時先看詞性與上下文，判斷它在句中扮演主詞、動詞或修飾語，再決定最合理的意思。例如 The plan was effective because it saved both time and money. 中，effective 表示「有效的」，後半句正好提供線索。</p><div class="formula">effective = 有效果的；efficient = 有效率的；The method is effective and efficient.</div></details><details><summary>二、字首改變方向，字根提供核心意義</summary><p>字首常表示否定、方向或程度，例如 un-、re-、pre-、mis-；字根則保留核心概念，如 spect 表示看、port 表示攜帶。遇到長字可先拆解再回句子驗證，避免只靠猜測。例如 unpredictable 可拆成 un- 加 predict 加 -able，意思是「難以預測的」。</p><div class="formula">un- + predict + -able = unpredictable（難以預測的）；re- + use = reuse（再利用）</div></details><details><summary>三、搭配詞與詞性變化一起記</summary><p>英文常以固定搭配出現，單字背得再多，若搭配錯誤仍會失分。學習時把動詞與名詞、形容詞與介系詞成組記憶，並留意名詞、動詞、形容詞、副詞之間的變化。例如 make a decision 是做決定，decide 是動詞，decision 是名詞。</p><div class="formula">make a decision / decide to do something / be responsible for something</div></details>`},
+{t:'文法核心一：時態與主詞動詞一致',b:`<details open><summary>一、時態先找時間線索</summary><p>判斷時態時先找 yesterday、since、by the time、tomorrow 等時間線索，再看動作是否完成或持續。過去完成式表示在過去某個時間點之前已經發生，現在完成式則強調過去動作與現在的關聯。例如 By the time we arrived, the film had already started. 表示我們到達前電影已開始。</p><div class="formula">by the time + 過去式，主句常用 had + 過去分詞</div></details><details><summary>二、主詞與動詞先找真正主詞</summary><p>句子中若有介系詞片語或關係子句，要先找出真正主詞，不要被鄰近名詞誤導。單數主詞配單數動詞，複數主詞配複數動詞；each、every、one of 後接複數名詞時，動詞通常仍用單數。例如 One of the students is absent today. 的主詞是 one，不是 students。</p><div class="formula">One of the students is absent. / Each student has a book.</div></details><details><summary>三、either、neither 與就近原則</summary><p>either A or B、neither A nor B 連接兩個主詞時，動詞通常與較接近動詞的主詞一致，稱為就近原則。考試常把單複數主詞交換位置來測試，作答時先圈出 nor 或 or 後面的名詞。例如 Neither the teacher nor the students were aware of the change. 中動詞配合 students 使用 were。</p><div class="formula">Neither A nor B + 動詞（配合 B）；Either A or B + 動詞（配合 B）</div></details>`},
+{t:'文法核心二：關係子句／分詞／假設語氣',b:`<details open><summary>一、關係代名詞看先行詞與子句缺口</summary><p>關係子句用來修飾前面的名詞，選擇 who、which、that 或 whose 時要看先行詞是人或物，也要看子句中缺的是主詞、受詞還是所有格。whose 後面直接接名詞，表示「某人或某物的」。例如 The book whose cover is blue belongs to Mia. 中 whose cover 表示那本書的封面。</p><div class="formula">the student who won / the book which I bought / the book whose cover is blue</div></details><details><summary>二、分詞片語看主動被動與時間先後</summary><p>現在分詞多表示主動或進行，過去分詞多表示被動或完成；句首分詞片語的邏輯主詞必須與主句主詞一致。先完成的動作可用 Having 加過去分詞表示，強調事情發生在主句之前。例如 Delayed by heavy rain, the match was postponed. 表示比賽因大雨延後。</p><div class="formula">Seeing the teacher, he stopped talking. / Delayed by rain, the game was postponed.</div></details><details><summary>三、假設語氣分清與現在或過去相反</summary><p>與現在事實相反時，if 子句常用過去式，be 動詞多用 were，主句用 would 加原形動詞。與過去事實相反時，if 子句用 had 加過去分詞，主句用 would have 加過去分詞。例如 If I were you, I would apologize. 是給建議的常見句型。</p><div class="formula">If I were you, I would apologize. / If she had studied, she would have passed.</div></details>`},
+{t:'克漏字與文意選填策略',b:`<details open><summary>一、先讀完整段，再逐格作答</summary><p>克漏字與文意選填不是逐句翻譯，而是考整段邏輯與詞彙搭配。作答前先快速讀完整段，抓主題、轉折與結論，再回頭處理空格。遇到 although、however、therefore 等訊號字，要特別留意前後語氣是相反還是因果。</p><div class="formula">Although it was difficult, she did not give up; instead, she worked harder.</div></details><details><summary>二、文法格先判詞性與句型</summary><p>空格若考文法，先判斷需要名詞、動詞、形容詞或副詞，再看主詞、時態與搭配介系詞。選項若詞義相近，常靠句型分勝負，例如 in order to 後接原形動詞，so that 後接完整子句。把選項代回句子朗讀一次，也能檢查是否自然。</p><div class="formula">in order to + 原形動詞；so that + 主詞 + 動詞；despite + 名詞／動名詞</div></details><details><summary>三、文意選填用刪去法與上下文線索</summary><p>文意選填的選項通常詞性相近，必須靠上下文線索、搭配詞與語氣判斷。先刪去與主題矛盾或搭配不自然的選項，再比較剩下選項的細微差別。完成後把整段再讀一次，確認每格都與前後句連貫。</p><div class="formula">先抓主題 → 看轉折與因果 → 檢查搭配詞 → 代回整段驗證</div></details>`},
+{t:'閱讀測驗策略（主旨／細節／推論／圖表）',b:`<details open><summary>一、主旨題看首尾段與重複概念</summary><p>主旨題問的是整篇文章主要在談什麼，答案通常涵蓋全文，而不是只符合某一個例子。閱讀時留意標題、首段、尾段與反覆出現的關鍵字，並排除太窄、太廣或與作者態度相反的選項。例如文章反覆談校園菜園如何連結學習與飲食，主旨便不是只談某一種蔬菜。</p><div class="formula">主旨 = 全文共同主題；細節例子不能代替主旨</div></details><details><summary>二、細節題回原文定位，不靠印象</summary><p>細節題的答案多半能在原文找到對應句，只是常以同義詞改寫。作答時先圈題幹關鍵字，再回段落定位，逐一核對人物、時間、數字與因果關係。若選項加入原文沒有的絕對詞如 always、never、only，要特別小心。</p><div class="formula">題幹關鍵字 → 回原文定位 → 核對同義改寫與數字</div></details><details><summary>三、推論與圖表題要根據證據</summary><p>推論題不是自由聯想，而是根據原文線索推出合理結論，答案不能超出證據範圍。圖表題先看標題、單位、橫軸與縱軸，再比較最大值、趨勢與差距，避免只看單一數字。遇到百分比與實際數量同時出現時，更要分清兩者代表的意義。</p><div class="formula">推論 = 原文線索 + 合理延伸；圖表先看標題、單位與趨勢</div></details>`},
+{t:'篇章結構與段落重組',b:`<details open><summary>一、先找主題句與段落功能</summary><p>篇章結構題先判斷每段的功能：提出問題、說明原因、舉例、對比或下結論。主題句通常概括段落重點，後面的句子則提供細節與例子。若某句突然出現代名詞或轉折詞，通常表示它需要承接前文，不能放在段首。</p><div class="formula">主題句 → 支持細節 → 例子 → 小結</div></details><details><summary>二、用代名詞、連接詞與時間順序排句</summary><p>段落重組可利用 this、they、however、therefore、first、finally 等線索判斷順序。代名詞必須有清楚的先行詞，轉折詞前後要有相反或讓步關係，結果連接詞前則要有原因。先找出最像開頭與結尾的句子，再逐步串連中間句。</p><div class="formula">however = 轉折；therefore = 結果；for example = 舉例；finally = 結尾順序</div></details><details><summary>三、刪去不屬於段落的句子</summary><p>判斷多餘句時，要看它是否偏離段落主題、重複已知資訊或與前後邏輯衝突。即使句子文法正確、內容真實，只要與段落重點無關，仍可能是應刪去的句子。作答後把剩下句子連讀一次，確認語意流暢。</p><div class="formula">刪去標準：離題、重複、邏輯不連貫</div></details>`},
+{t:'翻譯與句子改寫',b:`<details open><summary>一、翻譯先抓主詞、動詞與修飾關係</summary><p>中翻英時先找出中文句子的主詞與主要動詞，再處理時間、地點、原因與讓步等修飾成分。不要逐字對譯，應先想英文句型，再填入詞彙。例如「儘管下雨，比賽仍照常舉行」可用 Although it rained, the game was held as scheduled. 表達。</p><div class="formula">Although it rained, the game was held as scheduled.</div></details><details><summary>二、改寫題保持原意，只換句型</summary><p>句子改寫的重點是意思不變、文法正確，常見轉換包括主被動、too 加形容詞加 to 與 not 加形容詞加 enough 加 to。改寫後要檢查否定是否遺漏、時態是否改變、主詞是否仍合理。例如 He is too young to drive. 可改為 He is not old enough to drive.</p><div class="formula">too young to drive = not old enough to drive</div></details><details><summary>三、被動語態與關係子句合併句子</summary><p>當動作承受者比執行者重要，或執行者不明時，可用被動語態 be 加過去分詞。合併兩個句子時，可用關係子句修飾共同名詞，讓表達更精簡。例如 Someone stole my bike. 可改為 My bike was stolen.，重點轉移到腳踏車。</p><div class="formula">My bike was stolen. / The student who won the prize is my friend.</div></details>`},
+{t:'英文作文攻略（審題／段落／轉折詞）',b:`<details open><summary>一、審題先圈關鍵字並列提綱</summary><p>寫作前先圈出題目的主題、立場、對象與必須包含的內容，再列出兩到三個支持理由。提綱能避免離題，也能讓段落安排更清楚；若題目要求比較或提出建議，結論必須回應題目。先想好例子再下筆，通常比邊寫邊想更穩定。</p><div class="formula">審題：主題、立場、對象、必答內容 → 列理由與例子</div></details><details><summary>二、段落用主題句、支持句與結尾句</summary><p>每段先用主題句表明重點，再用理由、例子或細節支持，最後以小結收束。轉折詞能顯示邏輯關係，但不能堆疊濫用；however 表對比，therefore 表結果，for example 表舉例。句子長短交錯、詞彙準確，比硬塞艱深單字更重要。</p><div class="formula">However, ... / Therefore, ... / For example, ... / In conclusion, ...</div></details><details><summary>三、練習回饋與英聽材料的使用界線</summary><p>練習作文時可把 AI 回饋當作修改建議，檢查組織、文法與詞彙，但 AI 回饋不等於正式閱卷，也不能保證學測分數。英聽練習只能使用大考中心官方示例或正式公布材料，不應把自製音檔冒充官方試題。完成初稿後預留時間檢查主詞動詞一致、時態、拼字與標點。</p><div class="formula">AI 回饋 ≠ 正式閱卷；英聽只用大考中心官方示例，不自製音檔冒充</div></details>`}
+];
+const questionsEnglish=[
+{subject:'english',u:'字彙字根',q:'The new policy aims to ______ waste by encouraging people to recycle bottles and cans.',o:['reduce','increase','ignore','produce'],a:0,e:'句意是新政策希望藉由鼓勵回收來減少浪費，因此 reduce 最合適。increase 與 produce 意思相反，ignore 則與鼓勵回收的作法不符。'},
+{subject:'english',u:'字彙字根',q:'The weather in the mountains is unpredictable, so hikers should prepare for sudden changes. What does unpredictable mean?',o:['easy to guess','difficult to foresee','very common','carefully planned'],a:1,e:'unpredictable 由 un- 加 predict 加 -able 組成，表示難以預測。後句提到要準備面對突然變化，也支持 difficult to foresee。'},
+{subject:'english',u:'字彙字根',q:'A microscope helps scientists ______ tiny organisms that cannot be seen with the naked eye.',o:['destroy','invent','observe','hide'],a:2,e:'顯微鏡能幫助科學家觀察肉眼看不見的微小生物，因此 observe 最符合句意。其他選項都與顯微鏡的用途無關。'},
+{subject:'english',u:'時態一致',q:'By the time we arrived at the theater, the film ______.',o:['starts','will start','is starting','had already started'],a:3,e:'by the time 引導過去時間點，主句動作發生在那之前，應使用過去完成式 had already started。其餘選項的時態與時間順序不符。'},
+{subject:'english',u:'時態一致',q:'Neither the teacher nor the students ______ aware of the schedule change yesterday.',o:['were','was','is','be'],a:0,e:'neither A nor B 的動詞配合較接近的 students，且時間是 yesterday，因此使用 were。was 配合單數，is 則時態不符。'},
+{subject:'english',u:'時態一致',q:'She ______ in Taipei since 2020 and still lives there now.',o:['lived','has lived','will live','live'],a:1,e:'since 2020 表示動作從過去持續到現在，應使用現在完成式 has lived。後句 still lives there 也強調狀態延續至今。'},
+{subject:'english',u:'子句分詞假設',q:'The book ______ cover is blue belongs to Mia.',o:['which','who','whose','whom'],a:2,e:'空格後接名詞 cover，表示書的封面，需要所有格關係代名詞 whose。which 與 who 不能直接修飾 cover，whom 則作受詞。'},
+{subject:'english',u:'子句分詞假設',q:'______ by heavy rain, the baseball match was postponed until Sunday.',o:['Delay','Delaying','To delay','Delayed'],a:3,e:'比賽是被大雨延後，句首分詞片語需用過去分詞 Delayed 表示被動。Delaying 表示主動，與主詞 match 的關係不合。'},
+{subject:'english',u:'子句分詞假設',q:'If I ______ you, I would apologize to her at once.',o:['were','am','will be','have been'],a:0,e:'這是與現在事實相反的假設語氣，if 子句中 be 動詞用 were，主句用 would 加原形動詞。這也是給建議的常見句型。'},
+{subject:'english',u:'克漏字選填',q:'Although the task was difficult, she did not give up; ______, she worked even harder.',o:['therefore','instead','for example','meanwhile'],a:1,e:'前句說她沒有放棄，後句說她反而更努力，instead 表示取而代之的相反作法。therefore 表因果，for example 表舉例，皆不合邏輯。'},
+{subject:'english',u:'克漏字選填',q:'He saved money every week ______ buy a bicycle for his younger brother.',o:['because','so that he','in order to','despite'],a:2,e:'in order to 後接原形動詞 buy，表示目的。because 與 so that he 後需要完整子句，despite 後則接名詞或動名詞。'},
+{subject:'english',u:'克漏字選填',q:'The library is ______ quiet place that many students go there to prepare for exams.',o:['so','very','quite','such a'],a:3,e:'such a 加形容詞加單數可數名詞，後接 that 子句表示結果。so 通常修飾形容詞或副詞，不能直接放在 quiet place 之前形成此句型。'},
+{subject:'english',u:'閱讀測驗',q:'A school garden can be more than a place to grow vegetables. Students measure plant growth in science class, write observations in language class, and learn where food comes from. Teachers say the garden helps students connect lessons with daily life. What is the main idea of the passage?',o:['A school garden can support learning in several subjects.','Vegetables grow faster at school than at home.','Science class is more important than language class.','Students should eat more vegetables every day.'],a:0,e:'文章說明校園菜園能結合科學、語文與飲食知識，主旨是它能支援多科學習。其他選項只抓住細節或加入原文未提的比較。'},
+{subject:'english',u:'閱讀測驗',q:'The city library will stay open until 10 p.m. on Fridays during exam weeks. Librarians hope the longer hours will give students a quiet place to study after dinner. The change will begin next month and last for three weeks. According to the passage, when will the library stay open later?',o:['Every night next month','On Fridays during exam weeks','Only on the first Friday of the year','After dinner on weekends'],a:1,e:'原文明確指出考試週的星期五延長開放到晚上十點，因此選項 B 正確。其他選項擴大或改變了原文的時間範圍。'},
+{subject:'english',u:'閱讀測驗',q:'Trees planted along city streets do more than make neighborhoods look pleasant. Their leaves provide shade, and water evaporating from them cools the air. In summer, streets with many trees can feel noticeably cooler than streets without them. What can be inferred from the passage?',o:['Trees should only be planted in parks.','Pleasant neighborhoods never need shade.','Street trees can help reduce summer heat in cities.','Evaporation makes the air warmer in summer.'],a:2,e:'文章提到樹蔭與葉片蒸散能使街道較涼，可推論行道樹有助降低城市夏季熱度。其他選項與原文證據矛盾或超出範圍。'},
+{subject:'english',u:'篇章結構',q:'Which sentence is the best opening for a paragraph about the benefits of regular exercise?',o:['Many people buy new shoes in spring.','My brother joined a gym last year.','Exercise equipment can be expensive.','Regular exercise improves both physical health and mood.'],a:3,e:'段落主題是規律運動的好處，選項 D 直接概括身體健康與情緒兩方面，最適合作主題句。其他句子太窄或偏離好處這個重點。'},
+{subject:'english',u:'篇章結構',q:'Online classes allow students to learn at home. ______, they may feel lonely without face-to-face interaction with classmates.',o:['However','Therefore','For example','In addition'],a:0,e:'前句談線上課程的便利，後句談孤單感，兩者形成對比，因此用 However。Therefore 表結果，For example 表舉例，皆不合邏輯。'},
+{subject:'english',u:'篇章結構',q:'A paragraph explains how bees help farmers by carrying pollen from flower to flower. Which sentence does NOT belong in the paragraph?',o:['Without bees, some fruit trees would produce less fruit.','Many people enjoy honey on toast for breakfast.','Farmers sometimes place beehives near their fields.','Pollination helps plants produce seeds.'],a:1,e:'段落重點是蜜蜂授粉如何幫助農民，選項 B 只談吃蜂蜜的喜好，與授粉主題無關。其他句子都直接支持段落重點。'},
+{subject:'english',u:'翻譯改寫',q:'Choose the best translation: 儘管下雨，比賽仍照常舉行。',o:['Because it rained, the game was canceled.','If it rains, the game will be held as scheduled.','Although it rained, the game was held as scheduled.','The game was held before it rained.'],a:2,e:'「儘管」用 Although 表示讓步，「照常舉行」是 was held as scheduled。其他選項改變了因果、條件或時間關係。'},
+{subject:'english',u:'翻譯改寫',q:'He is too young to drive a car. Which sentence has the closest meaning?',o:['He is young enough to drive a car.','He is so young that he can drive a car.','He is not too young to drive a car.','He is not old enough to drive a car.'],a:3,e:'too young to drive 表示太年輕而不能開車，等同 not old enough to drive。其他選項都改變了原句的否定與能力關係。'},
+{subject:'english',u:'翻譯改寫',q:'Someone stole my bike last night. Which passive sentence is correct?',o:['My bike was stolen last night.','My bike stole last night.','My bike is steal last night.','My bike was stealing last night.'],a:0,e:'被動語態用 be 加過去分詞，過去時間用 was stolen。其他選項的動詞形式或主被動關係都不正確。'},
+{subject:'english',u:'英文作文',q:'Which is the best topic sentence for a paragraph about why reading is useful for students?',o:['I bought a novel last weekend.','Reading helps students gain knowledge and improve their language skills.','Some books have colorful covers.','Libraries usually open in the morning.'],a:1,e:'主題句應概括段落重點，選項 B 同時指出閱讀帶來知識與語言能力提升。其他句子只是個人經驗或無關細節。'},
+{subject:'english',u:'英文作文',q:'Social media helps people stay in touch with friends. ______, spending too much time on it can hurt sleep and concentration. Which transition word fits best?',o:['Therefore','For example','However','Finally'],a:2,e:'前句談社群媒體的好處，後句談過度使用的壞處，兩者對比，應使用 However。其他連接詞分別表結果、舉例與順序，不合邏輯。'},
+{subject:'english',u:'英文作文',q:'Which plan best responds to the prompt: Do you agree that students should wear school uniforms? Give reasons.',o:['Describe the history of uniforms without stating an opinion.','List uniform colors and stop without a conclusion.','Copy the prompt and add unrelated personal stories.','State a clear position, give two reasons with examples, and conclude by restating the position.'],a:3,e:'題目要求表明立場並給理由，選項 D 包含立場、理由、例子與結論，完整回應題目。其他計畫不是缺少立場，就是離題或沒有結論。'}
+];
+const formulasEnglish=[
+['字根拆解','un- + predict + -able = unpredictable','字首表否定、字根表核心意義、字尾表詞性，拆解後再回句子驗證。','english'],
+['搭配詞','make a decision / be responsible for','單字要連同固定搭配一起記，考試常考動詞與介系詞的組合。','english'],
+['過去完成式','By the time + 過去式, had + 過去分詞','表示在過去某時間點之前已經完成的動作。','english'],
+['主詞動詞一致','One of the students is absent.','真正主詞是 one，不是介系詞後的複數名詞。','english'],
+['就近原則','Neither A nor B + 動詞配合 B','either A or B 與 neither A nor B 的動詞看較接近的主詞。','english'],
+['關係代名詞','whose + 名詞','whose 表示所有格，後面直接接名詞，如 whose cover。','english'],
+['分詞片語','Delayed by rain, the game was postponed.','過去分詞表被動，邏輯主詞須與主句主詞一致。','english'],
+['假設語氣','If I were you, I would apologize.','與現在相反用過去式與 would 加原形動詞。','english'],
+['目的句型','in order to + 原形動詞；so that + 子句','兩者都表目的，但後接的結構不同，是克漏字常見考點。','english'],
+['閱讀定位','主旨看首尾段；細節回原文核對','主旨涵蓋全文，細節題要找同義改寫與數字證據。','english'],
+['篇章連接詞','however 轉折；therefore 結果；for example 舉例','連接詞顯示句間邏輯，段落重組與作文都常用。','english'],
+['作文段落','主題句 → 理由／例子 → 小結','每段先表明重點，再支持與收束；AI 回饋不等於正式閱卷。','english']
+];
+const lecturesHistory=[
+{t:'歷史・台灣史（一）原住民族與大航海時代',b:`<details open><summary>一、原住民族的社會與文化</summary><p>台灣原住民族屬於南島語族，語言與文化和東南亞、太平洋島嶼有親緣關係。早期社會多以部落為單位，依族群不同有母系、父系或雙系繼承，狩獵、漁撈、燒墾農業與織布、雕刻等工藝構成生活核心。</p><p>理解原住民族不能只看「被統治」的角度。部落有自己的規範、祭儀與土地觀念，後來面對外來政權與移民時，也展現協商、遷徙、反抗與適應等多元回應，至今仍在爭取語言、文化與傳統領域的權利。</p><div class="formula">關鍵：南島語族｜部落社會｜土地與祭儀｜多元族群而非單一文化</div></details><details><summary>二、荷蘭、西班牙與鄭氏時期</summary><p>十七世紀大航海時代，荷蘭東印度公司以台南大員為據點，西班牙則曾占領台灣北部。荷蘭人引進漢人移民開墾、推廣稻米與甘蔗，並以鹿皮、蔗糖等參與東亞貿易，台灣因此被捲入全球商業網絡。</p><p>一六六二年鄭成功驅逐荷蘭人，建立鄭氏政權，屯墾、設學校並延續對外貿易。清朝攻下台灣後，鄭氏政權結束。比較三者時，要分清殖民公司、殖民帝國與漢人政權的目的與治理方式並不相同。</p><div class="formula">時間軸：1624 荷蘭據台南 → 1626 西班牙據北部 → 1662 鄭成功入台 → 1683 清領台灣</div></details><details><summary>三、移民社會的形成</summary><p>漢人移民多來自福建、廣東，帶來語言、宗族、廟宇與開墾組織。他們與原住民族之間既有貿易、通婚與合作，也有土地爭奪與衝突；「有唐山公、無唐山媽」一語，反映早期移民性別比例失衡與族群融合的歷史。</p><p>移民並非一次完成，而是隨政權政策、土地開發與經濟機會逐步擴展。看台灣史時，要同時注意國家政策、民間移民與原住民族三條線如何交織。</p><div class="formula">判讀口訣：誰來、為何來、如何取得土地、與原住民如何互動</div></details>`},
+{t:'歷史・台灣史（二）清代統治與日治時期',b:`<details open><summary>一、清代的統治與開發</summary><p>清朝初期對台灣採消極治理，限制移民與渡台，後來逐步開放並設府縣。土地開墾由西部平原向內山推進，稻米與蔗糖成為重要物產，港口貿易使鹿港、艋舺、台南等地繁榮。</p><p>清代社會有分類械鬥、民變與原住民衝突，也出現地方士紳與廟宇網絡維持秩序。十九世紀開港通商後，茶、樟腦與糖出口增加，台灣與世界市場連結加深，劉銘傳推動鐵路、電報等近代化建設。</p><div class="formula">對照：前期限制移民 → 中期土地開發 → 後期開港與近代化</div></details><details><summary>二、割讓日本與殖民統治</summary><p>一八九五年甲午戰爭後，清朝依馬關條約將台灣割讓日本。台灣民眾曾抵抗，日本殖民政府以武力鎮壓，並建立警察、戶籍、土地調查與專賣制度，強化統治與資源汲取。</p><p>殖民統治帶來鐵路、港口、電力、衛生與教育等基礎建設，但目的在服務殖民統治與日本帝國需求，台灣人在政治權利與教育機會上受到差別待遇。評價時須同時看建設成果與殖民不平等。</p><div class="formula">關鍵：1895 割讓｜警察與專賣｜建設與差別待遇並存</div></details><details><summary>三、社會運動與文化發展</summary><p>一九二○年代，台灣知識分子推動議會設置請願、文化協會與農民、工人運動，要求自治與權利。文學、戲劇、報刊與新式教育興起，台灣意識與現代思想逐步發展。</p><p>戰爭時期日本推動皇民化運動，要求改姓名、說日語、參拜神社，並動員台灣人參與戰爭。理解日治後期，要分清同化政策、戰爭動員與台灣人的順應、抵抗或沉默等複雜處境。</p><div class="formula">對照：1920 年代權利運動 ↔ 1930 年代後皇民化與戰爭動員</div></details>`},
+{t:'歷史・台灣史（三）戰後台灣的政治與社會',b:`<details open><summary>一、戰後接收與威權體制</summary><p>一九四五年日本投降，中華民國政府接收台灣。一九四七年二二八事件爆發，政府鎮壓造成大量傷亡與長期傷痛；一九四九年政府遷台，實施戒嚴，限制言論、集會與政黨活動。</p><p>威權時期以反共與國家安全為由集中權力，白色恐怖使許多人因思想或政治案件受迫害。學習這段歷史，重點在理解國家權力如何運作、人民權利如何受限，以及轉型正義為何重視真相與平反。</p><div class="formula">時間軸：1945 接收 → 1947 二二八事件 → 1949 遷台與戒嚴 → 1987 解嚴</div></details><details><summary>二、經濟發展與社會變遷</summary><p>戰後台灣先推動土地改革，穩定農業並釋放勞動力；接著發展勞力密集工業與出口加工，後來轉向電子、半導體等高科技產業。經濟成長帶來都市化、教育擴張與中產階級興起。</p><p>發展也伴隨工時長、環境污染、城鄉差距與勞工權益問題。看經濟奇蹟不能只看成長率，還要問成果如何分配、代價由誰承擔。</p><div class="formula">發展順序：土地改革 → 出口工業 → 高科技產業｜同時注意分配與環境</div></details><details><summary>三、民主化與多元社會</summary><p>一九八○年代黨外運動、社會運動與國際壓力推動改革，一九八七年解嚴，報禁、黨禁逐步開放，國會全面改選與總統直選相繼實現，政黨輪替成為常態。</p><p>民主化後，原住民族、客家、性別、環境與勞動等議題進入公共討論，台灣社會更重視人權與多元認同。民主不只是投票，還包括法治、言論自由、監督政府與尊重少數。</p><div class="formula">民主化指標：解嚴、開放政黨與媒體、自由選舉、政黨輪替、權利保障</div></details>`},
+{t:'歷史・中國史（一）古代帝國與制度變遷',b:`<details open><summary>一、從分封到中央集權</summary><p>西周以分封制統治，諸侯有較大自主權；春秋戰國時期各國變法圖強，秦統一後廢分封、行郡縣，統一文字、貨幣與度量衡，建立中央集權帝國。</p><p>漢朝承襲秦制並調整治理，唐朝以三省六部與科舉完善官僚體系，宋朝強化文官與中央控制。制度變遷的主線，是中央如何管理地方、選拔人才並維持財政與軍事。</p><div class="formula">制度對照：分封制（地方分權）→ 郡縣制（中央集權）→ 科舉制（選才）</div></details><details><summary>二、經濟、社會與思想文化</summary><p>古代中國以農業為本，土地制度、賦稅與水利影響國家興衰；商業與城市在唐宋時期蓬勃發展，紙幣、印刷術與海貿顯示經濟活力。儒家思想長期影響教育、倫理與政治合法性，佛教、道教也融入社會生活。</p><p>文化成就不能只列發明名稱，要理解它如何改變生活：印刷降低知識傳播成本，科舉使讀書成為上升管道，也使思想趨於統一。</p><div class="formula">判讀：制度如何影響百姓生活、人才流動與思想傳播</div></details><details><summary>三、民族互動與帝國興衰</summary><p>中原政權與北方民族長期互動，有戰爭、和親、貿易與文化交流。魏晉南北朝、遼宋金元等時期顯示，中國歷史不是單一民族的直線發展，而是多政權、多文化交融的過程。</p><p>元朝建立跨歐亞帝國，明清則強化皇權並擴張疆域。帝國興衰常與財政、土地兼併、官僚腐敗、邊防壓力與民變有關，不能只歸因於君主個人賢愚。</p><div class="formula">興衰分析：財政、土地、官僚、邊防、民變，五項一起看</div></details>`},
+{t:'歷史・中國史（二）近代變革與現代中國',b:`<details open><summary>一、晚清危機與改革革命</summary><p>十九世紀西方列強以船堅炮利打開中國門戶，鴉片戰爭後簽訂不平等條約，通商口岸與租界出現。清朝推動洋務運動學習技術，甲午戰爭失敗後，維新與革命思潮興起。</p><p>改革派主張君主立憲，革命派主張推翻清朝建立共和。一九一一年辛亥革命爆發，清朝結束，中華民國成立，但國家統一與民主制度仍面臨軍閥割據等挑戰。</p><div class="formula">時間軸：1840 鴉片戰爭 → 1860 年代洋務 → 1898 維新 → 1911 辛亥革命</div></details><details><summary>二、民國、戰爭與國共競爭</summary><p>民國初年新文化運動提倡科學與民主，五四運動反對列強侵略並推動思想解放。國民黨與共產黨曾合作又分裂，日本侵華使民族危機加深，抗戰勝利後國共內戰再起。</p><p>一九四九年中華人民共和國成立，中華民國政府遷台，兩岸形成分治局面。理解近代史，要分清民族主義、政黨競爭與國際局勢三股力量。</p><div class="formula">關鍵：五四運動｜抗日戰爭｜1949 兩岸分治</div></details><details><summary>三、改革開放與當代發展</summary><p>一九七八年後中國推動改革開放，引進市場機制與外資，經濟快速成長，城市化與科技產業擴張，成為世界重要經濟體。</p><p>發展同時帶來貧富差距、環境污染、人口老化與治理挑戰。評價當代中國，要同時看經濟成就、社會變遷與政治體制，並注意兩岸關係受歷史、經貿與國際局勢共同影響。</p><div class="formula">對照：計畫經濟 → 改革開放與市場化｜成長與分配、環境問題並存</div></details>`},
+{t:'歷史・世界史：文明交流與現代世界',b:`<details open><summary>一、古代文明與交流網絡</summary><p>兩河流域、埃及、印度河與黃河流域等早期文明，多依賴大河農業發展城市、文字與國家。希臘的城邦民主、羅馬的法律與帝國治理，深刻影響後來歐洲政治思想。</p><p>絲綢之路、印度洋貿易與草原路線連接各地，商品、技術、宗教與疾病也隨之傳播。文明不是孤立發展，交流與衝突共同塑造歷史。</p><div class="formula">交流判讀：傳播什麼、經由哪條路線、造成何種改變</div></details><details><summary>二、近代革命、工業化與殖民</summary><p>文藝復興、宗教改革與啟蒙運動挑戰傳統權威，美國獨立與法國革命宣揚自由、平等與人民主權。工業革命以機器生產改變勞動、城市與階級結構，也引發勞工運動與社會改革。</p><p>歐洲列強憑工業與軍事優勢殖民亞非拉，掠奪資源並改造當地社會；被殖民者也以抵抗、改革與民族主義回應。現代世界的財富與不平等，與殖民歷史密切相關。</p><div class="formula">對照：啟蒙與革命（權利）｜工業化（生產）｜殖民主義（全球不平等）</div></details><details><summary>三、世界大戰、冷戰與全球化</summary><p>兩次世界大戰造成巨大傷亡，戰後成立聯合國，殖民地紛紛獨立。冷戰時期美國與蘇聯兩大陣營對峙，核武競賽與代理戰爭影響全球；一九九一年蘇聯解體，冷戰結束。</p><p>全球化使貿易、科技與文化交流加速，也帶來金融危機、氣候變遷與疫情等跨國挑戰。現代史的重點，是理解國家、國際組織與跨國力量如何共同影響個人生活。</p><div class="formula">時間軸：1914 一戰 → 1939 二戰 → 1945 聯合國 → 1991 冷戰結束</div></details>`}
+];
+const questionsHistory=[
+{subject:'social',field:'history',u:'台灣史（一）原住民族與大航海時代',q:'某博物館展品說明寫道：「此族群語言與菲律賓、印尼、太平洋島嶼部分語言同源，傳統社會以部落為單位，並重視祭儀與土地。」最適合用來說明下列何者？',o:['台灣原住民族屬於南島語族且文化多元','台灣原住民族自古即由中央集權統治','台灣原住民族文化完全來自漢人移民','台灣原住民族沒有自己的社會規範'],a:0,e:'台灣原住民族屬於南島語族，部落、祭儀與土地觀念是其社會文化的重要特徵，且各族文化並不相同。'},
+{subject:'social',field:'history',u:'台灣史（一）原住民族與大航海時代',q:'十七世紀荷蘭東印度公司在台灣推廣稻米、甘蔗並輸出鹿皮與蔗糖，這最能顯示台灣當時已捲入下列何種網絡？',o:['冷戰軍事同盟','全球商業貿易網絡','聯合國託管制度','工業革命工廠體系'],a:1,e:'荷蘭殖民與貿易活動使台灣物產進入東亞乃至全球市場，顯示大航海時代的商業網絡擴張。'},
+{subject:'social',field:'history',u:'台灣史（二）清代統治與日治時期',q:'清代台灣由限制移民逐漸轉為土地開發與開港通商，茶、樟腦出口增加。此變化最主要反映什麼？',o:['台灣完全脫離世界市場','原住民族統治全台','台灣與外部貿易連結加深','清朝廢除所有府縣'],a:2,e:'開港後台灣物產大量出口，顯示台灣經濟與世界市場的連結日益加深。'},
+{subject:'social',field:'history',u:'台灣史（二）清代統治與日治時期',q:'評價日治時期台灣的鐵路、電力與衛生建設時，最完整的看法是下列何者？',o:['建設存在，所以殖民統治完全平等','建設只為台灣人自治而建','建設毫無任何實際作用','建設有其成果，但服務殖民統治且伴隨差別待遇'],a:3,e:'殖民建設確實改變台灣基礎設施，但目的在統治與資源汲取，台灣人在權利上仍受差別待遇，須兩面並看。'},
+{subject:'social',field:'history',u:'台灣史（三）戰後台灣的政治與社會',q:'下列事件依時間先後排列，何者正確？甲、解嚴　乙、二二八事件　丙、政府遷台與戒嚴　丁、戰後接收台灣',o:['丁、乙、丙、甲','乙、丁、甲、丙','丙、丁、乙、甲','甲、丙、乙、丁'],a:0,e:'一九四五年接收台灣，一九四七年二二八事件，一九四九年遷台並戒嚴，一九八七年解嚴。'},
+{subject:'social',field:'history',u:'台灣史（三）戰後台灣的政治與社會',q:'台灣戰後先土地改革、再發展出口工業、後轉向高科技產業。若只以經濟成長率評價此歷程，最容易忽略什麼？',o:['產業曾經轉型','成果分配與環境、勞動代價','政府曾推動政策','都市人口增加'],a:1,e:'成長率無法呈現分配是否公平，以及污染、工時與城鄉差距等發展代價。'},
+{subject:'social',field:'history',u:'中國史（一）古代帝國與制度變遷',q:'秦統一後廢分封、行郡縣，並統一文字與度量衡，其主要目的為何？',o:['擴大諸侯自主權','廢除中央政府','強化中央集權與全國治理','推行民主選舉'],a:2,e:'郡縣官員由中央任命，加上文字與度量衡統一，有助中央直接管理地方並整合帝國。'},
+{subject:'social',field:'history',u:'中國史（一）古代帝國與制度變遷',q:'科舉制度長期影響中國社會，下列敘述何者最恰當？',o:['使讀書成為上升管道，也使思想趨於統一','完全廢除官僚體系','使所有人自動獲得土地','使商業活動消失'],a:0,e:'科舉以考試選才，提供平民上升機會，但考試內容也使儒家思想與教育趨於統一。'},
+{subject:'social',field:'history',u:'中國史（二）近代變革與現代中國',q:'晚清洋務運動主張學習西方技術，甲午戰爭失敗後維新與革命思潮興起。此轉變顯示改革焦點逐漸由何者轉向何者？',o:['由農業轉向漁業','由技術學習轉向制度與政體變革','由外交轉向閉關自守','由教育轉向廢除學校'],a:1,e:'洋務偏重器物技術，戰敗後人們意識到制度與政體問題，遂有維新與革命主張。'},
+{subject:'social',field:'history',u:'中國史（二）近代變革與現代中國',q:'一九四九年後兩岸形成分治局面，與下列何者關係最密切？',o:['辛亥革命推翻清朝','五四運動提倡科學','國共內戰結果與中華人民共和國成立','洋務運動設立工廠'],a:2,e:'抗戰後國共內戰再起，一九四九年中華人民共和國成立、中華民國政府遷台，形成分治。'},
+{subject:'social',field:'history',u:'世界史：文明交流與現代世界',q:'絲綢之路不僅傳播絲綢，也傳播宗教、技術與疾病。這說明古代文明發展的何種特質？',o:['文明彼此完全孤立','交流只帶來好處沒有風險','只有商品會移動','文明在交流與衝突中互相影響'],a:3,e:'貿易路線同時傳播物品、思想、技術與疾病，顯示文明並非孤立發展。'},
+{subject:'social',field:'history',u:'世界史：文明交流與現代世界',q:'工業革命與殖民主義的關係，下列敘述何者最恰當？',o:['工業化增強列強軍事與生產能力，並推動海外殖民擴張','工業革命使殖民活動立刻停止','殖民地皆因工業化自動獨立','工業化與全球不平等毫無關係'],a:0,e:'工業化提供武器、交通與生產優勢，列強藉此擴張殖民，深刻影響全球資源與不平等格局。'}
+];
+const formulasHistory=[
+['台灣史時間軸','1624 荷蘭據台 → 1662 鄭氏 → 1683 清領 → 1895 日治 → 1945 戰後接收','先背大政權轉換，再把社會與經濟變化掛上去，年代題就不易混亂。','social:history'],
+['原住民族判讀','南島語族、部落社會、土地與祭儀','看到語言同源與部落文化，先想到原住民族的主體性，不要只寫被統治。','social:history'],
+['日治評價兩面看','建設成果 ＋ 殖民目的與差別待遇','鐵路電力是真的，不平等也是真的，申論與選擇題都要兩面並陳。','social:history'],
+['戰後台灣軸線','1947 二二八 → 1949 戒嚴 → 1987 解嚴 → 總統直選','威權到民主的轉折，用這四個節點串起來。','social:history'],
+['中央集權制度','郡縣制、科舉制、三省六部','郡縣管地方、科舉選人才、三省六部分工行政，是古代帝國三大支柱。','social:history'],
+['近代中國變革','洋務（技術）→ 維新（制度）→ 革命（政體）','改革由器物到制度再到政體，層次越深，衝突越大。','social:history'],
+['文明交流判讀','傳播什麼、經何路線、造成何變','題目給地圖或物品時，用三問法判斷交流方向與影響。','social:history'],
+['現代世界軸線','一戰 → 二戰 → 聯合國與冷戰 → 全球化','戰爭、國際組織、兩極對峙與全球化，是現代史的主幹。','social:history']
+];
+const lecturesGeography=[
+{t:'地理・地形與氣候',b:`<details open><summary>一、板塊運動與地形形成</summary><p>地球表面由板塊組成，板塊推擠、張裂與錯動造成地震、火山、褶皺山脈與海溝。台灣位於歐亞板塊與菲律賓海板塊交界，地震頻繁，中央山脈隆起，東部海岸陡峭，西部則多平原與丘陵。</p><p>地形也受河流侵蝕與堆積、風化、海岸作用影響。看地形圖時，先辨高低起伏與河流方向，再推測聚落、農業與交通的分布。</p><div class="formula">板塊交界：推擠成山、張裂成谷、錯動多地震｜台灣：板塊擠壓隆起</div></details><details><summary>二、氣候要素與氣候類型</summary><p>氣候是長期天氣的平均狀態，主要受緯度、海陸分布、地形、洋流與季風影響。低緯地區太陽輻射強、氣溫高；沿海受海洋調節，溫差較小；高山氣溫隨高度下降。</p><p>判讀氣候圖先看氣溫曲線判斷南北半球與緯度，再看降水柱狀圖判斷乾濕季。熱帶雨林全年多雨，地中海型氣候夏乾冬雨，季風氣候則夏雨集中。</p><div class="formula">氣候圖判讀：先氣溫（半球與緯度）→ 再降水（乾濕與季節）</div></details><details><summary>三、自然災害與環境調適</summary><p>地震、颱風、洪水、土石流與乾旱是常見自然災害。災害風險不只看自然力量，也看人口是否居住在危險區、建築是否耐震、排水與預警是否完善。</p><p>減災包括土地利用管制、工程防護、生態保育與防災教育。地理學強調人與環境互動：人類既受自然限制，也會改造環境並承擔後果。</p><div class="formula">災害風險 ＝ 自然危害 × 暴露人口 × 脆弱程度</div></details>`},
+{t:'地理・人口與都市',b:`<details open><summary>一、人口分布與人口轉型</summary><p>人口多集中在氣候適宜、地形平坦、水源充足且交通便利的地區，如河谷平原與沿海地帶；高山、沙漠與極地人口稀少。人口分布圖要結合自然與經濟條件解釋。</p><p>人口轉型描述出生率與死亡率先後下降的過程：醫療進步使死亡率先降、人口快速增加，之後教育與都市化使出生率下降，人口成長趨緩並邁向老化。</p><div class="formula">人口轉型：高出生高死亡 → 死亡先降 → 出生再降 → 低出生低死亡與老化</div></details><details><summary>二、人口遷移與都市化</summary><p>遷移受推力與拉力影響：就業機會、教育與醫療是拉力，失業、災害與戰爭是推力。都市化是人口與產業向都市集中，都市提供工作與服務，也造成房價高、交通擁擠與污染。</p><p>都市內部有商業區、住宅區與工業區等功能分區，地價通常由市中心向外遞減。郊區化則是人口與商業移往郊區，常與交通改善與居住需求有關。</p><div class="formula">遷移分析：推力（離開原因）＋ 拉力（前往原因）＋ 遷移成本</div></details><details><summary>三、人口議題：老化與少子化</summary><p>少子化與高齡化使扶養比上升，勞動力減少，醫療與年金支出增加。台灣已面臨此挑戰，需要托育、長照、延後退休與移民政策等配套。</p><p>看人口金字塔時，底部寬窄看出生，頂部寬窄看老化，左右不對稱可能反映遷移或戰爭。圖表題先描述形狀，再推論原因與影響。</p><div class="formula">人口金字塔：底寬＝年輕人口多｜頂寬＝老化明顯｜缺口＝遷移或事件</div></details>`},
+{t:'地理・產業與區域發展',b:`<details open><summary>一、農業與糧食生產</summary><p>農業受氣候、土壤、水源與市場影響。集約農業在小土地投入大量勞力與資本，粗放農業則土地廣、投入少。稻米需水多，適合季風亞洲；小麥適合溫帶草原；畜牧業常分布於較乾燥地區。</p><p>現代農業使用機械、化肥與灌溉提高產量，也可能造成土壤退化與水污染。糧食安全不只看產量，還看進口依賴、價格與分配。</p><div class="formula">農業區位：氣候、水源、土壤、市場距離、勞動與技術</div></details><details><summary>二、工業區位與全球分工</summary><p>工業選址考量原料、能源、勞力、市場、交通與政策。早期工廠靠近煤礦與港口，現代高科技產業更重視人才、研發、供應鏈與生活品質。</p><p>全球化使生產分工跨國進行：研發與品牌在高收入國家，組裝可能在勞力成本較低地區。供應鏈雖降低成本，卻也受疫情、戰爭與貿易政策衝擊。</p><div class="formula">工業區位口訣：原料、勞力、市場、交通、政策、人才</div></details><details><summary>三、區域發展與不均</summary><p>區域發展不均來自資源、交通、歷史與政策差異。核心區吸引人才與資本，邊陲區可能人口外流；政府以基礎建設、產業政策與福利措施縮小差距。</p><p>判斷區域問題要看指標：所得、就業、人口變化、醫療教育資源。發展不只是經濟成長，也包括環境品質與生活機會是否公平。</p><div class="formula">區域分析：資源條件 → 產業結構 → 人口流動 → 政策介入</div></details>`},
+{t:'地理・台灣地理',b:`<details open><summary>一、台灣的自然環境</summary><p>台灣地形以山地為主，中央山脈南北縱貫，西部平原較寬，東部平原狹窄。河流短而陡，雨季水量大、乾季較少，水庫與灌溉系統因此重要。</p><p>台灣屬副熱帶至熱帶季風氣候，夏季西南季風與颱風帶來豐沛雨水，冬季東北季風使北部多雨、南部較乾。南北與迎背風差異，是台灣氣候題的核心。</p><div class="formula">台灣地形：中高山、東陡西緩｜氣候：夏雨與颱風、冬北雨南乾</div></details><details><summary>二、台灣的人口與都市</summary><p>台灣人口集中於西部平原與都會區，台北、台中、高雄等都會吸引就業與服務。人口分布與地形、交通、產業密切相關，東部與山區人口較少。</p><p>都市擴張帶來房價、交通與空污問題，鄉村則面臨人口老化與服務不足。國土規劃須平衡開發、農地保護與生態保育。</p><div class="formula">人口分布解釋：平原＋交通＋就業 → 人口集中；山區與東部較稀疏</div></details><details><summary>三、台灣的產業與國際連結</summary><p>台灣產業由農業、勞力密集工業轉向電子與半導體等高科技製造，出口導向明顯。科學園區結合人才、供應鏈與交通，形成產業聚落。</p><p>台灣高度依賴國際貿易與能源進口，面臨地緣政治、供應鏈重組與氣候變遷挑戰。能源轉型與產業升級，是台灣地理與公民、經濟的共同議題。</p><div class="formula">產業轉型：農業 → 輕工業 → 電子與半導體｜挑戰：能源與供應鏈</div></details>`},
+{t:'地理・世界區域：東亞、歐美與其他地區',b:`<details open><summary>一、東亞與東南亞</summary><p>東亞受季風影響，人口稠密，中國、日本、韓國與台灣形成重要製造與貿易網絡。東南亞位於熱帶，物產豐富，海運位置重要，是全球供應鏈與地緣競爭的焦點。</p><p>比較區域時要看自然條件、人口、產業與政治制度。日本資源少但技術強，東南亞勞力與市場成長快速，中國則兼具龐大市場與製造能力。</p><div class="formula">東亞判讀：季風、人口稠密、製造供應鏈、海運通道</div></details><details><summary>二、歐洲與美洲</summary><p>歐洲氣候溫和、海岸線曲折，工業革命後都市與貿易發達，歐盟推動區域整合。北美土地廣大、資源豐富，農業與科技產業強；拉丁美洲資源豐富，但貧富差距與政治不穩是長期課題。</p><p>歐美區域題常考氣候類型、農業帶、都市與移民。美國農業帶依氣候與市場分布，歐洲則以溫帶海洋性與地中海型氣候為判讀重點。</p><div class="formula">歐洲：溫帶海洋與地中海氣候｜北美：農業帶與科技產業</div></details><details><summary>三、非洲、大洋洲與極地</summary><p>非洲氣候多樣，從熱帶雨林、草原到沙漠，資源豐富但許多國家面臨貧窮、疾病與治理挑戰。大洋洲以澳洲、紐西蘭與太平洋島國為主，島國受海平面上升威脅。</p><p>極地冰層融化影響全球海平面與氣候，資源開發與生態保護爭議並存。學習世界區域，要避免刻板印象，用數據與條件分析差異。</p><div class="formula">區域比較框架：自然、人口、產業、治理、環境挑戰</div></details>`},
+{t:'地理・地理資訊與永續發展',b:`<details open><summary>一、地圖與地理資訊系統</summary><p>地圖以比例尺、方向、圖例與座標呈現空間資訊。比例尺越大，涵蓋範圍越小、內容越詳細；等高線越密，坡度越陡。判讀地圖先看標題、圖例與比例尺，再看分布型態。</p><p>地理資訊系統（GIS）能疊加人口、土地利用、災害潛勢等圖層，協助選址與防災。衛星遙測則可監測森林砍伐、都市擴張與災害範圍。</p><div class="formula">地圖三要素：比例尺、方向、圖例｜等高線密＝坡陡</div></details><details><summary>二、氣候變遷與環境議題</summary><p>人類燃燒化石燃料排放溫室氣體，使全球暖化，海平面上升、極端天氣增加。影響因地區而異：低窪島國面臨淹沒，乾旱區水資源更緊張，農業帶可能北移。</p><p>因應包括減碳、能源轉型、調適工程與國際合作。地理題常給溫度或海平面數據，要求先讀趨勢，再連結原因與影響，不要只背口號。</p><div class="formula">氣候變遷鏈：排放增加 → 暖化 → 海平面與極端天氣 → 社會影響</div></details><details><summary>三、永續發展與國土規劃</summary><p>永續發展強調經濟、社會與環境三者平衡，既滿足當代需求，也不損害後代。聯合國永續發展目標涵蓋貧窮、健康、教育、氣候與生態等面向。</p><p>國土規劃要劃分保育、農業與發展地區，管制危險地區開發，並兼顧交通與公共服務。好的規劃不是禁止一切開發，而是把對的活動放在對的地方。</p><div class="formula">永續三柱：經濟、社會、環境｜規劃原則：適地適性</div></details>`}
+];
+const questionsGeography=[
+{subject:'social',field:'geography',u:'地形與氣候',q:'某地氣候圖顯示：七月平均氣溫最低、一月最高，降水集中在夏季（當地夏季）。此地最可能位於下列何處？',o:['北半球溫帶地區','南半球溫帶地區','赤道地區','北極地區'],a:1,e:'南半球季節與北半球相反，一月為夏季、七月為冬季，氣溫最高月在一月，符合南半球。'},
+{subject:'social',field:'geography',u:'地形與氣候',q:'台灣地震頻繁、中央山脈隆起，主要與下列何者有關？',o:['河流堆積作用','風力侵蝕','板塊推擠','冰河侵蝕'],a:2,e:'台灣位於歐亞板塊與菲律賓海板塊交界，推擠造成山脈隆起與地震頻繁。'},
+{subject:'social',field:'geography',u:'人口與都市',q:'某國人口金字塔底部明顯變窄、頂部變寬，顯示該國正經歷下列何種趨勢？',o:['出生率上升與人口年輕化','死亡率急速上升','大量年輕移民移入','少子化與高齡化'],a:3,e:'底部窄代表年輕人口減少，頂部寬代表老年人口比例增加，即少子化與高齡化。'},
+{subject:'social',field:'geography',u:'人口與都市',q:'青年由鄉村遷往都市尋找工作與教育機會，此遷移主要受下列何者吸引？',o:['都市的拉力','鄉村的拉力','遷移成本為零','自然災害推力'],a:0,e:'就業與教育機會是目的地吸引人口的拉力；鄉村機會不足則屬推力。'},
+{subject:'social',field:'geography',u:'產業與區域發展',q:'高科技園區選址最重視人才、研發環境與供應鏈，而非靠近煤礦。這顯示現代工業區位重視下列何者？',o:['原料重量','氣候最寒冷','土地面積最大','知識與人才條件'],a:3,e:'高科技產業附加價值來自研發與人才，區位考量由傳統原料轉向知識、人才與供應鏈。'},
+{subject:'social',field:'geography',u:'產業與區域發展',q:'某區域年輕人口持續外流、所得低於全國平均、醫療資源不足。政府興建交通與引進產業，主要目的為何？',o:['擴大區域差距','禁止人口遷移','縮小區域發展不均','廢除地方政府'],a:2,e:'交通與產業政策可創造就業並改善服務可近性，目的在縮小核心與邊陲的差距。'},
+{subject:'social',field:'geography',u:'台灣地理',q:'台灣冬季北部多雨、南部較乾，主要受下列何者影響？',o:['西南季風','板塊運動','颱風全年影響','東北季風迎風面差異'],a:3,e:'冬季東北季風吹向台灣，北部與東北部為迎風面多雨，南部背風較乾。'},
+{subject:'social',field:'geography',u:'台灣地理',q:'台灣人口主要集中於西部平原與都會區，最完整的解釋為何？',o:['西部地形平坦且交通、就業機會較多','西部全為高山','東部禁止居住','西部氣候為極地氣候'],a:0,e:'西部平原較寬，交通與產業發達，就業機會多，因此人口集中；東部與山區地形陡峭、人口較少。'},
+{subject:'social',field:'geography',u:'世界區域',q:'某地區氣候特徵為夏季炎熱乾燥、冬季溫和多雨，盛產橄欖與葡萄。此氣候最可能出現在下列何處？',o:['赤道雨林區','北極圈','地中海沿岸','熱帶沙漠中心'],a:2,e:'夏乾冬雨是地中海型氣候的典型特徵，橄欖與葡萄是其代表農產。'},
+{subject:'social',field:'geography',u:'世界區域',q:'太平洋島國最直接面臨全球暖化帶來的哪一項威脅？',o:['海平面上升淹沒低窪土地','冰河擴大覆蓋國土','季風完全消失','人口自動增加'],a:0,e:'島國地勢低窪，海平面上升會造成淹水、鹽害與土地流失，威脅最為直接。'},
+{subject:'social',field:'geography',u:'地理資訊與永續',q:'地形圖上某處等高線非常密集，代表該處地形為何？',o:['平原','坡度陡峭','湖泊','沙漠'],a:1,e:'等高線越密集，表示短距離內高度變化越大，坡度越陡。'},
+{subject:'social',field:'geography',u:'地理資訊與永續',q:'利用 GIS 疊加淹水潛勢、人口分布與避難所位置圖層，最適合協助下列何者？',o:['判斷古文明年代','翻譯外語文件','計算股票價格','防災規劃與疏散決策'],a:3,e:'GIS 疊加多種空間圖層，可找出高風險人口與避難資源，協助防災規劃。'}
+];
+const formulasGeography=[
+['氣候圖判讀','先氣溫定半球，再降水定乾濕季','一月最熱是南半球，夏乾冬雨是地中海，夏雨集中多為季風。','social:geography'],
+['台灣自然環境','中高山、東陡西緩；夏颱風、冬北雨南乾','地形決定人口分布，季風與颱風決定雨量季節。','social:geography'],
+['人口轉型','死亡先降、出生再降、最後老化','醫療先進步使人口暴增，教育與都市化後出生下降。','social:geography'],
+['遷移推拉力','推力離開、拉力前往、成本阻礙','分析遷移題，三個要素一起寫才完整。','social:geography'],
+['工業區位','原料、勞力、市場、交通、政策、人才','傳統工業重原料，現代高科技重人才與供應鏈。','social:geography'],
+['地圖判讀','比例尺、方向、圖例；等高線密坡陡','先看三要素再看內容，避免誤讀分布。','social:geography'],
+['災害風險','危害 × 暴露 × 脆弱程度','同樣颱風，住在危險區且建築脆弱，災害就更嚴重。','social:geography'],
+['永續三柱','經濟、社會、環境平衡','只談成長不談環境與公平，就不算永續。','social:geography']
+];
+const lecturesCivics=[
+{t:'公民・公民身分與人權',b:`<details open><summary>一、公民身分與權利義務</summary><p>公民身分代表個人與國家的法律關係，享有參政、受教育、社會福利等權利，也負擔納稅、服兵役、遵守法律等義務。權利與義務相伴，但基本人權不應因身分不同而被任意剝奪。</p><p>現代公民不只是有身分證的人，還包括參與公共事務、尊重他人權利與關心社會。未成年人、移工與新住民的權利保障，也是公民社會的重要課題。</p><div class="formula">公民：權利（參政、自由、福利）＋ 義務（納稅、守法、服役）＋ 參與</div></details><details><summary>二、基本人權與憲法保障</summary><p>憲法保障人民的自由權、平等權、參政權、受益權等基本權利。自由權包括言論、宗教、集會、遷徙與人身自由；平等權要求國家不得無正當理由差別待遇。</p><p>權利並非絕對，國家為公共利益可依法限制，但必須符合比例原則：目的正當、手段必要、損害最小。判斷限制是否合理，要看法律依據與比例。</p><div class="formula">權利限制三檢驗：有法律依據、目的正當、符合比例原則</div></details><details><summary>三、多元文化與平等</summary><p>社會由不同族群、宗教、性別與文化組成，多元文化主義主張尊重差異並保障弱勢參與。形式平等是同等對待，實質平等則考量起點差異，給予合理協助。</p><p>歧視是基於身分的不合理差別待遇。原住民族、新住民、身心障礙者與性別平權議題，都在討論如何讓每個人真正享有平等機會。</p><div class="formula">形式平等：同等對待｜實質平等：考量差異、合理協助</div></details>`},
+{t:'公民・民主政治與政府',b:`<details open><summary>一、民主政治的原則</summary><p>民主政治以人民主權、自由選舉、政黨競爭、法治與尊重少數為原則。選舉讓人民定期更換政府，多數決決定政策，但多數不能侵害少數的基本權利。</p><p>民主不只是投票，還包括言論自由、新聞自由、公民參與與政府透明。沒有自由與法治，選舉也可能淪為形式。</p><div class="formula">民主五原則：人民主權、自由選舉、政黨競爭、法治、尊重少數</div></details><details><summary>二、政府組織與權力分立</summary><p>權力分立將立法、行政、司法分開，彼此制衡，避免權力集中。立法院制定法律與監督行政，行政院執行政策，司法院審判案件並解釋憲法。</p><p>台灣中央政府另有考試院與監察院。地方政府負責地方事務，中央與地方分權，財政與權限劃分常是治理爭議焦點。</p><div class="formula">分權制衡：立法訂法、行政執行、司法審判，彼此監督</div></details><details><summary>三、政黨、選舉與公民參與</summary><p>政黨整合民意、提名候選人並提出政策，選舉制度影響政黨生態。台灣立委選舉採單一選區與比例代表並立制，兼顧地方代表與政黨比例。</p><p>公民參與包括投票、公投、陳情、參加公聽會與社會運動。參與時要查證資訊、理性討論，並尊重不同意見。</p><div class="formula">參與管道：投票、公投、陳情、公聽會、社會運動</div></details>`},
+{t:'公民・法律與法治',b:`<details open><summary>一、法治與法律位階</summary><p>法治意指政府與人民都受法律拘束，國家權力必須有法律依據。法律位階由高至低為憲法、法律、命令，下位法不得牴觸上位法，違憲的法律可被宣告失效。</p><p>依法行政要求行政機關做事要有法律授權，程序也要正當。人民權利受侵害時，可提起訴願、行政訴訟或聲請憲法審查。</p><div class="formula">位階：憲法 ＞ 法律 ＞ 命令｜下位不得牴觸上位</div></details><details><summary>二、民法、刑法與行政法</summary><p>民法規範私人之間的財產與身分關係，如契約、侵權、婚姻繼承，重視當事人意思與損害賠償。刑法處罰犯罪行為，強調罪刑法定：行為時法律未明文處罰者，不得處罰。</p><p>行政法規範國家行政權的行使，如交通罰鍰、建築許可。分清三者，先看當事人是私人還是國家，再看後果是賠償、刑罰還是行政處分。</p><div class="formula">民法：私人賠償｜刑法：犯罪刑罰｜行政法：國家處分</div></details><details><summary>三、司法程序與權利救濟</summary><p>司法程序保障被告的辯護權、無罪推定與公平審判。檢察官負責偵查起訴，法官中立審判，律師協助當事人主張權利。</p><p>人民不服行政處分可先訴願再提起行政訴訟；民事糾紛可調解或訴訟；刑事案件則由國家追訴。理解救濟管道，是公民保護自己的基本能力。</p><div class="formula">救濟：行政處分→訴願→行政訴訟；民事→調解或訴訟</div></details>`},
+{t:'公民・經濟生活：市場與政府角色',b:`<details open><summary>一、市場供需與價格</summary><p>市場中價格由供給與需求共同決定。需求增加或供給減少，價格傾向上升；需求減少或供給增加，價格傾向下降。價格傳遞訊息，引導生產者與消費者調整行為。</p><p>看供需圖先分清是曲線移動還是沿曲線移動：價格本身改變造成需求量變化，其他因素如所得、偏好改變才使整條需求曲線移動。</p><div class="formula">供需：需求增或供給減 → 價格升；需求減或供給增 → 價格降</div></details><details><summary>二、市場失靈與政府介入</summary><p>市場並非萬能。公共財如國防、燈塔難以收費，私人供給不足；外部性如污染使社會成本高於私人成本；獨占與資訊不對稱也會損害消費者。</p><p>政府以稅收提供公共財、以法規與課稅處理污染、以公平交易法防獨占、以資訊揭露保護消費者。介入也要考量成本與效率，避免過度管制。</p><div class="formula">市場失靈：公共財、外部性、獨占、資訊不對稱</div></details><details><summary>三、所得、消費與理財</summary><p>家戶所得來自勞動、資本與移轉支付，消費與儲蓄需依需求與未來規劃分配。通貨膨脹使貨幣購買力下降，利率則影響借貸與儲蓄意願。</p><p>理財要分清需要與想要，預留緊急預備金，分散投資風險。政府以貨幣政策與財政政策調節景氣，穩定物價與就業。</p><div class="formula">理財原則：先儲蓄、留預備金、分散風險、不借錢投資</div></details>`},
+{t:'公民・社會、文化與媒體',b:`<details open><summary>一、社會制度與社會化</summary><p>家庭、學校、同儕與媒體是重要的社會化管道，個人在其中學習規範、價值與角色。社會制度如教育、宗教、經濟與政治，維持社會運作，也可能複製不平等。</p><p>社會階層指資源與地位的差異，教育是流動的重要管道，但家庭背景仍影響機會。討論公平時，要同時看制度與個人努力。</p><div class="formula">社會化管道：家庭、學校、同儕、媒體</div></details><details><summary>二、文化與認同</summary><p>文化是群體共享的生活方式，包括語言、習俗、價值與藝術。文化會傳承也會變遷，外來文化傳入後可能融合、抗拒或創新。</p><p>認同是個人對群體的歸屬感，一個人可同時擁有族群、地方、國家與職業等多重認同。尊重多元認同，是民主社會減少衝突的基礎。</p><div class="formula">文化特質：共享、傳承、變遷｜認同：多重且可並存</div></details><details><summary>三、媒體素養與假訊息</summary><p>媒體提供資訊、監督政府並形成公共討論，但也受商業利益與演算法影響。社群媒體的同溫層使人只接觸相似觀點，假訊息則利用情緒快速傳播。</p><p>媒體素養包括查證來源、分辨事實與意見、注意標題與內文是否一致、交叉比對多家報導。轉傳前停一下，是公民責任。</p><div class="formula">查證四步：看來源、查日期、比多家、分事實與意見</div></details>`},
+{t:'公民・全球化與國際關係',b:`<details open><summary>一、全球化的機會與挑戰</summary><p>全球化使商品、資本、人才與文化跨國流動，消費者選擇增加，企業市場擴大。台灣的科技產品銷往全球，正是全球分工的一部分。</p><p>全球化也帶來產業外移、貧富差距、文化衝擊與疫情、氣候等跨國風險。評價全球化要分清誰受益、誰受損，以及政府如何協助調整。</p><div class="formula">全球化：機會（市場與選擇）＋ 風險（外移、差距、跨國危機）</div></details><details><summary>二、國際組織與國際法</summary><p>聯合國維護國際和平與合作，世界貿易組織處理貿易規則，世界衛生組織協調公共衛生。國際法以條約與慣例規範國家行為，但執行力不如國內法。</p><p>台灣參與國際組織受政治因素限制，常以觀察員或民間管道參與。理解國際關係，要看國家利益、權力平衡與國際規範三者互動。</p><div class="formula">國際組織：聯合國（和平）、WTO（貿易）、WHO（衛生）</div></details><details><summary>三、全球議題與公民責任</summary><p>氣候變遷、難民、人權、糧食與能源安全都是跨國議題，單一國家無法獨力解決，需要國際合作與國內政策配合。</p><p>公民可透過消費選擇、節能減碳、關注國際新聞與參與非政府組織，發揮影響。全球公民意識，是把本地行動與全球影響連起來思考。</p><div class="formula">全球議題判讀：跨國影響、需合作、國內政策配合</div></details>`}
+];
+const questionsCivics=[
+{subject:'social',field:'civics',u:'公民身分與人權',q:'政府為防疫限制集會，但限制範圍遠超過必要程度且無法律依據。此限制最可能違反下列何者？',o:['比例原則與依法限制','多數決原則','市場供需原則','地方自治原則'],a:0,e:'限制基本權利須有法律依據、目的正當並符合比例原則，過度限制即屬不當。'},
+{subject:'social',field:'civics',u:'公民身分與人權',q:'為身心障礙學生提供無障礙設施與考試協助，主要體現下列何種平等觀念？',o:['形式平等','多數統治','完全平均分配','實質平等'],a:3,e:'考量起點差異給予合理協助，使其真正享有平等機會，屬於實質平等。'},
+{subject:'social',field:'civics',u:'民主政治與政府',q:'立法院制定法律、行政院執行政策、司法院審判案件，此安排的主要目的為何？',o:['集中權力提高效率','廢除地方政府','權力分立與制衡','使政黨消失'],a:2,e:'將立法、行政、司法分開並彼此監督，可避免權力集中與濫用。'},
+{subject:'social',field:'civics',u:'民主政治與政府',q:'民主政治中多數決決定政策，但多數仍不得侵害少數的基本權利。此原則稱為何者？',o:['尊重少數','獨占市場','依法行政','罪刑法定'],a:0,e:'民主除多數決外，還須保障少數權利與自由，否則可能形成多數暴力。'},
+{subject:'social',field:'civics',u:'法律與法治',q:'某行政命令內容與憲法牴觸，依法律位階應如何處理？',o:['命令優先於憲法','由市場決定','兩者同時有效','憲法優先，命令失效'],a:3,e:'法律位階憲法最高，下位法不得牴觸上位法，牴觸部分應屬無效。'},
+{subject:'social',field:'civics',u:'法律與法治',q:'「行為時法律未明文處罰者，不得處罰」是下列何種原則？',o:['供需原則','比例原則','罪刑法定原則','實質平等'],a:2,e:'刑法採罪刑法定，犯罪與刑罰須事先以法律明文規定，保障人民可預見。'},
+{subject:'social',field:'civics',u:'經濟生活',q:'某商品因原料短缺供給減少，需求不變時，價格通常如何變化？',o:['上升','下降','不變','歸零'],a:0,e:'供給減少而需求不變，市場競爭使價格傾向上升。'},
+{subject:'social',field:'civics',u:'經濟生活',q:'工廠排放污染使附近居民健康受損，但工廠未負擔此成本。此現象稱為何者，政府可如何因應？',o:['公共財，完全放任','資訊對稱，增加廣告','獨占，降低價格','外部性，課稅或法規管制'],a:3,e:'污染是負外部性，社會成本高於私人成本，政府可用課稅、標準與罰則使其內部化。'},
+{subject:'social',field:'civics',u:'社會文化與媒體',q:'收到一則聳動訊息時，下列何者最符合媒體素養？',o:['立刻轉傳給所有朋友','查證來源並交叉比對多家報導','只看標題就下結論','因符合自己立場就相信'],a:1,e:'查來源、比多家、分事實與意見，是避免假訊息傳播的基本做法。'},
+{subject:'social',field:'civics',u:'社會文化與媒體',q:'一個人同時認同自己的族群、居住城市與國家，顯示認同具有下列何種特質？',o:['只能有一種','完全由政府決定','多重且可並存','不會改變'],a:2,e:'個人可同時擁有族群、地方與國家等多重認同，彼此不必然衝突。'},
+{subject:'social',field:'civics',u:'全球化與國際關係',q:'氣候變遷需要各國合作減碳，單一國家難以獨力解決。這顯示全球議題的何種特質？',o:['只影響一國','跨國影響且需國際合作','與公民生活無關','可用市場自動完全解決'],a:1,e:'溫室氣體排放與影響跨越國界，須國際合作與國內政策共同因應。'},
+{subject:'social',field:'civics',u:'全球化與國際關係',q:'世界貿易組織（WTO）的主要功能為何？',o:['指揮各國軍隊','制定各國憲法','管理全球貨幣發行','維護國際貿易規則與處理貿易爭端'],a:3,e:'WTO 負責國際貿易規範、談判與爭端解決，促進貿易自由化與公平。'}
+];
+const formulasCivics=[
+['權利限制檢驗','法律依據、目的正當、比例原則','政府限制自由時，三項缺一就可能違憲。','social:civics'],
+['民主五原則','人民主權、自由選舉、政黨競爭、法治、尊重少數','只有投票沒有自由與法治，不算完整民主。','social:civics'],
+['權力分立','立法訂法、行政執行、司法審判','分開是為了制衡，避免一人或一機關獨大。','social:civics'],
+['法律位階','憲法 ＞ 法律 ＞ 命令','下位牴觸上位就失效，先比位階再談內容。','social:civics'],
+['三法分辨','民法賠償、刑法刑罰、行政法處分','看當事人與後果，就能分清屬於哪一法。','social:civics'],
+['供需判斷','需求增或供給減，價格升','先判斷哪一邊移動，再推價格方向。','social:civics'],
+['市場失靈','公共財、外部性、獨占、資訊不對稱','市場做不好的四件事，正是政府介入的理由。','social:civics'],
+['媒體查證','看來源、查日期、比多家、分事實意見','轉傳前停十秒，假訊息就少傳一次。','social:civics']
+];
+const lecturesScience={physics:lecturesPhysics,chemistry:lecturesChemistry,biology:lecturesBiology,earth:lecturesEarth};
+const lecturesSocial={history:lecturesHistory,geography:lecturesGeography,civics:lecturesCivics};
+function currentLectures(){return subject==='science'?lecturesScience[scienceField]
+  :subject==='social'?lecturesSocial[socialField]
+  :subject==='chinese'?lecturesChinese:subject==='english'?lecturesEnglish
+  :lecturesCommon.concat(mathTrack==='A'?lecturesA:lecturesB)}
+function renderChapters(){const L=currentLectures();
+  $('chapters').innerHTML=L.map((l,i)=>`<button data-c="${i}" onclick="showLecture(${i})">${l.t}</button>`).join('');
+  showLecture(0)}
+function showLecture(i){const L=currentLectures();$('lecture').innerHTML='<h3 class="serif">'+L[i].t+'</h3>'+L[i].b;
+  document.querySelectorAll('#chapters button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+
+const questions=[
+{u:'數與式',q:'下列何者是無理數？',o:['0.333…','√9','√2','-5/2'],a:2,e:'√2 不能寫成分數；0.333…=1/3、√9=3，都是有理數。'},
+{u:'數與式',q:'不等式 |x-2|≤3 的解為何？',o:['-1≤x≤5','-5≤x≤1','x≤5','x≥-1'],a:0,e:'x 到 2 的距離不超過 3，所以 2-3≤x≤2+3。'},
+{u:'數與式',q:'2³ × 2⁻⁵ 的值為何？',o:['2⁸','1/4','4','1/2'],a:1,e:'同底相乘指數相加：3+(-5)=-2，2⁻²=1/4。'},
+{u:'多項式',q:'方程式 x²-5x+6=0 的兩根為何？',o:['-2、-3','2、3','1、6','-1、-6'],a:1,e:'因式分解 (x-2)(x-3)=0，根為 2、3。'},
+{u:'多項式',q:'拋物線 y=x²-4x+7 的頂點為何？',o:['(2,3)','(-2,3)','(4,7)','(2,7)'],a:0,e:'頂點 x=-b/(2a)=2，代入 y=4-8+7=3。'},
+{u:'多項式',q:'f(x)=x³-2x+1 除以 (x-1) 的餘式為何？',o:['2','1','0','-1'],a:2,e:'餘式定理：餘式=f(1)=1-2+1=0。'},
+{u:'多項式',q:'x²-4x+3&lt;0 的解為何？',o:['x&lt;1 或 x&gt;3','1&lt;x&lt;3','x&lt;3','1≤x≤3'],a:1,e:'(x-1)(x-3)&lt;0，開口向上，小於 0 在兩根之間。'},
+{u:'指數對數',q:'log₂32 的值為何？',o:['4','5','6','16'],a:1,e:'2⁵=32，所以 log₂32=5。'},
+{u:'指數對數',q:'log 2 + log 5 的值為何？（log 以 10 為底）',o:['log 7','1','10','7'],a:1,e:'log2+log5=log(2×5)=log10=1。'},
+{u:'指數對數',q:'若 3ˣ=81，則 x 為何？',o:['3','4','9','27'],a:1,e:'81=3⁴，所以 x=4。'},
+{u:'指數對數',q:'函數 y=(1/2)ˣ 的圖形性質為何？',o:['遞增且過 (0,1)','遞減且過 (0,1)','遞減且過 (1,0)','與 x 軸相交'],a:1,e:'底數介於 0、1 之間為遞減；x=0 時 y=1。'},
+{u:'綜合',q:'某細菌每小時數量變為原來的 2 倍。原有 100 隻，5 小時後約有幾隻？',o:['500','1000','3200','6400'],a:2,e:'100×2⁵=100×32=3200。'},
+{u:'直線與圓',q:'圓 (x-1)²+(y+2)²=9 的圓心與半徑為何？',o:['(1,-2)，3','(-1,2)，3','(1,-2)，9','(-1,2)，9'],a:0,e:'圓心 (1,-2)，半徑 √9=3。'},
+{u:'直線與圓',q:'兩直線 y=2x+1 與 y=-(1/2)x+3 的關係為何？',o:['平行','垂直','重合','無法判斷'],a:1,e:'斜率乘積 2×(-1/2)=-1，所以垂直。'},
+{u:'三角比',q:'直角三角形斜邊 10，一銳角 sin=3/5，則對邊長為何？',o:['4','6','8','5'],a:1,e:'對邊=10×3/5=6。'},
+{u:'三角比',q:'三角形兩邊 5、8 夾角 60°，第三邊平方為何？',o:['39','49','64','89'],a:1,e:'c²=25+64-2×5×8×1/2=49。'},
+{u:'數列級數',q:'等差數列首項 3、公差 4，第 10 項為何？',o:['36','39','40','43'],a:1,e:'3+9×4=39。'},
+{u:'數列級數',q:'等比數列 2,6,18,… 前 5 項和為何？',o:['162','242','243','486'],a:1,e:'2(3⁵-1)/(3-1)=242。'},
+{u:'數據分析',q:'資料 2,4,4,6 的平均數為何？',o:['3','4','5','6'],a:1,e:'(2+4+4+6)/4=4。'},
+{u:'數據分析',q:'相關係數 r=-0.9 表示什麼？',o:['強正相關','強負相關','無關係','因果關係確定'],a:1,e:'接近 -1 為強負線性相關，不代表因果。'},
+{u:'排列組合機率',q:'5 人排成一列，共有幾種排法？',o:['25','60','120','720'],a:2,e:'5!=120。'},
+{u:'排列組合機率',q:'擲公正骰子一次，點數為偶數的機率為何？',o:['1/6','1/3','1/2','2/3'],a:2,e:'偶數 2,4,6 共 3 種，3/6=1/2。'},
+{u:'三角比',q:'sin 30°+cos 60° 的值為何？',o:['1/2','1','√3/2','2'],a:1,e:'兩者皆 1/2，和為 1。'},
+{u:'三角函數基礎（共同）',q:'函數 y=sin(2x) 的週期為何？',o:['π/2','π','2π','4π'],a:1,e:'週期 2π/2=π。'},
+{u:'平面向量',q:'向量 a=(3,4) 的長度為何？',o:['5','6','7','25'],a:0,e:'√(9+16)=5。'},
+{u:'平面向量',q:'a=(1,2)、b=(2,-1) 的內積為何？',o:['0','2','4','5'],a:0,e:'1×2+2×(-1)=0，兩向量垂直。'},
+{u:'空間向量',q:'a=(1,2,2) 的長度為何？',o:['3','4','5','9'],a:0,e:'√(1+4+4)=3。'},
+{u:'空間向量',q:'兩非零向量外積為零向量，表示什麼？',o:['垂直','平行','等長','夾角 45°'],a:1,e:'外積長度 |a||b|sinθ=0，θ=0°或180°，故平行。'},
+{u:'空間平面直線',q:'平面 x+2y+2z=6 的法向量可為何？',o:['(1,2,2)','(6,0,0)','(1,1,1)','(2,2,6)'],a:0,e:'係數即法向量分量。'},
+{u:'空間平面直線',q:'點 (0,0,0) 到平面 x+2y+2z=6 的距離為何？',o:['1','2','3','6'],a:1,e:'| -6|/√(1+4+4)=6/3=2。'},
+{u:'條件機率貝氏',q:'P(A∩B)=0.2、P(B)=0.5，則 P(A|B) 為何？',o:['0.1','0.4','0.7','2.5'],a:1,e:'0.2/0.5=0.4。'},
+{u:'條件機率貝氏',q:'A、B 獨立，P(A)=0.3、P(B)=0.4，則 P(A∩B) 為何？',o:['0.12','0.7','0.1','0.34'],a:0,e:'獨立時相乘：0.3×0.4=0.12。'},
+{u:'矩陣',q:'矩陣 [[1,2],[3,4]] 的行列式為何？',o:['-2','2','10','-10'],a:0,e:'1×4-2×3=-2。'},
+{u:'矩陣',q:'下列何者正確？',o:['矩陣乘法可交換','AB 與 BA 一般不相等','矩陣不能相加','反矩陣必存在'],a:1,e:'矩陣乘法一般不可交換。'},
+{u:'多項式',q:'f(x)=x²-3x+2，則 f(2) 為何？',o:['0','2','4','6'],a:0,e:'4-6+2=0。'},
+{u:'數與式',q:'√50 化簡為何？',o:['5√2','25√2','2√5','10√5'],a:0,e:'√50=√(25×2)=5√2。'},
+{u:'指數對數',q:'log₃9+log₃3 的值為何？',o:['2','3','4','27'],a:1,e:'2+1=3。'},
+{u:'綜合',q:'本金 10000 元年利率 10% 複利，2 年後本利和為何？',o:['11000','12000','12100','10200'],a:2,e:'10000×1.1²=12100。'},
+{u:'三角比',q:'cos 120° 的值為何？',o:['1/2','-1/2','√3/2','-√3/2'],a:1,e:'cos120°=-cos60°=-1/2。'},
+{u:'數據分析',q:'資料全體同加 5，標準差如何變化？',o:['加5','不變','乘5','變0'],a:1,e:'整體平移不改變分散程度。'},
+{u:'三角函數（數A）',t:'A',q:'sin 75° 用和角公式展開，何者正確？',o:['sin45°cos30°+cos45°sin30°','sin45°cos30°-cos45°sin30°','sin90°-sin15°','2sin75°cos75°'],a:0,e:'sin(α+β)=sinαcosβ+cosαsinβ，75°=45°+30°。和差角是數A專屬。'},
+{u:'三角函數（數A）',t:'A',q:'3sinθ+4cosθ 的最大值為何？',o:['5','7','12','25'],a:0,e:'疊合成 5sin(θ+φ)，最大值 5。疊合是數A專屬。'},
+{u:'空間向量（數A）',t:'A',q:'a=(1,0,0)、b=(0,1,0)，a×b 為何？',o:['(0,0,1)','(0,0,-1)','(1,1,0)','(0,0,0)'],a:0,e:'外積垂直兩向量，依右手定則得 (0,0,1)。外積是數A專屬。'},
+{u:'空間平面直線（數A）',t:'A',q:'平面 2x-y+2z=4 的法向量長度為何？',o:['2','3','4','9'],a:1,e:'法向量 (2,-1,2)，長度 √(4+1+4)=3。平面方程式是數A專屬。'},
+{u:'週期模型（數B）',t:'B',q:'y=3sin(2x)+1 的振幅與週期為何？',o:['振幅3、週期π','振幅1、週期2π','振幅3、週期2π','振幅2、週期π'],a:0,e:'振幅 |3|=3，週期 2π/2=π。'},
+{u:'週期模型（數B）',t:'B',q:'某地潮汐水深最大值 5 公尺、最小值 1 公尺，模型 y=A sin(Bt)+D 中 A、D 為何？',o:['A=2、D=3','A=3、D=2','A=5、D=1','A=4、D=3'],a:0,e:'A=(5-1)/2=2，D=(5+1)/2=3。'},
+{u:'按比例成長（數B）',t:'B',q:'本金 P、年利率 r 連續複利，t 年後本利和為何？',o:['P(1+r)^t','Pe^(rt)','P+rt','P·r^t'],a:1,e:'連續複利公式 A=Pe^(rt)。'},
+{u:'按比例成長（數B）',t:'B',q:'細菌每小時變為原來 1.5 倍，約幾小時變為原來 2.25 倍？',o:['1','2','3','4'],a:1,e:'1.5²=2.25，所以 2 小時。'},
+{u:'平面比例（數B）',t:'B',q:'地圖比例尺 1:50000，圖上 2 公分代表實際距離多少？',o:['100 公尺','1 公里','10 公里','100 公里'],a:1,e:'2×50000=100000 公分=1 公里。'},
+{u:'平面比例（數B）',t:'B',q:'相似圖形長度比 1:3，面積比為何？',o:['1:3','1:6','1:9','1:27'],a:2,e:'面積比是長度比平方，1:9。'},
+{u:'空間概念（數B）',t:'B',q:'下列何者正確？',o:['經線是大圓','緯線都是大圓','赤道是小圓','經緯度是長度單位'],a:0,e:'經線（子午線）是大圓；除赤道外緯線是小圓。'},
+{u:'圓錐曲線（數B）',t:'B',q:'平面截圓錐得到兩支分開的曲線，是哪一種？',o:['橢圓','拋物線','雙曲線','圓'],a:2,e:'雙曲線有兩支。數B只辨識截痕，不推方程式。'},
+{u:'圓錐曲線（數B）',t:'B',q:'拋物面天線利用拋物線的什麼性質匯聚訊號？',o:['焦點性質','漸近線','離心率大於1','兩焦點距離和固定'],a:0,e:'平行入射反射後匯聚於焦點。'},
+{u:'矩陣資料表（數B）',t:'B',q:'兩張同型資料表矩陣相加，正確做法為何？',o:['列乘行','同位置相加','對角相加','不能相加'],a:1,e:'矩陣加法同位置相加，前提是同型。'}];
+questions.push(...questionsPhysics,...questionsChemistry,...questionsBiology,...questionsEarth,...questionsChinese,...questionsEnglish,...questionsHistory,...questionsGeography,...questionsCivics);
+/* 題目分流標記：共同單元兩邊都出；空間向量／空間平面直線為數A專屬；
+   新增題以 t 欄標 A／B。平面向量、條件機率、矩陣基礎為兩邊共同。 */
+questions.forEach(q=>{if(q.subject)q.t=q.subject;else if(!q.t)q.t=(q.u==='空間向量'||q.u==='空間平面直線')?'A':'common'});
+let unit='全部',qi=0;
+function trackQuestions(){return questions.map((q,i)=>({...q,i})).filter(q=>
+  subject==='science'?(q.subject==='science'&&q.field===scienceField)
+  :subject==='social'?(q.subject==='social'&&q.field===socialField)
+  :subject==='chinese'?q.subject==='chinese'
+  :subject==='english'?q.subject==='english'
+  :(!q.subject&&(q.t==='common'||q.t===mathTrack)))}
+function renderUnits(){const units=['全部',...new Set(trackQuestions().map(q=>q.u))];
+  $('units').innerHTML=units.map(u=>`<button data-u="${u}" onclick="setUnit('${u}')">${u}</button>`).join('')}
+function list(){return trackQuestions().filter(q=>unit==='全部'||q.u===unit)}
+function setUnit(u){unit=u;qi=0;renderQ()}
+function currentQuestionText(){const q=list()[qi];return q?('演算題目（'+q.u+'）：'+q.q.replace(/&lt;/g,'<')):''}
+function renderQ(){document.querySelectorAll('#units button').forEach(b=>b.classList.toggle('on',b.dataset.u===unit));
+  const L=list(),q=L[qi];$('qmeta').textContent=`${q.u}・第 ${qi+1} / ${L.length} 題`;
+  $('qbar').style.width=((qi+1)/L.length*100)+'%';$('question').innerHTML=q.q;$('explain').innerHTML='';
+  $('options').innerHTML=q.o.map((o,i)=>`<button onclick="answer(${q.i},${i},this)">${'ABCD'[i]}. ${o}</button>`).join('')}
+function answer(idx,choice,btn){const q=questions[idx],ok=choice===q.a;const first=!(idx in answers);
+  answers[idx]=ok;store.set('answers',answers);
+  [...$('options').children].forEach((b,i)=>{b.classList.toggle('right',i===q.a);if(i===choice&&!ok)b.classList.add('wrong')});
+  $('explain').innerHTML=`<div class="mini"><b>${ok?'答對了':'已收進錯題本'}</b><p>${q.e}</p><p class="muted">訂正建議：先說出這題用哪個觀念，再看解析，會記得更久。</p></div>`;
+  if(!ok&&!wrong.includes(idx)){wrong.push(idx);store.set('wrong',wrong)}
+  if(ok&&first)addPoints(2);refresh()}
+function nextQ(){qi=Math.min(qi+1,list().length-1);renderQ()}
+function prevQ(){qi=Math.max(qi-1,0);renderQ()}
+
+/* ---------- 手寫演算紙 ----------
+   筆跡以向量保存（座標相對畫布寬度），平板／手機旋轉、改視窗大小都不會糊掉或遺失。 */
+let pages=store.get('padPages',[[]]);
+if(!Array.isArray(pages)||!pages.length)pages=[[]];
+let pageIdx=Math.min(store.get('padPage',0),pages.length-1);
+let redoStack=[],tool='pen',penColor='#1b2a41',penWidth=3.5,penOnly=false,bgMode='grid-bg';
+let drawing=null,saveTimer=null;
+const pad=$('pad'),pctx=pad.getContext('2d');
+function openPad(context){const box=$('padContext');
+  if(context){box.textContent=context;box.style.display='block'}else box.style.display='none';
+  go('write');}
+function setTool(t,btn){tool=t;document.querySelectorAll('#toolGroup button').forEach(b=>b.classList.toggle('on',b===btn))}
+function setColor(c,btn){penColor=c;tool='pen';
+  document.querySelectorAll('#colorGroup button').forEach(b=>b.classList.toggle('on',b===btn));
+  document.querySelectorAll('#toolGroup button').forEach(b=>b.classList.toggle('on',b.dataset.tool==='pen'))}
+function setWidth(w,btn){penWidth=w;document.querySelectorAll('#widthGroup button').forEach(b=>b.classList.toggle('on',b===btn))}
+function setBg(bg,btn){bgMode=bg;$('canvasWrap').className='canvas-wrap '+bg;
+  document.querySelectorAll('#bgGroup button').forEach(b=>b.classList.toggle('on',b===btn))}
+function togglePenOnly(){penOnly=!penOnly;
+  $('penOnlyBtn').textContent='只接受觸控筆：'+(penOnly?'開':'關');
+  $('penOnlyBtn').classList.toggle('on',penOnly)}
+function padSize(){const r=pad.getBoundingClientRect();return{w:r.width,h:r.height}}
+function resizePad(){const{w,h}=padSize();if(!w)return;const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  pad.width=Math.round(w*dpr);pad.height=Math.round(h*dpr);
+  pctx.setTransform(dpr,0,0,dpr,0,0);redrawPad();updatePageLabel()}
+function drawStroke(ctx,stroke,w){
+  const pts=stroke.points;if(!pts.length)return;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.globalCompositeOperation=stroke.tool==='eraser'?'destination-out':'source-over';
+  ctx.strokeStyle=stroke.color;ctx.fillStyle=stroke.color;
+  const base=stroke.tool==='eraser'?stroke.width*5:stroke.width;
+  if(pts.length===1){const p=pts[0];ctx.beginPath();
+    ctx.arc(p.x*w,p.y*w,base*(0.6+(p.p||.5)*.8)/2,0,Math.PI*2);ctx.fill();ctx.restore();return}
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+    ctx.lineWidth=base*(0.6+((b.p||.5))*.8);
+    ctx.beginPath();ctx.moveTo(a.x*w,a.y*w);ctx.lineTo(b.x*w,b.y*w);ctx.stroke()}
+  ctx.restore()}
+function redrawPad(){const{w,h}=padSize();pctx.clearRect(0,0,w,h);
+  (pages[pageIdx]||[]).forEach(s=>drawStroke(pctx,s,w))}
+function savePad(){clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{try{store.set('padPages',pages);store.set('padPage',pageIdx);
+    $('saveState').textContent='已自動保存・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}
+    catch(e){$('saveState').textContent='保存空間不足：請下載重要頁面後刪除舊頁'}},350)}
+function updatePageLabel(){$('pageLabel').textContent=`第 ${pageIdx+1} / ${pages.length} 頁`}
+function padPoint(e){const r=pad.getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.width,
+         p:(e.pointerType==='pen'&&e.pressure>0)?e.pressure:.5}}
+pad.addEventListener('pointerdown',e=>{
+  if(penOnly&&e.pointerType==='touch')return; /* 防手掌誤觸 */
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();pad.setPointerCapture(e.pointerId);
+  drawing={tool:tool,color:penColor,width:penWidth,points:[padPoint(e)]};
+  pages[pageIdx].push(drawing);redoStack=[];redrawPad()});
+pad.addEventListener('pointermove',e=>{
+  if(!drawing)return;e.preventDefault();
+  const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  events.forEach(ev=>drawing.points.push(padPoint(ev)));
+  redrawPad()});
+function endStroke(e){if(!drawing)return;drawing=null;savePad()}
+pad.addEventListener('pointerup',endStroke);
+pad.addEventListener('pointercancel',endStroke);
+function undoStroke(){const s=pages[pageIdx].pop();if(s){redoStack.push(s);redrawPad();savePad()}}
+function redoStroke(){const s=redoStack.pop();if(s){pages[pageIdx].push(s);redrawPad();savePad()}}
+function clearPage(){if(!pages[pageIdx].length)return;
+  if(confirm('清除本頁全部筆跡？此動作無法復原。')){pages[pageIdx]=[];redoStack=[];redrawPad();savePad()}}
+function changePage(d){pageIdx=Math.max(0,Math.min(pages.length-1,pageIdx+d));redoStack=[];redrawPad();updatePageLabel();savePad()}
+function addPage(){if(pages.length>=20){alert('最多 20 頁，請先下載並刪除舊頁。');return}
+  pages.splice(pageIdx+1,0,[]);pageIdx++;redoStack=[];redrawPad();updatePageLabel();savePad()}
+function deletePage(){if(pages.length===1){clearPage();return}
+  if(confirm('刪除本頁？此動作無法復原。')){pages.splice(pageIdx,1);
+    pageIdx=Math.min(pageIdx,pages.length-1);redoStack=[];redrawPad();updatePageLabel();savePad()}}
+function downloadPage(){const{w,h}=padSize();const scale=2;
+  const c=document.createElement('canvas');c.width=w*scale;c.height=h*scale;
+  const x=c.getContext('2d');x.scale(scale,scale);
+  x.fillStyle='#fffef9';x.fillRect(0,0,w,h);
+  x.strokeStyle='#e8e2d2';x.lineWidth=1;
+  if(bgMode==='grid-bg'){for(let i=28;i<w;i+=28){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}
+    for(let i=28;i<h;i+=28){x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}}
+  if(bgMode==='line-bg'){for(let i=36;i<h;i+=36){x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}}
+  /* 橡皮擦需在獨立圖層擦除，再合成，避免把紙紋擦掉 */
+  const ink=document.createElement('canvas');ink.width=w*scale;ink.height=h*scale;
+  const ix=ink.getContext('2d');ix.scale(scale,scale);
+  (pages[pageIdx]||[]).forEach(s=>drawStroke(ix,s,w));
+  x.drawImage(ink,0,0,w,h);
+  c.toBlob(b=>{const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='致知學堂-演算紙-第'+(pageIdx+1)+'頁.png';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')}
+let resizeTimer=null;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if($('write').classList.contains('show'))resizePad()},180)});
+
+const formulas=[
+['判別式','D=b²-4ac','判斷二次方程式實根個數'],['頂點公式','x=-b/(2a)','拋物線最高或最低點的 x 座標'],
+['餘式定理','f(x)÷(x-a) 餘式=f(a)','代入就好，不必長除法'],['對數定義','logₐb=c ⇔ aᶜ=b','對數在問指數是多少'],
+['對數乘法','log(xy)=log x+log y','乘法變加法'],['絕對值距離','|x-a|','x 到 a 的距離'],
+['指數律','aᵐ·aⁿ=aᵐ⁺ⁿ','同底相乘指數相加'],['正弦定理','a/sin A=b/sin B=c/sin C=2R','邊與對角正弦成比例'],['等差級數','S_n=n(a_1+a_n)/2','首末平均乘項數'],['組合','C(n,r)=n!/(r!(n-r)!)','無順序選取'],['貝氏定理','P(A|B)=P(B|A)P(A)/P(B)','用證據更新機率'],['內積','a·b=x1x2+y1y2','為0表示垂直'],['平面距離（數A）','d=|ax0+by0+cz0+d|/√(a²+b²+c²)','點到平面距離，數A專屬','A'],['餘弦定理','c²=a²+b²-2ab·cos C','已知兩邊夾角求第三邊'],
+['和差角（數A）','sin(α±β)=sinαcosβ±cosαsinβ','數A專屬，數B不考','A'],
+['疊合（數A）','a sinθ+b cosθ=R sin(θ+φ)，R=√(a²+b²)','求三角函數極值，數A專屬','A'],
+['外積（數A）','|a×b|=|a||b|sinθ','垂直兩向量、平行四邊形面積，數A專屬','A'],
+['正弦模型（數B）','y=A sin(Bx)+D，週期=2π/B','潮汐、溫度等週期情境，數B專屬','B'],
+['連續複利（數B）','A=Pe^(rt)','按比例成長模型，數B專屬','B'],
+['比例尺（數B）','實際長=圖上長÷比例尺','平面上的比例，數B專屬','B'],
+['圓錐曲線截痕（數B）','橢圓／拋物線／雙曲線','只辨識截痕與應用，不推方程式，數B專屬','B']];
+formulas.push(...formulasPhysics,...formulasChemistry,...formulasBiology,...formulasEarth,...formulasChinese,...formulasEnglish,...formulasHistory,...formulasGeography,...formulasCivics);
+function renderFormulas(){const k=$('search').value.trim();
+  $('formulaList').innerHTML=formulas.filter(f=>(
+    subject==='science'?f[3]==='science:'+scienceField
+    :subject==='social'?f[3]==='social:'+socialField
+    :subject==='chinese'?f[3]==='chinese'
+    :subject==='english'?f[3]==='english'
+    :(!f[3]||f[3]===mathTrack))&&(!k||f.join('').includes(k)))
+    .map(f=>`<div class="mini"><span class="tag">${f[0]}</span><div class="formula">${f[1]}</div><p class="muted">${f[2]}</p></div>`).join('')
+    ||'<p class="muted">找不到，換個關鍵字試試。</p>'}renderFormulas();
+
+function renderWrong(){const currentIds=new Set(trackQuestions().map(q=>q.i));
+  const shown=wrong.filter(i=>currentIds.has(i));
+  $('wrongDesc').textContent='目前顯示'+currentLabel()+'錯題 '+shown.length+' 題；切換科目或分科後查看其他錯題，不混排。訂正時先分錯因：觀念／計算／看錯／時間，再用手寫演算重做。';
+  $('wrongList').innerHTML=shown.length
+  ?shown.map(i=>{const q=questions[i];const tag=q.subject==='science'?('自然・'+scienceFields[q.field]):q.subject==='social'?('社會・'+socialFields[q.field]):q.subject==='chinese'?'國文':q.subject==='english'?'英文':(q.t==='common'?'共同':('數'+q.t));
+    return `<div class="mini" style="margin:10px 0"><span class="tag">${tag}・${q.u}</span><p class="q">${q.q}</p><p>正解：${q.o[q.a]}</p><p class="muted">${q.e}</p><button class="ghost" onclick="openPad('錯題重做：${q.q.replace(/&lt;/g,'<').replace(/'/g,'')}')">手寫重做</button></div>`}).join('')
+  :'<p class="muted">目前沒有錯題。刷題答錯會自動收進來。</p>'}
+function clearWrong(){const currentIds=new Set(trackQuestions().map(q=>q.i));
+  wrong=wrong.filter(i=>!currentIds.has(i));store.set('wrong',wrong);renderWrong();refresh()}
+
+let mockIdx=[],mockAns={},timer=null,left=600;
+function startMock(){const pool=trackQuestions();const step=Math.max(1,Math.floor(pool.length/5));
+  if(subject==='science'){const byField=f=>questions.map((q,i)=>({...q,i})).filter(q=>q.subject==='science'&&q.field===f);
+    mockIdx=[byField('physics')[0].i,byField('chemistry')[0].i,byField('biology')[0].i,byField('earth')[0].i,byField(scienceField)[6].i]}
+  else if(subject==='social'){const byField=f=>questions.map((q,i)=>({...q,i})).filter(q=>q.subject==='social'&&q.field===f);
+    mockIdx=[byField('history')[0].i,byField('geography')[0].i,byField('civics')[0].i,byField(socialField)[6].i,byField(socialField)[7].i]}
+  else mockIdx=[0,1,2,3,4].map(n=>pool[Math.min(pool.length-1,n*step)].i);mockAns={};left=600;clearInterval(timer);
+  timer=setInterval(()=>{left--;$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    if(left<=0)submitMock()},1000);
+  $('mockBody').innerHTML=mockIdx.map((idx,n)=>`<div class="mini" style="margin:10px 0"><b>第 ${n+1} 題・${questions[idx].subject==='science'?scienceFields[questions[idx].field]+'・':questions[idx].subject==='social'?socialFields[questions[idx].field]+'・':''}${questions[idx].u}</b><p class="q">${questions[idx].q}</p><div class="chips">${questions[idx].o.map((o,i)=>`<button onclick="mockAns[${idx}]=${i};this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${'ABCD'[i]}. ${o}</button>`).join('')}</div></div>`).join('');
+  $('mockResult').innerHTML=''}
+function submitMock(){if(!mockIdx.length){$('mockResult').innerHTML='<p class="muted">先按開始小考。</p>';return}
+  clearInterval(timer);const score=mockIdx.filter(i=>mockAns[i]===questions[i].a).length;
+  mockIdx.forEach(i=>{if(mockAns[i]!==questions[i].a&&!wrong.includes(i))wrong.push(i)});
+  store.set('wrong',wrong);addPoints(score*2);
+  $('mockResult').innerHTML=`<div class="mini"><h3>結果：${score} / ${mockIdx.length} 題</h3><p class="muted">錯題已進錯題本。正式模考會再加原始分、估計級分與單元答對率（級分是估計，正式級距每年不同）。</p></div>`}
+
+
+
+/* ---------- 整卷模考、級分估算、作文工作區 ----------
+目前以原創單選題組卷演練正式流程；歷屆題匯入後沿用 session/history，
+只需把題目資料換成含配分、題型與非選自評的正式卷格式。 */
+const EXAM_SPECS={
+chinese:{label:'國文（國綜選擇題演練）',short:'國文',minutes:90,maxRaw:100,interval:5.10600,count:20,
+formal:'正式國文分兩節：國綜 90 分鐘・100 分，國寫 90 分鐘・50 分；原得總分＝國綜×0.5＋國寫，滿分 100。',
+sections:'本卷先練國綜選擇題；國寫請到「寫作」頁限時完成，再用級分估算器合併計算。'},
+english:{label:'英文（選擇題演練）',short:'英文',minutes:100,maxRaw:100,interval:6.09733,count:20,
+formal:'正式英文 100 分鐘、原得總分滿分 100，含選擇、混合、翻譯與英文作文。',
+sections:'本卷先練選擇題配速；翻譯與作文請到「寫作」頁練習，正式卷匯入後再依大題配分合併。'},
+mathA:{label:'數學A',short:'數學A',minutes:100,maxRaw:100,interval:5.72333,count:20,
+formal:'正式數學A 100 分鐘、20 題、100 分：單選、多選、選填與混合題。',
+sections:'本卷以原創單選題組 20 題演練整卷節奏；多選部分給分、選填與混合題待歷屆題匯入後啟用。'},
+mathB:{label:'數學B',short:'數學B',minutes:100,maxRaw:100,interval:6.21400,count:20,
+formal:'正式數學B 100 分鐘、20 題、100 分：單選、多選、選填與混合題。',
+sections:'本卷只抽共同單元＋數B專屬題，不混數A；多選、選填與混合題待歷屆題匯入後啟用。'},
+science:{label:'自然考科',short:'自然',minutes:110,maxRaw:128,interval:7.90533,count:36,
+formal:'正式自然 110 分鐘、60 題、128 分，物理、化學、生物、地科比例相當，含混合／非選。',
+sections:'本卷跨物化生地各抽 9 題，共 36 題選擇題演練；混合／非選待歷屆題匯入後啟用。'},
+social:{label:'社會考科',short:'社會',minutes:110,maxRaw:144,interval:7.80133,count:36,
+formal:'正式社會 110 分鐘、原得總分滿分 144，歷史、地理、公民比例相當，含混合／非選。',
+sections:'本卷跨史地公各抽 12 題，共 36 題選擇題演練；混合／非選待歷屆題匯入後啟用。'}
+};
+function currentExamKey(){
+if(subject==='chinese')return'chinese';
+if(subject==='english')return'english';
+if(subject==='science')return'science';
+if(subject==='social')return'social';
+return mathTrack==='B'?'mathB':'mathA';
+}
+function examPool(key){
+const all=questions.map((q,i)=>({...q,i}));
+if(key==='science')return all.filter(q=>q.subject==='science');
+if(key==='social')return all.filter(q=>q.subject==='social');
+if(key==='chinese')return all.filter(q=>q.subject==='chinese');
+if(key==='english')return all.filter(q=>q.subject==='english');
+const track=key==='mathB'?'B':'A';
+return all.filter(q=>!q.subject&&(q.t==='common'||q.t===track));
+}
+function shuffled(arr){
+const a=[...arr];
+for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+return a;
+}
+function balancedExamIds(key,count){
+const pool=examPool(key),groups={};
+pool.forEach(q=>{
+const g=key==='science'?q.field:key==='social'?q.field:q.u;
+(groups[g]=groups[g]||[]).push(q);
+});
+Object.values(groups).forEach(g=>{const s=shuffled(g);g.splice(0,g.length,...s)});
+const keys=shuffled(Object.keys(groups)),ids=[];
+while(ids.length<Math.min(count,pool.length)){
+let progressed=false;
+for(const k of keys){
+if(groups[k].length&&ids.length<count){ids.push(groups[k].shift().i);progressed=true}
+}
+if(!progressed)break;
+}
+return ids;
+}
+function estimateGrade(raw,interval){
+raw=Number(raw);interval=Number(interval);
+if(!isFinite(raw)||!isFinite(interval)||raw<=0||interval<=0)return 0;
+return Math.min(15,Math.ceil(raw/interval));
+}
+function gradeRangeText(raw,interval){
+const g=estimateGrade(raw,interval);
+if(g===0)return'0 級分（估計）';
+if(g===15)return'15 級分（估計，參考級距下已達滿級分門檻）';
+const next=(g*interval-raw).toFixed(2);
+return g+' 級分（估計；依參考級距約再 '+next+' 原始分到 '+(g+1)+' 級分）';
+}
+let examSession=store.get('examSession',null),examTimer=null;
+function examTimeText(sec){
+sec=Math.max(0,Math.ceil(sec));
+return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+}
+function renderExamHome(){
+const key=currentExamKey(),spec=EXAM_SPECS[key],pool=examPool(key);
+$('examBlueprint').innerHTML=
+'<div class="score-grid">'+
+'<div><b>'+spec.minutes+'</b><span>正式時間（分鐘）</span></div>'+
+'<div><b>'+Math.min(spec.count,pool.length)+'</b><span>本卷題數</span></div>'+
+'<div><b>'+spec.maxRaw+'</b><span>原得總分滿分</span></div>'+
+'<div><b>'+spec.interval.toFixed(5)+'</b><span>115 參考級距</span></div></div>'+
+'<p><b>'+spec.label+'</b></p><p class="muted">'+spec.formal+'<br>'+spec.sections+'</p>';
+const has=examSession&&!examSession.submitted&&examSession.ids&&examSession.ids.length;
+$('resumeExamBtn').disabled=!has;
+$('resumeExamBtn').style.opacity=has?'1':'.45';
+$('examSessionHint').textContent=has
+?'有一份未交卷的 '+EXAM_SPECS[examSession.key].label+'，已作答 '+Object.keys(examSession.ans||{}).length+' / '+examSession.ids.length+' 題，可續作。'
+:'目前沒有未交卷試卷。開始後答案會自動保存，重新整理也能續作。';
+if(!$('gradeSubject').options.length){
+$('gradeSubject').innerHTML=Object.entries(EXAM_SPECS).map(([k,v])=>'<option value="'+k+'">'+v.short+'</option>').join('');
+}
+$('gradeSubject').value=key;syncGradeEstimator(false);
+}
+function syncGradeEstimator(clear=true){
+const spec=EXAM_SPECS[$('gradeSubject').value]||EXAM_SPECS[currentExamKey()];
+$('gradeMax').value=spec.maxRaw;$('gradeInterval').value=spec.interval;
+if(clear)$('gradeResult').innerHTML='';
+}
+function useCurrentExamGrade(){
+$('gradeSubject').value=currentExamKey();syncGradeEstimator();
+$('gradeRaw').focus();
+}
+function calculateGrade(){
+const spec=EXAM_SPECS[$('gradeSubject').value];
+const raw=Number($('gradeRaw').value),max=Number($('gradeMax').value),interval=Number($('gradeInterval').value);
+if(!isFinite(raw)||raw<0||raw>max||!isFinite(interval)||interval<=0){
+$('gradeResult').innerHTML='<div class="notice">請輸入 0 到滿分之間的原得總分，並確認級距大於 0。</div>';return;
+}
+const g=estimateGrade(raw,interval);
+const low=Math.max(0,g-1),high=Math.min(15,g+1);
+$('gradeResult').innerHTML='<div class="mini" style="margin-top:14px"><span class="tag">'+spec.short+'・估計</span>'+
+'<h3 style="font-size:30px;margin:8px 0">'+g+' 級分</h3>'+
+'<p class="muted">原得總分 '+raw+' / '+max+'，參考級距 '+interval+'。'+gradeRangeText(raw,interval)+'。'+
+'正式級距由當年全體考生分布決定，實務上先以 '+(g===0?'0':low+'–'+high)+' 級分區間看待，不要把估計當保證。</p></div>';
+}
+function startExam(resume){
+if(resume&&examSession&&!examSession.submitted){renderExamRoom();startExamClock();return}
+const key=currentExamKey(),spec=EXAM_SPECS[key];
+if(examSession&&!examSession.submitted&&!confirm('已有一份未交卷試卷。開始新卷會覆蓋它，確定嗎？'))return;
+examSession={key:key,ids:balancedExamIds(key,spec.count),ans:{},flags:{},idx:0,
+startedAt:Date.now(),remaining:spec.minutes*60,paused:false,submitted:false};
+saveExamSession(false);$('examResult').innerHTML='';renderExamHome();renderExamRoom();startExamClock();
+}
+function saveExamSession(showHint){
+if(examSession)store.set('examSession',examSession);
+if(showHint)alert('進度已保存，下次可從「整卷」頁續作。');
+renderExamHome();
+}
+function startExamClock(){
+clearInterval(examTimer);
+examTimer=setInterval(()=>{
+if(!examSession||examSession.submitted||examSession.paused)return;
+examSession.remaining--;
+if(examSession.remaining%15===0)store.set('examSession',examSession);
+updateExamTimer();
+if(examSession.remaining<=0)submitExam(true);
+},1000);
+updateExamTimer();
+}
+function updateExamTimer(){
+if(!examSession)return;
+$('examTimer').textContent=examTimeText(examSession.remaining);
+$('examTimer').style.color=examSession.remaining<=300?'#b23a3a':'';
+$('pauseExamBtn').textContent=examSession.paused?'繼續計時':'暫停計時';
+}
+function toggleExamPause(){
+if(!examSession||examSession.submitted)return;
+examSession.paused=!examSession.paused;saveExamSession(false);updateExamTimer();
+}
+function examQuestionLabel(q){
+if(q.subject==='science')return'自然・'+scienceFields[q.field]+'・'+q.u;
+if(q.subject==='social')return'社會・'+socialFields[q.field]+'・'+q.u;
+if(q.subject==='chinese')return'國文・'+q.u;
+if(q.subject==='english')return'英文・'+q.u;
+return(q.t==='common'?'共同':('數'+q.t))+'・'+q.u;
+}
+function renderExamRoom(){
+if(!examSession||examSession.submitted)return;
+const spec=EXAM_SPECS[examSession.key],idx=examSession.ids[examSession.idx],q=questions[idx];
+const answered=Object.keys(examSession.ans).length;
+$('examRoom').style.display='block';
+$('examRoomTag').textContent=spec.label+'・正式時間 '+spec.minutes+' 分鐘';
+$('examRoomTitle').textContent='第 '+(examSession.idx+1)+' / '+examSession.ids.length+' 題';
+$('examProgressText').textContent='已作答 '+answered+' 題・未作答 '+(examSession.ids.length-answered)+' 題・標記待檢查 '+Object.keys(examSession.flags).filter(k=>examSession.flags[k]).length+' 題';
+$('examBar').style.width=(answered/examSession.ids.length*100)+'%';
+$('examNav').innerHTML=examSession.ids.map((id,n)=>
+'<button class="'+(id in examSession.ans?'answered ':'')+(n===examSession.idx?'current ':'')+(examSession.flags[id]?'flagged':'')+
+'" onclick="jumpExam('+n+')" aria-label="第 '+(n+1)+' 題">'+(n+1)+'</button>').join('');
+$('examQuestion').innerHTML='<div class="mini"><span class="tag">'+examQuestionLabel(q)+'</span>'+
+'<p class="q">'+q.q+'</p><div class="opts">'+q.o.map((o,i)=>
+'<button class="'+(examSession.ans[idx]===i?'selected':'')+'" onclick="answerExam('+i+')">'+'ABCD'[i]+'. '+o+'</button>').join('')+
+'</div><p class="muted">交卷前不顯示正解與解析；不確定先標記待檢查，不要在一題停太久。</p></div>';
+$('flagExamBtn').textContent=examSession.flags[idx]?'取消待檢查標記':'標記待檢查';
+updateExamTimer();
+}
+function answerExam(choice){
+if(!examSession||examSession.submitted)return;
+examSession.ans[examSession.ids[examSession.idx]]=choice;
+saveExamSession(false);renderExamRoom();
+}
+function jumpExam(n){examSession.idx=Math.max(0,Math.min(examSession.ids.length-1,n));saveExamSession(false);renderExamRoom()}
+function moveExam(d){jumpExam(examSession.idx+d)}
+function toggleExamFlag(){
+const id=examSession.ids[examSession.idx];
+examSession.flags[id]=!examSession.flags[id];
+saveExamSession(false);renderExamRoom();
+}
+function currentExamQuestionText(){
+if(!examSession)return'整卷模考演算';
+const q=questions[examSession.ids[examSession.idx]];
+return'整卷模考第 '+(examSession.idx+1)+' 題（'+examQuestionLabel(q)+'）：'+q.q.replace(/&lt;/g,'<');
+}
+function breakdownRows(items){
+return items.map(([name,ok,total])=>{
+const pct=total?Math.round(ok/total*100):0;
+return'<div class="bar-row"><span>'+name+'</span><span class="bar-track"><i style="width:'+pct+'%"></i></span><b>'+ok+'/'+total+'・'+pct+'%</b></div>';
+}).join('');
+}
+function submitExam(auto){
+if(!examSession||examSession.submitted)return;
+const unanswered=examSession.ids.filter(id=>!(id in examSession.ans)).length;
+if(!auto&&unanswered&&!confirm('還有 '+unanswered+' 題未作答，確定交卷嗎？'))return;
+clearInterval(examTimer);
+const spec=EXAM_SPECS[examSession.key];
+const correct=examSession.ids.filter(id=>examSession.ans[id]===questions[id].a).length;
+const total=examSession.ids.length;
+const scaledRaw=Math.round(correct/total*spec.maxRaw*100)/100;
+const grade=estimateGrade(scaledRaw,spec.interval);
+const usedSec=spec.minutes*60-Math.max(0,examSession.remaining);
+const byUnit={},byField={};
+examSession.ids.forEach(id=>{
+const q=questions[id],ok=examSession.ans[id]===q.a;
+byUnit[q.u]=byUnit[q.u]||[0,0];byUnit[q.u][1]++;if(ok)byUnit[q.u][0]++;
+const f=q.subject==='science'?scienceFields[q.field]:q.subject==='social'?socialFields[q.field]:examQuestionLabel(q).split('・')[0];
+byField[f]=byField[f]||[0,0];byField[f][1]++;if(ok)byField[f][0]++;
+answers[id]=ok;
+if(!ok&&!wrong.includes(id))wrong.push(id);
+});
+store.set('answers',answers);store.set('wrong',wrong);
+const record={at:new Date().toISOString(),key:examSession.key,label:spec.label,correct:correct,total:total,
+scaledRaw:scaledRaw,maxRaw:spec.maxRaw,grade:grade,usedSec:usedSec,auto:!!auto};
+const history=store.get('examHistory',[]);history.unshift(record);
+store.set('examHistory',history.slice(0,30));
+const rewardKey='examReward-'+examSession.key+'-'+new Date().toDateString();
+let reward=0;
+if(!store.get(rewardKey,false)){reward=10;store.set(rewardKey,true);addPoints(reward)}
+examSession.submitted=true;store.set('examSession',examSession);
+$('examRoom').style.display='none';
+const weak=Object.entries(byUnit).map(([u,v])=>[u,v[0],v[1]]).sort((a,b)=>(a[1]/a[2])-(b[1]/b[2])).slice(0,5);
+$('examResult').innerHTML='<div class="card"><h2>整卷模考結果・'+spec.label+'</h2>'+
+'<div class="score-grid"><div><b>'+correct+'/'+total+'</b><span>答對題數</span></div>'+
+'<div><b>'+scaledRaw+'</b><span>換算原得總分 / '+spec.maxRaw+'</span></div>'+
+'<div><b>'+grade+'</b><span>估計級分</span></div>'+
+'<div><b>'+examTimeText(usedSec)+'</b><span>使用時間</span></div></div>'+
+'<p class="muted">'+gradeRangeText(scaledRaw,spec.interval)+'。級距採 115 學年度參考值，正式級分依當年考生分布；本卷為原創選擇題組卷，正式卷含非選時分數會不同。'+
+(reward?' 完成整卷 +'+reward+' 學習點數（同科每日一次）。':'')+'</p>'+
+'<h3>分科／分流答對率</h3>'+breakdownRows(Object.entries(byField).map(([n,v])=>[n,v[0],v[1]]))+
+'<h3>最需要補的單元</h3>'+breakdownRows(weak)+
+'<div class="row"><button class="primary" onclick="go(\'wrong\')">去錯題本訂正</button>'+
+'<button class="ghost" onclick="startExam(false)">再考一卷</button>'+
+'<button class="ghost" onclick="go(\'writing\')">補非選／作文</button></div></div>';
+renderExamHome();renderExamHistory();refresh();
+$('examResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderExamHistory(){
+const history=store.get('examHistory',[]);
+$('examHistory').innerHTML=history.length?history.map(r=>
+'<div class="history-row"><span><b>'+r.label+'</b><br><span class="muted">'+new Date(r.at).toLocaleString('zh-TW')+'</span></span>'+
+'<span>答對 '+r.correct+'/'+r.total+'・換算 '+r.scaledRaw+'/'+r.maxRaw+'・估計 <b>'+r.grade+' 級分</b>・用時 '+examTimeText(r.usedSec)+'</span></div>').join('')
+:'<p class="muted">尚無整卷紀錄。完成第一卷後，這裡會留下趨勢。</p>';
+}
+function clearExamHistory(){
+if(confirm('清空全部模考紀錄？')){store.set('examHistory',[]);renderExamHistory()}
+}
+
+/* ---------- 作文工作區與 AI 回饋架構 ---------- */
+const WRITING_TYPES={
+zhReason:{label:'國寫・知性',minutes:[15,25,40],target:'建議約 400 字（第一小題摘要另練）',
+prompts:[
+['科技與專注','有人認為手機讓學習更有效率，也有人認為它削弱專注。請先摘要兩種觀點，再提出你的判斷與理由。'],
+['選擇與代價','面對重要選擇時，人們常想保留所有可能，卻也因此錯過投入的機會。請談你對「選擇必然伴隨放棄」的看法。'],
+['規則與自由','校園或公共空間的規則，究竟是在限制自由，還是在保護自由？請提出立場並以具體例子論證。']],
+rubric:['切題與立場','摘要／論證','組織結構','語言表達','字數與格式']},
+zhEmotion:{label:'國寫・情意',minutes:[25,40,50],target:'建議約 700–800 字',
+prompts:[
+['那一次等待','請以一次等待的經驗為題，寫出等待中的場景、心情轉折，以及事後得到的體會。'],
+['舊物','一件舊物可能承載一段關係或記憶。請描寫它與你的故事，以及它現在對你的意義。'],
+['轉彎處','人生或生活中的一個轉彎，常帶來不安與新的理解。請寫下你的經驗與感思。']],
+rubric:['切題與情感','取材與細節','結構與轉折','語言描寫','字數與格式']},
+enEssay:{label:'英文作文',minutes:[15,25,40],target:'建議約 150–200 words',
+prompts:[
+['School uniforms','Do you agree that students should wear school uniforms? Give reasons and examples to support your opinion.'],
+['Learning with AI','AI tools can help students learn, but they may also reduce independent thinking. Discuss both sides and give your view.'],
+['A valuable experience','Describe an experience that changed the way you think. Explain what happened and what you learned from it.']],
+rubric:['Task response','Organization','Development / examples','Vocabulary','Grammar & mechanics']}
+};
+let writingType=store.get('writingType','zhReason');
+if(!WRITING_TYPES[writingType])writingType='zhReason';
+let writingPromptIdx=store.get('writingPromptIdx',0);
+let writingMinute=store.get('writingMinute',25);
+let writingLeft=writingMinute*60,writingTimer=null,writingRunning=false;
+let writingRubric=store.get('writingRubric',{});
+function writingKey(){return writingType+'-'+writingPromptIdx}
+function writingDrafts(){return store.get('writingDrafts',{})}
+function currentWritingDraft(){
+const all=writingDrafts();
+return all[writingKey()]||{outline:'',text:'',rubric:{},updated:null};
+}
+function renderWriting(){
+const cfg=WRITING_TYPES[writingType];
+$('writingTypes').innerHTML=Object.entries(WRITING_TYPES).map(([k,v])=>
+'<button class="'+(k===writingType?'on':'')+'" onclick="setWritingType(\''+k+'\')">'+v.label+'</button>').join('');
+$('writingPrompt').innerHTML=cfg.prompts.map((p,i)=>'<option value="'+i+'">'+p[0]+'</option>').join('');
+writingPromptIdx=Math.min(writingPromptIdx,cfg.prompts.length-1);
+$('writingPrompt').value=writingPromptIdx;
+$('writingPromptDesc').innerHTML='<b>'+cfg.prompts[writingPromptIdx][0]+'</b><br>'+cfg.prompts[writingPromptIdx][1]+'<br><span class="muted">'+cfg.target+'。題目為站內原創練習題，不是歷屆試題。</span>';
+$('writingMinutes').innerHTML=cfg.minutes.map(m=>
+'<button class="'+(m===writingMinute?'on':'')+'" onclick="setWritingMinute('+m+')">'+m+' 分鐘</button>').join('');
+$('writingTypeTag').textContent=cfg.label;
+const draft=currentWritingDraft();
+$('writingOutline').value=draft.outline||'';
+$('writingText').value=draft.text||'';
+writingRubric=draft.rubric||{};
+renderWritingRubric();updateWritingCount();updateWritingTimer();renderWritingDraftList();
+}
+function setWritingType(type){
+saveWritingDraft(false);writingType=type;writingPromptIdx=0;
+writingMinute=WRITING_TYPES[type].minutes[1]||25;writingLeft=writingMinute*60;
+store.set('writingType',type);store.set('writingPromptIdx',0);store.set('writingMinute',writingMinute);
+stopWritingTimer();renderWriting();
+}
+function changeWritingPrompt(){
+saveWritingDraft(false);writingPromptIdx=Number($('writingPrompt').value);
+store.set('writingPromptIdx',writingPromptIdx);renderWriting();
+}
+function setWritingMinute(m){
+writingMinute=m;writingLeft=m*60;store.set('writingMinute',m);stopWritingTimer();renderWriting();
+}
+function updateWritingTimer(){
+$('writingTimer').textContent=examTimeText(writingLeft);
+$('writingTimer').style.color=writingLeft<=60?'#b23a3a':'';
+$('writingTimerBtn').textContent=writingRunning?'暫停計時':(writingLeft<writingMinute*60?'繼續計時':'開始計時');
+}
+function stopWritingTimer(){clearInterval(writingTimer);writingRunning=false;updateWritingTimer()}
+function toggleWritingTimer(){
+if(writingRunning){stopWritingTimer();saveWritingDraft(false);return}
+if(writingLeft<=0)writingLeft=writingMinute*60;
+writingRunning=true;updateWritingTimer();
+writingTimer=setInterval(()=>{
+writingLeft--;updateWritingTimer();
+if(writingLeft<=0){stopWritingTimer();saveWritingDraft(false);alert('時間到。先保存，再做本機檢核與自評。')}
+},1000);
+}
+function writingStats(text){
+const isEn=writingType==='enEssay';
+const count=isEn?(text.trim()?text.trim().split(/\s+/).length:0):text.replace(/\s/g,'').length;
+const paragraphs=text.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean).length;
+const sentences=(text.match(isEn?/[.!?]+/g:/[。！？；]/g)||[]).length;
+return{count:count,paragraphs:paragraphs,sentences:sentences,unit:isEn?'words':'字'};
+}
+function updateWritingCount(){
+const st=writingStats($('writingText').value);
+$('writingCount').textContent=st.count+' '+st.unit+'・'+st.paragraphs+' 段・'+st.sentences+' 句・'+WRITING_TYPES[writingType].target;
+}
+function saveWritingDraft(showHint){
+const all=writingDrafts();
+all[writingKey()]={type:writingType,promptIdx:writingPromptIdx,
+outline:$('writingOutline').value,text:$('writingText').value,
+rubric:writingRubric,updated:new Date().toISOString()};
+store.set('writingDrafts',all);
+$('writingSaveHint').textContent='已自動保存・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+'。家長只看學習統計，不看私人草稿。';
+if(showHint)alert('草稿已保存。');
+renderWritingDraftList();
+}
+function renderWritingDraftList(){
+const all=Object.values(writingDrafts()).filter(d=>d.text||d.outline);
+$('writingDraftList').innerHTML='<h3>已保存草稿</h3>'+(all.length?all.map(d=>{
+const cfg=WRITING_TYPES[d.type],stType=d.type;
+const old=writingType;writingType=stType;const st=writingStats(d.text||'');writingType=old;
+return'<div class="history-row"><span><b>'+cfg.label+'・'+cfg.prompts[d.promptIdx][0]+'</b><br><span class="muted">'+new Date(d.updated).toLocaleString('zh-TW')+'</span></span><span>'+st.count+' '+st.unit+'</span></div>';
+}).join(''):'<p class="muted">尚無草稿。寫下提綱或第一段就會自動保存。</p>');
+}
+function renderWritingRubric(){
+const cfg=WRITING_TYPES[writingType];
+$('writingRubric').innerHTML=cfg.rubric.map(name=>
+'<div class="mini"><h3>'+name+'</h3><label class="field">自評（1–5）</label>'+
+'<select onchange="setWritingRubric(\''+name+'\',this.value)">'+
+'<option value="">尚未評分</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(Number(writingRubric[name])===n?'selected':'')+'>'+n+' 分</option>').join('')+
+'</select></div>').join('');
+}
+function setWritingRubric(name,value){
+if(value)writingRubric[name]=Number(value);else delete writingRubric[name];
+saveWritingDraft(false);
+}
+function renderWritingRubricResult(){
+const cfg=WRITING_TYPES[writingType];
+const vals=cfg.rubric.map(n=>writingRubric[n]).filter(Boolean);
+if(vals.length<cfg.rubric.length){
+$('writingRubricResult').innerHTML='<div class="notice">還有 '+(cfg.rubric.length-vals.length)+' 項未自評。全部評完才看總覽，避免只挑強項。</div>';return;
+}
+const avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+const weakest=cfg.rubric[vals.indexOf(Math.min(...vals))];
+$('writingRubricResult').innerHTML='<div class="mini" style="margin-top:14px"><h3>自評平均 '+avg.toFixed(1)+' / 5</h3>'+
+'<p class="muted">下一版先修「'+weakest+'」。自評不是正式分數；請對照本機檢核與 AI 回饋，找出能舉證的句子再改。</p></div>';
+}
+function analyzeWriting(){
+saveWritingDraft(false);
+const text=$('writingText').value.trim(),outline=$('writingOutline').value.trim();
+const st=writingStats(text),cfg=WRITING_TYPES[writingType],tips=[];
+const targetMin=writingType==='zhReason'?320:writingType==='zhEmotion'?550:120;
+const targetMax=writingType==='zhReason'?520:writingType==='zhEmotion'?950:240;
+if(!outline)tips.push('提綱是空的：先補立場／主題句、兩個理由或場景、結論，再改正文。');
+if(st.count<targetMin)tips.push('篇幅偏短（'+st.count+' '+st.unit+'）：先補一個具體例子或細節，不要只加空泛形容詞。');
+else if(st.count>targetMax)tips.push('篇幅偏長（'+st.count+' '+st.unit+'）：檢查是否重複論點，正式考試要留檢查時間。');
+else tips.push('篇幅落在練習目標附近（'+st.count+' '+st.unit+'）。');
+if(st.paragraphs<3)tips.push('段落少於 3 段：至少分開頭、主體、結尾，讓閱卷者一眼看見結構。');
+else tips.push('已有 '+st.paragraphs+' 段；再檢查每段第一句是否能概括該段重點。');
+const transitions=writingType==='enEssay'
+?['however','therefore','for example','in conclusion','first','second','finally']
+:['然而','因此','例如','首先','其次','最後','相對地','由此可見'];
+const found=transitions.filter(w=>text.toLowerCase().includes(w));
+tips.push(found.length?'已使用連接詞：'+found.join('、')+'。檢查它們是否真的表示轉折、因果或舉例。'
+:'尚未看見明顯連接詞；段落之間補上轉折、因果或舉例關係。');
+if(writingType!=='enEssay'&&!/。/.test(text))tips.push('正文缺少句號，請檢查斷句與標點。');
+if(writingType==='enEssay'&&st.sentences&&st.count/st.sentences>28)tips.push('平均句長偏長，檢查是否有逗號連接兩個完整句或主詞動詞不一致。');
+const completion=Math.max(0,Math.min(100,Math.round(
+(outline?20:0)+Math.min(35,st.count/targetMin*35)+Math.min(25,st.paragraphs/4*25)+(found.length?20:5))));
+$('writingFeedback').innerHTML='<div class="mini" style="margin-top:14px"><span class="tag">本機初步檢核・不是正式評分</span>'+
+'<h3>完成度訊號 '+completion+' / 100</h3><ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
+'<p class="muted">這裡只檢查表面訊號，不判斷論點深度、文學性或文法正確性。下一步用評分向度自評，或複製 AI 回饋資料包取得分向度建議。</p></div>';
+}
+function writingAiPacket(){
+const cfg=WRITING_TYPES[writingType],p=cfg.prompts[writingPromptIdx];
+return [
+'你是學測寫作練習教練。請依評分向度給回饋，不要代寫整篇，不要宣稱等同正式閱卷。',
+'考科：'+cfg.label,
+'題目：'+p[0]+'｜'+p[1],
+'目標：'+cfg.target,
+'評分向度：'+cfg.rubric.join('、'),
+'請輸出：1) 每向度 1–5 分與證據句 2) 最重要 3 個問題 3) 下一版修改任務 4) 最多 2 句局部改寫範例 5) 估計等第區間並明標僅供練習參考。',
+'',
+'',$('writingOutline').value||'（未填）','',
+'',$('writingText').value||'（未填）'
+].join('\n');
+}
+async function copyWritingAiPacket(){
+saveWritingDraft(false);
+const packet=writingAiPacket();
+try{await navigator.clipboard.writeText(packet);alert('AI 回饋資料包已複製。正式版接後端後會改為站內一鍵送出。')}
+catch(e){
+const ta=document.createElement('textarea');ta.value=packet;document.body.appendChild(ta);
+ta.select();document.execCommand('copy');ta.remove();alert('AI 回饋資料包已複製。');
+}
+}
+function downloadWritingDraft(){
+saveWritingDraft(false);
+const cfg=WRITING_TYPES[writingType],p=cfg.prompts[writingPromptIdx];
+const content='致知學堂・'+cfg.label+'\n題目：'+p[0]+'\n'+p[1]+'\n\n\n'+$('writingOutline').value+'\n\n\n'+$('writingText').value+'\n';
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+a.download='致知學堂-'+cfg.label+'-'+p[0]+'.txt';a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+let writingSaveTimer=null;
+document.addEventListener('input',e=>{
+if(e.target.id==='writingText'||e.target.id==='writingOutline'){
+updateWritingCount();clearTimeout(writingSaveTimer);
+writingSaveTimer=setTimeout(()=>saveWritingDraft(false),600);
+}
+});
+
+
+
+/* ---------- 歷屆匯入架構（與 data/past-exams/manifest.json 同步） ---------- */
+const PAST_MANIFEST={totalPapers:30,readyPapers:0,importedQuestions:0,demo115MathA:20,
+ subjects:[['chinese','國文'],['english','英文'],['mathA','數學A'],['mathB','數學B'],['science','自然'],['social','社會']],
+ years:[111,112,113,114,115]};
+function scoreMultiple(points,n,k){if(!n||k>=n)return 0;return Math.max(0,points*(n-2*k)/n)}
+function calcMultiple(){
+  const n=Number($('msN').value),k=Number($('msK').value),pts=Number($('msPts').value);
+  const got=scoreMultiple(pts,n,k);
+  $('msResult').textContent=`${n} 個選項判錯 ${k} 個、題分 ${pts} 分：得 ${Math.round(got*100)/100} 分。`+
+    (k===0?'全部判對，全分。':got===0?'低於 0 或判錯太多，以 0 分計，不倒扣其他題。':'部分給分。');
+}
+function renderPastProgress(){
+  const draft=store.get('pastImportDraft',null);
+  const draftQ=draft&&Array.isArray(draft.questions)?draft.questions.length:0;
+  $('pastProgress').innerHTML=
+    `<div><b>${PAST_MANIFEST.readyPapers}／${PAST_MANIFEST.totalPapers}</b><span>已上線卷數</span></div>`+
+    `<div><b>${PAST_MANIFEST.importedQuestions}</b><span>已匯入歷屆題</span></div>`+
+    `<div><b>115→111</b><span>匯入順序</span></div>`+
+    `<div><b>${draftQ}</b><span>本機草稿題數</span></div>`;
+  const pct=PAST_MANIFEST.totalPapers?PAST_MANIFEST.readyPapers/PAST_MANIFEST.totalPapers*100:0;
+  $('pastProgressBar').style.width=pct+'%';
+  $('pastProgressText').textContent='目前 0 卷 ready、真題匯入 0 題：115 數學A 架構示範 20 題位（原創示範題、非歷屆原題）已驗證題型配分與計分；正式真題逐題匯入、複核後才開放整卷作答。'+
+    (draft?`本機草稿：${draft.id||'未命名'}，${draftQ} 題（未上線）。`:'尚無本機匯入草稿。');
+}
+function validatePastPaper(p){
+  const errors=[],warnings=[],subjects=PAST_MANIFEST.subjects.map(x=>x[0]);
+  const types=['single','multiple','fill','mixed-choice','mixed-written','translation','writing'];
+  if(!p||typeof p!=='object')return{errors:['不是 JSON 物件'],warnings};
+  if(!subjects.includes(p.subject))errors.push('subject 不合法：'+p.subject);
+  if(!(p.year>=111&&p.year<=115))errors.push('year 應為 111–115');
+  if(p.id!==p.year+'-'+p.subject)errors.push('id 應為 '+p.year+'-'+p.subject);
+  if(!p.source||p.source.publisher!=='大學入學考試中心')errors.push('source.publisher 須為大學入學考試中心');
+  if(!String(p.source&&p.source.url||'').startsWith('https://'))errors.push('source.url 須為 https 官方連結');
+  if(!Array.isArray(p.questions)||!p.questions.length){errors.push('questions 不可為空');return{errors,warnings}}
+  const ids=new Set();let sum=0;
+  p.questions.forEach(q=>{
+    const at='題 '+(q.id||q.no||'?')+'：';
+    if(!q.id||!String(q.id).startsWith(p.id+'-'))errors.push(at+'id 須以卷 id 開頭');
+    if(ids.has(q.id))errors.push(at+'id 重複');ids.add(q.id);
+    if(!types.includes(q.type))errors.push(at+'type 不合法');
+    if(!q.unit)errors.push(at+'缺 unit 單元');
+    if(!(q.points>0))errors.push(at+'points 須大於 0');sum+=Number(q.points)||0;
+    if(!q.stem)errors.push(at+'缺 stem 題幹');
+    if(!q.explanation||q.explanation.length<10)errors.push(at+'解析太短或缺漏');
+    if(q.explanationSelfWritten!==true)errors.push(at+'解析須自寫（explanationSelfWritten=true）');
+    if(['single','multiple','mixed-choice'].includes(q.type)&&(!Array.isArray(q.options)||q.options.length<2))errors.push(at+'選擇題須有 options');
+    if((q.type==='single'||q.type==='mixed-choice')&&(!Number.isInteger(q.answer)||q.answer<0||q.answer>=(q.options||[]).length))errors.push(at+'單選 answer 須為選項 index');
+    if(q.type==='multiple'&&(!Array.isArray(q.answer)||!q.answer.length))errors.push(at+'多選 answer 須為非空陣列');
+    if(q.type==='fill'&&!(Array.isArray(q.answer)&&q.answer.length))errors.push(at+'選填 answer 須為字串陣列');
+    if(p.status==='ready'&&(!q.review||q.review.answerChecked!==true))errors.push(at+'ready 卷須複核答案');
+  });
+  if(Math.abs(sum-(p.fullMarks||0))>0.01){
+    const m='配分總和 '+sum+'／滿分 '+(p.fullMarks||'?');
+    if(p.status==='ready')errors.push(m+'，ready 前須補齊');else warnings.push(m+'（匯入中可接受）');
+  }
+  return{errors,warnings,sum};
+}
+function validatePastImport(){
+  let p;try{p=JSON.parse($('pastJson').value)}catch(e){
+    $('pastImportResult').innerHTML='<p class="notice">JSON 解析失敗，請檢查逗號與引號：'+e.message+'</p>';return}
+  const r=validatePastPaper(p);
+  if(r.errors.length){
+    $('pastImportResult').innerHTML='<p class="notice"><b>未通過，未存草稿。</b><br>'+r.errors.join('<br>')+'</p>';return}
+  store.set('pastImportDraft',p);renderPastProgress();
+  $('pastImportResult').innerHTML='<p class="notice"><b>預覽驗證通過，已存本機草稿（未上線）。</b><br>'+
+    p.id+'：'+p.questions.length+' 題，配分 '+r.sum+'／'+p.fullMarks+'。'+
+    (r.warnings.length?'<br>提醒：'+r.warnings.join('；'):'')+
+    '<br>下一步：放進 data/past-exams/papers/，跑驗證工具並複核後才標 ready。</p>';
+}
+function clearPastImport(){store.set('pastImportDraft',null);$('pastJson').value='';
+  $('pastImportResult').innerHTML='<p class="notice">本機草稿已清除。</p>';renderPastProgress()}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='pastFile'||!e.target.files[0])return;
+  e.target.files[0].text().then(t=>{$('pastJson').value=t;validatePastImport()});
+});
+
+const pastDistA={111:'高一54・高二46',112:'高一54・高二46',113:'高一48・高二52',114:'高一51・高二49',115:'高一50・高二50'};
+function renderPast(){
+  if(subject==='chinese'||subject==='english'){
+    const isZh=subject==='chinese';
+    $('pastList').innerHTML=[111,112,113,114,115].map(y=>
+      `<div class="mini"><span class="tag">${y} 學年度・${isZh?'國文':'英文'}</span><h3>${y} 學測${isZh?'國綜／國寫':'英文'}</h3><p class="muted">${isZh?'國綜 90 分鐘・100 分<br>國寫 90 分鐘・50 分（兩大題）<br>兩部分各占一半':'100 分鐘整卷<br>選擇題＋混合題<br>中譯英與英文作文'}<br>狀態：題目逐題匯入中</p><button class="ghost" onclick="go('practice')">先練同單元題</button></div>`).join('');
+    return;
+  }
+  if(subject==='social'){
+    $('pastList').innerHTML=[111,112,113,114,115].map(y=>
+      `<div class="mini"><span class="tag">${y} 學年度・社會</span><h3>${y} 學測社會考科</h3><p class="muted">110 分鐘整卷<br>單選題＋混合題題組<br>歷史、地理、公民比例相當<br>狀態：題目逐題匯入中</p><button class="ghost" onclick="go('practice')">先練${socialFields[socialField]}題</button></div>`).join('');
+    return;
+  }
+  if(subject==='science'){
+    $('pastList').innerHTML=[111,112,113,114,115].map(y=>
+      `<div class="mini"><span class="tag">${y} 學年度・自然</span><h3>${y} 學測自然考科</h3><p class="muted">60 題・128 分・110 分鐘<br>第壹部分選擇題 36 題・72 分<br>第貳部分混合／非選・56 分<br>物理、化學、生物、地科比例相當<br>狀態：題目逐題匯入中</p><button class="ghost" onclick="go('practice')">先練${scienceFields[scienceField]}題</button></div>`).join('');
+    return;
+  }
+  $('pastList').innerHTML=[111,112,113,114,115].map(y=>{
+    const dist=mathTrack==='A'?('配分分布：'+pastDistA[y]+' 分'):'配分分布：匯入時依官方數學B卷逐題統計，不套用數A數字';
+    const st=(y===115&&mathTrack==='A')?'狀態：架構示範20題位已驗證（原創示範題）<br>真題匯入0題・未ready':'狀態：題目逐題匯入中';
+    return `<div class="mini"><span class="tag">${y} 學年度・數學${mathTrack}</span><h3>${y} 學測數學${mathTrack}</h3><p class="muted">20 題・100 分・100 分鐘<br>單選6・多選6・選填5・混合3<br>${dist}<br>${st}</p><button class="ghost" onclick="go('practice')">先練同單元題</button></div>`}).join('')}
+function renderBadges(){const done=Object.keys(answers).length;
+  const bs=[['入門',true,'開始學習'],['勤學',points>=10,'累積 10 點'],['博聞',done>=5,'完成 5 題'],
+            ['精進',done>=10,'完成 10 題'],['首席',done>=30&&points>=80,'完成 30 題且累積 80 點']];
+  $('badgeList').innerHTML=bs.map(([n,on,desc],i)=>`<div class="mini" style="text-align:center;${i===bs.length-1?`border:2px solid ${on?'#a98a5b':'#e3d5b8'};background:${on?'linear-gradient(150deg,#f8f0dc,#efe2c4)':'#fbf8f1'};opacity:${on?1:.8}`:''}"><h3 class="serif" style="letter-spacing:.3em">${n}</h3><p class="muted">${desc}<br>${on?'已達成':'未達成'}</p></div>`).join('')}
+function activate(){const code=$('invite').value.trim().toUpperCase();
+  if(code==='ZHIZHI'||code==='QINGKONG'){identity='學員（邀請碼啟用）';store.set('identity',identity);addPoints(20);
+    alert('啟用成功，歡迎加入致知學堂。')}
+  else alert('邀請碼不正確，示範碼是 ZHIZHI');refresh()}
+renderSubjects();renderChapters();renderUnits();renderQ();renderFormulas();renderPast();renderExamHome();renderExamHistory();renderWriting();
+refresh();updatePageLabel();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
