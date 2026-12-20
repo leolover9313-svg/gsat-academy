@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="免費學測學習 APP：國文、英文、數學A／B、自然、社會課堂筆記、刷題、手寫演算、整卷模考、級分估算與國寫／英文作文練習。">
+<meta name="description" content="免費學測學習 APP：國文、英文、數學A／B、自然、社會課堂筆記、課文選讀、刷題、手寫演算、整卷模考、級分估算與國寫／英文作文練習。">
 <style>
 :root{--ink:#1b2a41;--ink2:#243650;--paper:#f6f2ea;--card:#fffdf8;--gold:#a98a5b;--gold2:#c9b083;--teal:#24565a;--muted:#68707d;--line:#e0d8c8;--soft:#efe9dc}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
@@ -175,6 +175,20 @@ input,textarea,select{border-radius:12px}
  .hero{padding:22px 18px 18px}
  .topmeta{font-size:12px}
 }
+/* 課文選讀 */
+.quick-row{grid-template-columns:repeat(5,1fr)}
+.reading-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.reading-body{font-size:17px;line-height:1.95;text-align:justify}
+.reading-body p{margin:0 0 14px}
+.reading-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.reading-body th,.reading-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.reading-body th{background:var(--soft)}
+.reading-guide{background:#fbf8f1;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;text-align:justify}
+.reading-guide h4{margin:0 0 8px;font-family:"Noto Serif TC",serif;letter-spacing:.08em}
+.reading-points{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.reading-points span{flex:1 1 30%;text-align:center;border:1px solid #cbbfa5;background:#fff;border-radius:999px;padding:8px 10px;font-weight:700;font-size:14px}
+.reading-progress{font-weight:800;color:var(--teal)}
+@media(max-width:760px){.quick-row{grid-template-columns:1fr 1fr}.quick-row button:last-child{grid-column:1/-1}.reading-body{font-size:16px}.reading-points span{flex-basis:44%}}
 </style></head><body><div class="wrap">
 <div class="topbar">
   <div class="brand"><b>致知學堂</b><span>學測備考</span></div>
@@ -210,6 +224,7 @@ input,textarea,select{border-radius:12px}
       <button class="today-card" onclick="go('wrong')"><span class="step">STEP 3・訂正</span><b>錯題本</b><span>答錯的題目自動收進來，重做一次才算真的會。</span><span class="go">去訂正 →</span></button>
     </div>
     <div class="quick-row">
+      <button onclick="go('readings')">課文選讀</button>
       <button onclick="openPad()">✎ 手寫演算紙</button>
       <button onclick="go('formulas')">公式・觀念圖鑑</button>
       <button onclick="go('exam')">整卷模考</button>
@@ -224,6 +239,12 @@ input,textarea,select{border-radius:12px}
   <p class="muted" id="notesDesc"></p>
   <div class="chips" id="chapters"></div><div id="lecture"></div>
   <div class="row"><button class="ghost" onclick="openPad('筆記演算：把剛讀的公式自己推導一次')">開手寫演算</button></div>
+</div></section>
+
+<section id="readings"><div class="card"><h2 id="readingsTitle">課文選讀</h2>
+  <p class="muted" id="readingsDesc"></p>
+  <p class="reading-progress" id="readingsProgress"></p>
+  <div class="chips" id="readingChips"></div><div id="readingBody"></div>
 </div></section>
 
 <section id="practice"><div class="card"><h2 id="practiceTitle">刷題教室・數學A</h2><p class="muted" id="practiceDesc"></p>
@@ -456,7 +477,7 @@ input,textarea,select{border-radius:12px}
   <div class="chips"><button class="on">靜態站可使用</button><button class="on">歷屆匯入架構</button>
   <button class="on">GitHub／Vercel 已上線</button><button>Firebase 待開</button><button>Gemini 待接</button></div></div></section>
 
-<footer>致知學堂・學測備考<br>國文、英文、數學A／B、自然、社會全科；題目與解析為原創練習，歷屆題逐年匯入並標明大考中心出處、解析自寫。</footer>
+<footer>致知學堂・學測備考<br>國文、英文、數學A／B、自然、社會全科；題目與解析為原創練習，課文選讀為公版經典或原創選文，歷屆題逐年匯入並標明大考中心出處、解析自寫。</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -475,7 +496,7 @@ let scienceField=store.get('scienceField','physics');if(!scienceFields[scienceFi
 let socialField=store.get('socialField','history');if(!socialFields[socialField])socialField='history';
 const groups=[
  ['home','今日','今天做什麼',[['home','今日任務']]],
- ['learn','學習','讀筆記查圖鑑',[['notes','課堂筆記'],['formulas','公式・觀念圖鑑']]],
+ ['learn','學習','讀筆記與課文',[['notes','課堂筆記'],['readings','課文選讀'],['formulas','公式・觀念圖鑑']]],
  ['practice','練習','刷題與訂正',[['practice','刷題教室'],['wrong','錯題本'],['write','手寫演算紙']]],
  ['exam','考試','小考整卷歷屆',[['mock','模擬小考'],['exam','整卷模考・級分'],['past','歷屆試題']]],
  ['writing','寫作','國寫與作文',[['writing','寫作工作區']]],
@@ -599,10 +620,16 @@ function renderSubjects(){
     $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、四冊與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }
   $('sbNow').textContent='目前：'+currentLabel();
+  $('readingsTitle').textContent=currentLabel()+'課文選讀';
+  $('readingsDesc').textContent=subject==='chinese'?'公版經典原文＋白話導讀與賞析，先讀原文再看導讀，讀完回答小問題。'
+    :subject==='english'?'原創英文選文＋中文大意、句型與單字解析，先自己讀一遍再對照導讀。'
+    :subject==='math'?'觀念閱讀長文：情境引入、概念講透、例題走讀，不只是公式表。共同篇兩分流共用，專屬篇只出現在目前分流。'
+    :subject==='science'?'原創科普選文：從生活現象切入原理，附數據判讀與易混淆對照。'
+    :'閱讀長文與案例判讀：先抓證據與立場，再看導讀對照。';
   $('homePracticeDesc').textContent=currentLabel()+'目前 '+trackQuestions().length+' 題原創練習，作答後立即看解析。';
 }
 function rerenderSubject(){unit='全部';qi=0;mockIdx=[];mockAns={};
-  renderSubjects();renderPastProgress();renderChapters();renderUnits();renderQ();renderFormulas();renderWrong();renderPast();renderExamHome();refresh()}
+  renderSubjects();renderPastProgress();renderChapters();renderReadings();renderUnits();renderQ();renderFormulas();renderWrong();renderPast();renderExamHome();refresh()}
 function setTrack(t){subject='math';mathTrack=t;store.set('subject',subject);store.set('mathTrack',t);rerenderSubject()}
 function setScienceField(f){subject='science';scienceField=f;store.set('subject',subject);store.set('scienceField',f);rerenderSubject()}
 function setSocialField(f){subject='social';socialField=f;store.set('subject',subject);store.set('socialField',f);rerenderSubject()}
@@ -991,6 +1018,31 @@ function renderChapters(){const L=currentLectures();
   showLecture(0)}
 function showLecture(i){const L=currentLectures();$('lecture').innerHTML='<h3 class="serif">'+L[i].t+'</h3>'+L[i].b;
   document.querySelectorAll('#chapters button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+let readingIdx=0,readDone=store.get('readDone',{});
+function currentReadings(){return subject==='science'?{physics:readingsPhysics,chemistry:readingsChemistry,biology:readingsBiology,earth:readingsEarth}[scienceField]
+  :subject==='social'?{history:readingsHistory,geography:readingsGeography,civics:readingsCivics}[socialField]
+  :subject==='chinese'?readingsChinese:subject==='english'?readingsEnglish
+  :readingsMathCommon.concat(mathTrack==='A'?readingsMathA:readingsMathB)}
+function readingKey(r){return currentLabel()+'|'+r.t}
+function renderReadings(){const R=currentReadings();if(readingIdx>=R.length)readingIdx=0;
+  const done=R.filter(r=>readDone[readingKey(r)]).length;
+  $('readingsProgress').textContent='本科共 '+R.length+' 篇・已讀完 '+done+' 篇（每篇讀完 +5 學習點數，只領一次）';
+  $('readingChips').innerHTML=R.map((r,i)=>`<button class="${i===readingIdx?'on':''}" onclick="showReading(${i})">${readDone[readingKey(r)]?'✓ ':''}${r.t}</button>`).join('');
+  showReading(readingIdx)}
+function showReading(i){const R=currentReadings();readingIdx=i;const r=R[i];if(!r)return;
+  document.querySelectorAll('#readingChips button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  $('readingBody').innerHTML='<h3 class="serif" style="font-size:24px;margin:14px 0 4px">'+r.t+'</h3>'
+    +'<div class="reading-meta"><span class="tag">'+r.tag+'</span><span class="muted">約 '+r.mins+' 分鐘</span><span class="muted">'+r.src+'</span></div>'
+    +'<div class="reading-body">'+r.body+'</div>'
+    +'<div class="reading-guide"><h4>導讀・解析</h4>'+r.guide+'</div>'
+    +'<h4 class="serif">學測考點</h4><div class="reading-points">'+r.points.map(x=>'<span>'+x+'</span>').join('')+'</div>'
+    +'<div class="notice"><b>讀後小問題：</b>'+r.quiz.q+'<details><summary>想好再看參考答案</summary><p>'+r.quiz.a+'</p></details></div>'
+    +'<div class="row"><button class="primary" onclick="markRead()">'+(readDone[readingKey(r)]?'已讀完 ✓':'標記讀完 +5 點')+'</button>'
+    +'<button class="ghost" onclick="openPad(\'課文筆記：'+r.t.replace(/'/g,'')+'\')">開手寫筆記</button>'
+    +(i<R.length-1?'<button class="ghost" onclick="showReading('+(i+1)+');window.scrollTo({top:0,behavior:\'smooth\'})">下一篇 →</button>':'')
+    +'</div>'}
+function markRead(){const r=currentReadings()[readingIdx];if(!r||readDone[readingKey(r)])return;
+  readDone[readingKey(r)]=1;store.set('readDone',readDone);addPoints(5);renderReadings()}
 
 const questions=[
 {u:'數與式',q:'下列何者是無理數？',o:['0.333…','√9','√2','-5/2'],a:2,e:'√2 不能寫成分數；0.333…=1/3、√9=3，都是有理數。'},
@@ -2128,6 +2180,368 @@ const expandSocialFormulas=[
 ["公共財判讀","非排他非敵對，易搭便車需政府提供","路燈大家都能用，沒人想單獨付錢","social:civics"]
 ];
 
+/* ---------- 課文選讀（2026-12-20）：各科選文＋導讀 ---------- */
+/* 課文選讀內容來源：readings-chinese-english.js（已整合） */
+// 致知學堂・國文與英文課文選讀
+// 國文：公版經典原文，白話與賞析自寫。英文：全部原創短文。
+const readingsChinese=[
+{
+t:'論語選讀：學而與為政',
+tag:'先秦儒家・語錄體',
+src:'春秋戰國・孔子弟子及再傳弟子編《論語》（公版）',
+mins:8,
+body:`<p>子曰：「學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？」</p><p>曾子曰：「吾日三省吾身：為人謀而不忠乎？與朋友交而不信乎？傳不習乎？」</p><p>子曰：「溫故而知新，可以為師矣。」</p><p>子曰：「學而不思則罔，思而不學則殆。」</p><p>子曰：「由，誨女知之乎！知之為知之，不知為不知，是知也。」</p><p>子曰：「三人行，必有我師焉。擇其善者而從之，其不善者而改之。」</p><p>子曰：「歲寒，然後知松柏之後凋也。」</p><p>（節錄自〈學而〉〈為政〉〈述而〉〈子罕〉等篇）</p>`,
+guide:`<p><strong>白話重點：</strong>孔子說，學了之後按時溫習，不也令人喜悅嗎？有朋友從遠方來，不也快樂嗎？別人不了解我，我卻不怨恨，不也是君子的修養嗎？曾子每天多次反省自己：替人謀劃是否盡心？與朋友交往是否誠信？老師傳授的學問是否溫習了？溫習舊知識而能領悟新體會，就可以當老師了。只讀書而不思考會迷惘，只空想而不讀書會危殆。知道就是知道，不知道就是不知道，這才是真正的智慧。三個人同行，其中必有值得我學習的人；選他的優點跟隨，看到缺點就反省改正。天氣嚴寒，才看得出松柏最後凋謝，象徵君子在困境中仍守節。</p><p><strong>賞析：</strong>《論語》是語錄體，句子短、節奏明快，常以反問與排比增強說服力。「不亦……乎」三連問層層遞進，從學習之樂、交友之樂寫到修養之境。「學」與「思」、「知」與「不知」、「善」與「不善」都用對照，把抽象道理說得清楚可記。松柏一則則以自然景物寄託人格理想，是後世「比德」寫法的源頭之一。讀《論語》不要只背名句，要看每句背後的生活場景：學習、交友、反省，本來就是同一件事的不同面向。</p>`,
+points:['語錄體與反問、排比修辭','學思並重、溫故知新的學習觀','君子修養：不慍、三省、擇善而從','松柏後凋的象徵與比德手法'],
+quiz:{q:'「學而不思則罔，思而不學則殆」說明學習時應如何兼顧兩者？',a:'參考答案：只吸收知識而不思考，容易迷惘、無法判斷；只憑空思考而不讀書學習，容易陷入危險與錯誤。孔子主張學與思並重，先廣泛學習，再獨立思考、消化成自己的理解。'}
+},
+{
+t:'孟子選讀：魚我所欲也',
+tag:'先秦儒家・論說文',
+src:'戰國・孟子《孟子・告子上》（公版）',
+mins:9,
+body:`<p>魚，我所欲也；熊掌，亦我所欲也。二者不可得兼，舍魚而取熊掌者也。生，亦我所欲也；義，亦我所欲也。二者不可得兼，舍生而取義者也。生亦我所欲，所欲有甚於生者，故不為苟得也；死亦我所惡，所惡有甚於死者，故患有所不辟也。</p><p>如使人之所欲莫甚於生，則凡可以得生者何不用也？使人之所惡莫甚於死者，則凡可以辟患者何不為也？由是則生而有不用也，由是則可以辟患而有不為也。是故所欲有甚於生者，所惡有甚於死者。</p><p>非獨賢者有是心也，人皆有之，賢者能勿喪耳。一簞食，一豆羹，得之則生，弗得則死。嘑爾而與之，行道之人弗受；蹴爾而與之，乞人不屑也。萬鍾則不辯禮義而受之，萬鍾於我何加焉？為宮室之美，妻妾之奉，所識窮乏者得我與？鄉為身死而不受，今為宮室之美為之；鄉為身死而不受，今為妻妾之奉為之；鄉為身死而不受，今為所識窮乏者得我而為之：是亦不可以已乎？此之謂失其本心。</p>`,
+guide:`<p><strong>白話重點：</strong>魚是我想要的，熊掌也是我想要的；兩者不能同時得到，就捨魚取熊掌。生命是我想要的，道義也是我想要的；兩者不能兼得，就捨生取義。人所想要的，有比生命更重要的，所以不苟且求生；人所厭惡的，有比死亡更可怕的，所以有些災禍也不逃避。這種心不只賢者有，人人都有，只是賢者能不喪失它。一碗飯、一碗湯，得了能活、不得會死，但若用輕蔑的態度給人，路人也不接受，乞丐也不屑。但面對豐厚俸祿，有些人卻不分辨是否合乎禮義就接受——從前寧死不受的食物，如今為華屋、妻妾、熟人的感激就接受，這就叫失去了本心。</p><p><strong>賞析：</strong>孟子先用魚與熊掌的生活比喻，再推到生與義的價值抉擇，是典型的類比論證：由小見大、由具體到抽象。接著用假設反問證明人心中確有高於生死的價值，再舉簞食豆羹與萬鍾對比，揭露人在小利面前守節、在大利面前失守的矛盾。全文排比整齊、氣勢磅礡，「鄉為……今為……」三度重複，像鼓點一樣敲醒讀者。</p>`,
+points:['類比論證：魚與熊掌推出生與義','捨生取義、本心與義利之辨','假設反問與排比的論說氣勢','簞食豆羹與萬鍾的對比'],
+quiz:{q:'孟子為何先談魚與熊掌，再談生與義？這種寫法有何作用？',a:'參考答案：先用日常取捨讓讀者承認「兩者不可得兼時要選更珍貴的」，再類推到生與義，使抽象的道德抉擇變得具體易懂，也讓結論更難反駁。這是類比論證，由淺入深、由生活經驗推向價值判斷。'}
+},
+{
+t:'荀子・勸學（節錄）',
+tag:'先秦儒家・論說文',
+src:'戰國・荀子《荀子・勸學》（公版，節錄精華段落）',
+mins:10,
+body:`<p>君子曰：學不可以已。青，取之於藍，而青於藍；冰，水為之，而寒於水。木直中繩，輮以為輪，其曲中規。雖有槁暴，不復挺者，輮使之然也。故木受繩則直，金就礪則利，君子博學而日參省乎己，則知明而行無過矣。</p><p>吾嘗終日而思矣，不如須臾之所學也；吾嘗跂而望矣，不如登高之博見也。登高而招，臂非加長也，而見者遠；順風而呼，聲非加疾也，而聞者彰。假輿馬者，非利足也，而致千里；假舟楫者，非能水也，而絕江河。君子生非異也，善假於物也。</p><p>積土成山，風雨興焉；積水成淵，蛟龍生焉；積善成德，而神明自得，聖心備焉。故不積跬步，無以至千里；不積小流，無以成江海。騏驥一躍，不能十步；駑馬十駕，功在不舍。鍥而舍之，朽木不折；鍥而不舍，金石可鏤。</p><p>（節錄）</p>`,
+guide:`<p><strong>白話重點：</strong>學習不能停止。靛青從藍草提煉，卻比藍草更青；冰由水凝成，卻比水更冷。木材經加工能彎成車輪，君子廣博學習又每天反省自己，就能智慧清明、行為無過。整天空想，不如片刻學習；踮腳遠望，不如登高看得廣。登高招手、順風呼喊、借車馬舟船，都不是自己變強，而是善於借助外物。君子天性與常人無異，差別在善假於物。積土成山、積水成淵、積善成德；不積小步到不了千里，不積小流成不了江海。駿馬一躍不到十步，劣馬走十天也能到達，關鍵在不放棄；刻一下就放棄，朽木也刻不斷；堅持不懈，金石也能雕刻。</p><p><strong>賞析：</strong>〈勸學〉是論說文典範，幾乎每個論點都配一組比喻：青藍冰水講超越本性，登高順風講借助外力，積土積水講累積，騏驥駑馬講堅持。比喻不只裝飾，而是論證本身——讀者先被生活經驗說服，再接受結論。句式多對偶排比，節奏鏗鏘，適合朗讀記憶。與孟子性善不同，荀子主張人性本惡、靠學習與禮義改造自己，青出於藍正是這種「化性起偽」思想的形象說明。</p>`,
+points:['比喻論證：青藍、登高、積土成山','善假於物與學不可以已','累積與堅持：不積跬步、鍥而不舍','荀子化性起偽與孟子性善的對照'],
+quiz:{q:'「君子生非異也，善假於物也」與前文登高、順風、假輿馬的例子有何關係？',a:'參考答案：登高招手、順風而呼、借車馬舟船，都是自身條件未變、卻因借助外在條件而達到更遠效果的例子。荀子由此歸納：君子的天性與常人無異，成就來自善於利用學習、工具與環境等外物。'}
+},
+{
+t:'陶淵明・桃花源記',
+tag:'魏晉・記敘文',
+src:'東晉・陶淵明〈桃花源記〉（公版）',
+mins:9,
+body:`<p>晉太元中，武陵人捕魚為業。緣溪行，忘路之遠近。忽逢桃花林，夾岸數百步，中無雜樹，芳草鮮美，落英繽紛。漁人甚異之，復前行，欲窮其林。</p><p>林盡水源，便得一山，山有小口，彷彿若有光。便捨船，從口入。初極狹，纔通人。復行數十步，豁然開朗。土地平曠，屋舍儼然，有良田、美池、桑竹之屬。阡陌交通，雞犬相聞。其中往來種作，男女衣著，悉如外人。黃髮垂髫，並怡然自樂。</p><p>見漁人，乃大驚，問所從來。具答之。便要還家，設酒殺雞作食。村中聞有此人，咸來問訊。自云先世避秦時亂，率妻子邑人來此絕境，不復出焉，遂與外人隔絕。問今是何世，乃不知有漢，無論魏晉。此人一一為具言所聞，皆嘆惋。餘人各復延至其家，皆出酒食。停數日，辭去。此中人語云：「不足為外人道也。」</p><p>既出，得其船，便扶向路，處處誌之。及郡下，詣太守，說如此。太守即遣人隨其往，尋向所誌，遂迷，不復得路。南陽劉子驥，高尚士也，聞之，欣然規往。未果，尋病終。後遂無問津者。</p>`,
+guide:`<p><strong>白話重點：</strong>晉太元年間，武陵漁人沿溪捕魚，忘記路程遠近，忽然遇見桃花林，兩岸數百步只有桃樹，芳草鮮美、落花繽紛。林盡頭是水源與一座山，山有小口透著光。漁人捨船進入，起初極狹窄僅容一人，走了數十步，忽然開朗：土地平坦寬廣，房屋整齊，有良田、美池、桑竹，田間小路交錯，雞犬聲相聞，男女衣著和外面一樣，老人小孩都安適快樂。村民驚訝地招待他，自述祖先避秦亂來到這絕境，與外界隔絕，竟不知有漢朝，更不用說魏晉。漁人離開時沿路做記號，報告太守後派人尋找，卻迷路再也找不到。南陽劉子驥想前往，未能成行便病逝，此後再無人探訪。</p><p><strong>賞析：</strong>全文以漁人行蹤為線索，寫法由實入虛、由窄入寬：「初極狹」到「豁然開朗」的空間轉折，是最著名的懸念設計。桃花源沒有帝王、戰爭與賦稅，只有良田美池與怡然自樂，寄託陶淵明對亂世的批判與對淳樸社會的嚮往。結尾「不復得路」「無問津者」讓理想世界可望不可即，更添惆悵——桃花源或許不在地圖上，而在人心能否放下機心。</p>`,
+points:['敘事線索：漁人行蹤與空間轉折','豁然開朗、黃髮垂髫等成語典故','桃花源的社會理想與避世思想','虛實結合與結尾的惆悵餘韻'],
+quiz:{q:'桃花源人「不知有漢，無論魏晉」有何深意？',a:'參考答案：表面寫他們與世隔絕已久，深層則凸顯桃花源不受朝代更替、戰亂與政權干擾的安寧。外面的世界歷經漢、魏、晉的動盪，源中卻保持淳樸自足，形成強烈對照，也寄託作者對理想社會的嚮往。'}
+},
+{
+t:'范仲淹・岳陽樓記（節錄）',
+tag:'北宋・記敘抒情',
+src:'北宋・范仲淹〈岳陽樓記〉（公版，節錄精華段落）',
+mins:10,
+body:`<p>慶曆四年春，滕子京謫守巴陵郡。越明年，政通人和，百廢具興。乃重修岳陽樓，增其舊制，刻唐賢今人詩賦於其上。屬予作文以記之。</p><p>予觀夫巴陵勝狀，在洞庭一湖。銜遠山，吞長江，浩浩湯湯，橫無際涯；朝暉夕陰，氣象萬千。此則岳陽樓之大觀也，前人之述備矣。然則北通巫峽，南極瀟湘，遷客騷人，多會於此，覽物之情，得無異乎？</p><p>若夫霪雨霏霏，連月不開，陰風怒號，濁浪排空；日星隱曜，山岳潛形；商旅不行，檣傾楫摧；薄暮冥冥，虎嘯猿啼。登斯樓也，則有去國懷鄉，憂讒畏譏，滿目蕭然，感極而悲者矣。</p><p>至若春和景明，波瀾不驚，上下天光，一碧萬頃；沙鷗翔集，錦鱗游泳；岸芷汀蘭，鬱鬱青青。而或長煙一空，皓月千里，浮光躍金，靜影沉璧，漁歌互答，此樂何極！登斯樓也，則有心曠神怡，寵辱偕忘，把酒臨風，其喜洋洋者矣。</p><p>嗟夫！予嘗求古仁人之心，或異二者之為，何哉？不以物喜，不以己悲。居廟堂之高則憂其民；處江湖之遠則憂其君。是進亦憂，退亦憂。然則何時而樂耶？其必曰「先天下之憂而憂，後天下之樂而樂」乎！噫！微斯人，吾誰與歸？</p><p>（節錄）</p>`,
+guide:`<p><strong>白話重點：</strong>滕子京被貶到巴陵，次年政事順暢、人心和樂，於是重修岳陽樓，請范仲淹寫記。洞庭湖銜接遠山、吞納長江，浩瀚無邊，朝暮陰晴氣象萬千。遷客騷人多聚於此，面對景物心情各異：陰雨連月、陰風怒號時，登樓者去國懷鄉、憂讒畏譏，滿目蕭然而悲；春光明媚、波瀾不驚時，則心曠神怡、寵辱皆忘，把酒臨風而喜。但古仁人的心不同：不因外物而喜、不因自己遭遇而悲。在朝廷高位憂慮百姓，退處江湖憂慮君王，進退都憂。那何時才樂呢？必定是「先天下之憂而憂，後天下之樂而樂」。沒有這樣的人，我又能歸向誰呢？</p><p><strong>賞析：</strong>文章先敘事、再寫景、後議論，結構嚴謹。寫景分悲喜兩段，句式對仗工整：霪雨對春和、濁浪對碧波，一暗一明，把遷客騷人隨境遇起伏的心情寫透。最後以「不以物喜，不以己悲」超越悲喜，提出憂樂天下的人生境界。范仲淹本人並未親臨岳陽樓，憑想像寫景卻如身歷其境，更見功力；這篇文章其實是寫給被貶的滕子京、也寫給所有失意者的勉勵。</p>`,
+points:['先敘事後寫景再議論的結構','悲喜兩景的對比與對仗句式','不以物喜，不以己悲的修養','先憂後樂的儒家士人精神'],
+quiz:{q:'范仲淹寫陰雨之悲與春和之喜，最後卻說古仁人「或異二者之為」，用意何在？',a:'參考答案：悲喜兩段寫一般遷客騷人隨外境與個人遭遇起伏的心情；古仁人則不以物喜、不以己悲，進退都憂國憂民。作者藉對比層層推進，從個人情緒提升到先憂後樂的天下境界，也勉勵被貶的滕子京。'}
+},
+{
+t:'蘇軾・赤壁賦（節錄）',
+tag:'北宋・辭賦',
+src:'北宋・蘇軾〈赤壁賦〉（公版，節錄精華段落）',
+mins:10,
+body:`<p>壬戌之秋，七月既望，蘇子與客泛舟遊於赤壁之下。清風徐來，水波不興。舉酒屬客，誦明月之詩，歌窈窕之章。少焉，月出於東山之上，徘徊於斗牛之間。白露橫江，水光接天。縱一葦之所如，凌萬頃之茫然。浩浩乎如馮虛御風，而不知其所止；飄飄乎如遺世獨立，羽化而登仙。</p><p>於是飲酒樂甚，扣舷而歌之。歌曰：「桂櫂兮蘭槳，擊空明兮泝流光。渺渺兮予懷，望美人兮天一方。」客有吹洞簫者，倚歌而和之。其聲嗚嗚然，如怨如慕，如泣如訴，餘音嫋嫋，不絕如縷。舞幽壑之潛蛟，泣孤舟之嫠婦。</p><p>蘇子愀然，正襟危坐而問客曰：「何為其然也？」客曰：「月明星稀，烏鵲南飛，此非曹孟德之詩乎？西望夏口，東望武昌，山川相繆，鬱乎蒼蒼，此非孟德之困於周郎者乎？方其破荊州，下江陵，順流而東也，舳艫千里，旌旗蔽空，酾酒臨江，橫槊賦詩，固一世之雄也，而今安在哉？況吾與子漁樵於江渚之上，侶魚蝦而友麋鹿，駕一葉之扁舟，舉匏樽以相屬。寄蜉蝣於天地，渺滄海之一粟。哀吾生之須臾，羨長江之無窮。挾飛仙以遨遊，抱明月而長終。知不可乎驟得，託遺響於悲風。」</p><p>蘇子曰：「客亦知夫水與月乎？逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。蓋將自其變者而觀之，則天地曾不能以一瞬；自其不變者而觀之，則物與我皆無盡也，而又何羨乎！且夫天地之間，物各有主，苟非吾之所有，雖一毫而莫取。惟江上之清風，與山間之明月，耳得之而為聲，目遇之而成色，取之無禁，用之不竭。是造物者之無盡藏也，而吾與子之所共適。」</p><p>客喜而笑，洗盞更酌。肴核既盡，杯盤狼藉。相與枕藉乎舟中，不知東方之既白。</p><p>（節錄）</p>`,
+guide:`<p><strong>白話重點：</strong>壬戌年秋天，蘇軾與客人泛舟赤壁之下，清風徐來、水波不興，明月升起，白露橫江、水光接天，小船如一片葦葉飄在萬頃江面，彷彿乘風登仙。飲酒正樂，客人吹洞簫，簫聲嗚咽如怨如慕、如泣如訴。客人感嘆：當年曹操橫槊賦詩、一世之雄，如今又在哪裡？何況我們像蜉蝣寄身天地、如滄海一粟，生命短暫而長江無窮。蘇軾回答：你知道水與月嗎？江水流逝卻未曾真正離去，月亮盈虧卻終究沒有增減。從變的方面看，天地一瞬都不能停留；從不變的方面看，萬物與我都無窮無盡，又何必羨慕？天地間萬物各有歸屬，不是我的，一毫也不能取；只有江上清風、山間明月，耳朵聽到成聲音、眼睛看到成顏色，取用不盡，是造物者的無盡寶藏，你我可以共享。客人轉悲為喜，洗杯再酌，直到東方發白。</p><p><strong>賞析：</strong>全文以主客問答推進，由樂而悲、由悲而悟，是蘇軾被貶黃州後自我排解的心路歷程。客代表世人對功名與永恆的執著，蘇子則以「變與不變」的哲思化解：不否認人生短暫，而是換一個角度看待。清風明月人人可享，把「擁有」重新定義為「欣賞」，豁達中帶有莊子與佛家思想的影子。寫景句子駢散交錯，聲韻優美，是辭賦與散文結合的典範。</p>`,
+points:['主客問答與樂、悲、悟的情感轉折','變與不變的哲理思辨','清風明月、無盡藏的豁達人生觀','駢散交錯的賦體語言與寫景'],
+quiz:{q:'蘇軾如何用「水與月」回應客人「哀吾生之須臾，羨長江之無窮」的感嘆？',a:'參考答案：蘇軾指出江水流逝卻未曾往、月亮盈虧卻無消長；從變的角度看天地瞬息萬變，從不變的角度看物與我皆無盡。因此不必羨慕長江的無窮，而應珍惜清風明月等可共享的自然之美，轉悲為達。'}
+}
+];
+const readingsEnglish=[
+{
+t:'The Seat by the Window',
+tag:'校園生活・記敘文',
+src:'原創英文選文',
+mins:6,
+body:`<p>Every morning, Mei arrived at the school library ten minutes before the first bell. She did not come to finish homework, although she often did. She came for the seat by the window on the second floor, where the light fell softly on the wooden desk and the whole campus slowly woke up below.</p><p>From that seat, she could see the flag rise, hear the basketball team finish practice, and watch her classmates hurry across the courtyard with breakfast in their hands. The seat was never reserved for her, yet somehow it was always empty when she arrived. Once, a younger student asked why she liked it so much. Mei smiled and said, “It reminds me that a day can begin quietly.”</p><p>During exam week, however, the library filled up before she arrived. Her seat was taken by a boy who was sleeping on his textbook. Mei felt a small, silly disappointment. Then she sat at a table in the middle of the room, next to two girls who were reviewing history together. They invited her to join them, and for the first time, studying felt less lonely.</p><p>After the exams, the window seat was empty again. Mei sat down, opened her notebook, and wrote a short note on the last page: “A favorite place is a gift, but so are the people you meet when it is gone.”</p>`,
+guide:`<p><strong>中文大意：</strong>小梅每天提早到圖書館，為的是二樓靠窗的座位，那裡光線柔和、能看見校園醒來。考試週座位被占，她改坐中間桌子，反而結識一起複習的同學，不再覺得孤單。考後她寫下：喜歡的地方是禮物，座位不在時遇見的人也是禮物。</p><p><strong>關鍵句型：</strong>1) She did not come to finish homework, although she often did.（although 引導讓步）2) The seat was never reserved for her, yet somehow it was always empty.（yet 表轉折）3) A favorite place is a gift, but so are the people you meet...（so + 助動詞 + 主詞，表「也如此」）</p><p><strong>重點單字：</strong>courtyard（n. 庭院）、reserved（adj. 預留的）、disappointment（n. 失望）、invite（v. 邀請）、lonely（adj. 孤單的）、favorite（adj. 最喜歡的）、quietly（adv. 安靜地）</p>`,
+points:['記敘文主旨與結尾寓意','although / yet 的轉折關係','so are... 倒裝句型','人物情感變化：依賴到開放'],
+quiz:{q:'Why did Mei feel less lonely during exam week?',a:'Answer: Because her usual seat was taken, she sat with two girls who invited her to review history together. 中文說明：座位被占後她與同學一起複習，感受到陪伴，所以不再孤單。'}
+},
+{
+t:'An App That Waters the Plants',
+tag:'科技・說明文',
+src:'原創英文選文',
+mins:6,
+body:`<p>When Kevin joined the science club, he expected to build a robot. Instead, his teacher gave the team a simpler challenge: keep the classroom plants alive during the long summer vacation. No one would be at school to water them, and the plants had died every year before.</p><p>The team placed a small sensor in the soil of each pot. The sensor measured how dry the soil was and sent the information to a simple app on a tablet. When the soil became too dry, the app opened a small valve, and water flowed slowly from a bottle into the pot. If the soil was wet enough, nothing happened.</p><p>At first, the system made mistakes. One sensor was placed too close to the edge, so it always reported dry soil. Another bottle leaked and flooded the desk. The students did not give up. They tested the sensors again, moved them to the center of each pot, and added a warning message when a bottle was almost empty.</p><p>When school reopened in September, most of the plants were still green. Kevin realized that technology did not need to be complicated to be useful. A good invention, he wrote in his report, is one that solves a real problem and can be fixed when it fails.</p>`,
+guide:`<p><strong>中文大意：</strong>Kevin 的科學社團要解決暑假沒人澆水的問題。他們在花盆土壤放感測器，太乾時 app 開啟閥門澆水。系統起初出錯、漏水，他們反覆測試修正。開學時植物大多還綠著，他體會到科技不必複雜，能解決真問題、壞了能修才是好發明。</p><p><strong>關鍵句型：</strong>1) No one would be at school to water them.（不定詞表目的）2) When the soil became too dry, the app opened a small valve.（when 時間子句）3) A good invention is one that solves a real problem...（關係子句修飾 one）</p><p><strong>重點單字：</strong>challenge（n. 挑戰）、sensor（n. 感測器）、soil（n. 土壤）、valve（n. 閥門）、leak（v. 漏水）、flood（v. 淹沒）、warning（n. 警告）、invention（n. 發明）</p>`,
+points:['說明文的問題—解決結構','when 時間子句與因果關係','關係子句 that 的用法','科技主題字彙：sensor, valve, app'],
+quiz:{q:'What problem did the team try to solve, and how did their system work?',a:'Answer: They tried to keep classroom plants alive during summer vacation. Sensors measured soil dryness, and an app opened a valve to water the plants when the soil was too dry. 中文說明：問題是暑假無人澆水；感測器測土壤乾濕，太乾時 app 開閥澆水。'}
+},
+{
+t:'Saturday by the River',
+tag:'環境・記敘文',
+src:'原創英文選文',
+mins:6,
+body:`<p>On the first Saturday of every month, a group of neighbors meets by the river at seven in the morning. They bring gloves, bags, and thermos bottles of tea. Their job is simple: pick up the trash that visitors have left along the riverbank.</p><p>At first, only five people came. Some neighbors laughed and said the river would be dirty again in a week. They were partly right. Bottles, plastic bags, and food boxes kept appearing, especially after holidays. But something else also began to appear: signs made by children that said, “Please take your trash home,” and benches where older people could rest in the shade.</p><p>Last spring, a biology teacher joined the group with her students. While cleaning, they recorded the birds and fish they saw. To their surprise, they found more kinds of birds than the year before. The teacher explained that cleaner banks give animals safer places to live and feed.</p><p>The river is not perfect now, and the group knows it. Still, every month they return. As one neighbor often says, “We cannot clean the whole world, but we can take care of the part we walk past every day.”</p>`,
+guide:`<p><strong>中文大意：</strong>每月第一個週六，鄰居們清晨到河邊撿垃圾。起初只有五人，有人笑說很快又會髒；垃圾確實不斷出現，但孩子做的告示牌與長椅也出現了。生物老師帶學生邊清理邊記錄，發現鳥類種類變多。河還不完美，但他們每月回來，照顧每天走過的那一段。</p><p><strong>關鍵句型：</strong>1) Their job is simple: pick up the trash that visitors have left...（that 關係子句）2) While cleaning, they recorded the birds...（while + V-ing 簡化子句）3) We cannot clean the whole world, but we can take care of the part...（對比結構）</p><p><strong>重點單字：</strong>neighbor（n. 鄰居）、riverbank（n. 河岸）、trash（n. 垃圾）、shade（n. 樹蔭）、record（v. 記錄）、surprise（n. 驚訝）、feed（v. 覓食）、perfect（adj. 完美的）</p>`,
+points:['環境主題與行動描寫','while 簡化子句','細節推論：鳥類變多的原因','結尾引言點出主旨'],
+quiz:{q:'What change did the biology teacher and her students notice?',a:'Answer: They found more kinds of birds than the year before, because cleaner banks give animals safer places to live and feed. 中文說明：他們發現鳥類種類比前一年多，因為乾淨河岸提供更安全的棲息與覓食環境。'}
+},
+{
+t:'The Repair Shop on the Corner',
+tag:'人物故事・記敘文',
+src:'原創英文選文',
+mins:7,
+body:`<p>At the corner of our street stands a small repair shop with a blue sign. Inside, Mr. Lin can fix almost anything: umbrellas, lamps, bicycles, and even old radios that nobody else wants to touch. He is seventy-two years old, and his hands move slowly, but they rarely make mistakes.</p><p>When I was twelve, I broke my grandfather’s clock and was afraid to tell my parents. I carried it to Mr. Lin, holding back tears. He did not ask how it happened. He opened the clock, cleaned each tiny part, and said, “Things break. People learn.” Two days later, the clock was ticking again.</p><p>These days, fewer people repair things. It is often cheaper and faster to buy something new. Mr. Lin understands this, but he still keeps his shop open six days a week. Students bring him broken zippers before school trips. Neighbors bring him fans at the start of summer. Sometimes he charges very little, and sometimes he accepts a bag of oranges instead of money.</p><p>Last month, I asked him why he did not retire. He looked at the shelves full of waiting objects and smiled. “Every thing here belongs to someone’s story,” he said. “I just help the story continue.”</p>`,
+guide:`<p><strong>中文大意：</strong>街角修理店的林先生七十二歲，幾乎什麼都能修。作者十二歲弄壞祖父的鐘，他不追問、只說「東西會壞，人會學習」，把鐘修好。如今人們多買新的而非修理，他仍每週開店六天，收費低廉、有時收一袋橘子。他不退休的原因是：每件物品都屬於某人的故事，他只是幫故事延續。</p><p><strong>關鍵句型：</strong>1) He is seventy-two years old, and his hands move slowly, but they rarely make mistakes.（對比連接）2) It is often cheaper and faster to buy something new.（It is + adj. + to V）3) Every thing here belongs to someone’s story.（belong to 表屬於）</p><p><strong>重點單字：</strong>repair（v./n. 修理）、rarely（adv. 很少）、tiny（adj. 微小的）、zipper（n. 拉鍊）、charge（v. 收費）、retire（v. 退休）、shelf（n. 架子）、belong（v. 屬於）</p>`,
+points:['人物描寫與對話刻畫','It is + adj. + to V 句型','今昔對比：修理與購買','結尾引言揭示主題'],
+quiz:{q:'Why does Mr. Lin keep his shop open instead of retiring?',a:'Answer: He believes every object in his shop belongs to someone’s story, and he wants to help those stories continue. 中文說明：他認為每件物品都連著某人的故事，他想幫故事延續下去，所以不退休。'}
+},
+{
+t:'Why Do We Forget Our Dreams?',
+tag:'科普・說明文',
+src:'原創英文選文',
+mins:6,
+body:`<p>Have you ever woken up with a strange dream in your mind, only to forget it a few minutes later? You are not alone. Scientists say that most people dream several times each night, but they remember only a small part of those dreams.</p><p>One reason is the way the brain works during sleep. When we dream, some parts of the brain are very active, especially those connected with feelings and pictures. However, the part that helps us form clear memories is much less active. As a result, a dream may feel real and exciting while it is happening, but it is not stored well.</p><p>Timing also matters. If we wake up in the middle of a dream, we are more likely to remember it. If we sleep through the dream and wake up later, the memory often fades. Writing a dream down right after waking can help, because the act of writing moves it into a stronger kind of memory.</p><p>Dreams may seem useless when they disappear, but researchers believe they help the brain deal with emotions and practice responses to difficult situations. So the next time a dream slips away, do not worry. Your brain may have already done its work.</p>`,
+guide:`<p><strong>中文大意：</strong>多數人每晚做多次夢，卻只記得一小部分。原因之一是做夢時與情感、畫面有關的腦區活躍，但形成清晰記憶的腦區較不活躍，所以夢不易被儲存。醒來的時機也有影響：夢中醒來較記得，睡過頭則遺忘；醒後立刻寫下有助記憶。研究者認為夢能幫助大腦處理情緒、練習應對困難。</p><p><strong>關鍵句型：</strong>1) Have you ever woken up with a strange dream...?（現在完成式 ever 經驗）2) As a result, a dream may feel real...（as a result 表結果）3) If we wake up in the middle of a dream, we are more likely to remember it.（if 條件句 + be likely to）</p><p><strong>重點單字：</strong>scientist（n. 科學家）、active（adj. 活躍的）、connected（adj. 有關聯的）、memory（n. 記憶）、timing（n. 時機）、fade（v. 消退）、emotion（n. 情緒）、researcher（n. 研究者）</p>`,
+points:['科普說明文的因果結構','現在完成式與經驗問句','be likely to 的用法','as a result 連接詞'],
+quiz:{q:'According to the passage, why are dreams often not stored well in memory?',a:'Answer: During dreaming, the parts of the brain connected with feelings and pictures are active, but the part that forms clear memories is much less active. 中文說明：做夢時情感與畫面腦區活躍，但形成清晰記憶的腦區較不活躍，所以夢不易儲存。'}
+},
+{
+t:'Should School Start Later?',
+tag:'議論文',
+src:'原創英文選文',
+mins:7,
+body:`<p>Many high school students wake up before six in the morning, eat breakfast in a hurry, and arrive at school still half asleep. Some people argue that school should start later. Others worry that a later start would create new problems. Which side is more convincing?</p><p>Supporters of a later start point to sleep research. Teenagers naturally fall asleep later at night and need about eight to ten hours of sleep. When school starts too early, students lose sleep, find it harder to concentrate, and may even have more accidents on the way to school. A later start could improve both health and learning.</p><p>Opponents, however, raise practical concerns. If school ends later, sports practice, part-time jobs, and family dinners may all be pushed back. Buses would need new schedules, and parents who go to work early might have to leave younger children alone at home. Changing one schedule, they say, affects the whole community.</p><p>In my opinion, schools should try a modest change first, such as starting thirty minutes later for one semester. They can collect data on sleep, grades, and traffic, and then decide with evidence instead of guesses. A small test may not solve everything, but it is better than arguing without facts.</p>`,
+guide:`<p><strong>中文大意：</strong>許多高中生清晨六點前起床、匆忙吃早餐、半睡半醒到校。支持延後上學者引用睡眠研究：青少年自然晚睡、需八到十小時睡眠，太早上學會睡眠不足、難專注。反對者擔心放學變晚影響運動、打工、家庭晚餐、校車與家長安排。作者建議先試行延後三十分鐘一學期，蒐集睡眠、成績與交通資料，用證據決定。</p><p><strong>關鍵句型：</strong>1) Some people argue that school should start later.（argue that 主張）2) When school starts too early, students find it harder to concentrate.（find it + adj. + to V）3) They can collect data... and then decide with evidence instead of guesses.（instead of 表代替）</p><p><strong>重點單字：</strong>argue（v. 主張）、convincing（adj. 有說服力的）、supporter（n. 支持者）、concentrate（v. 專注）、opponent（n. 反對者）、practical（adj. 實際的）、schedule（n. 行程表）、evidence（n. 證據）</p>`,
+points:['議論文正反論點結構','argue that / point to 論說用語','find it + adj. + to V','作者立場與折衷方案'],
+quiz:{q:'What solution does the writer suggest at the end?',a:'Answer: Schools should try starting thirty minutes later for one semester, collect data on sleep, grades, and traffic, and decide with evidence. 中文說明：作者建議先試行延後三十分鐘一學期，蒐集資料後用證據決定。'}
+}
+];
+
+/* 課文選讀內容來源：readings-math.js（已整合） */
+// 致知學堂・數學課文選讀（108課綱學測數學）
+// 原創觀念選文：共同冊 4 篇、數A專屬 3 篇、數B專屬 3 篇。共同篇兩邊共用，A/B 專屬不可混入對方。
+
+const readingsMathCommon=[
+{t:'函數是什麼：從自動販賣機到對應關係',tag:'函數',src:'原創觀念選文',mins:8,body:`<p>想像一台自動販賣機：你按下某個按鈕，它掉出一罐飲料。同一顆按鈕，每次都應該掉出同一種飲料；如果今天按 A1 掉出烏龍茶、明天按 A1 掉出可樂，這台機器就壞了。數學裡的「函數」就是這種可靠的對應：每一個輸入，恰好對應到一個輸出。輸入的集合叫定義域，實際被對應到的輸出集合叫值域，規則本身則像機器內部的機構——可以是一條公式，也可以是一張表格、一個圖形，甚至一句話的描述。</p><p>為什麼數學家這麼在意「恰好一個」？因為我們想用函數來預測。知道今天的氣溫、知道手機用了多少流量、知道物體落下的時間，我們希望能算出下一個量。如果同一個輸入可能給出兩個不同答案，預測就失去意義。反過來，不同輸入給出同一個輸出完全沒問題：販賣機上兩顆按鈕都賣礦泉水，只是不同品牌，這台機器仍然正常。這正是初學者最常弄反的地方——函數禁止的是一對多，不禁止多對一。</p><p>把對應畫在座標平面上，就得到函數圖形。判斷一張圖是不是函數圖形，有個簡單的檢查法，叫鉛直線檢驗：任畫一條鉛直線 x＝a，如果它和圖形交於兩點以上，代表輸入 a 對應到兩個以上的輸出，那就不是函數圖形。圓 x²＋y²＝25 就是典型例子：x＝3 時 y 可以是 4 也可以是 −4，所以圓不是函數圖形；但把圓拆成上半圓和下半圓，各自就都是函數了。</p><div class="formula">函數三要素：定義域、對應規則、值域；每個輸入恰有一個輸出</div><p>函數還可以「串接」。先把 x 送進 g 得到 g(x)，再把結果送進 f，合起來寫成 f(g(x))，稱為合成函數，順序不能隨便交換，就像先穿襪子再穿鞋和先穿鞋再穿襪子結果不同。另一個重要觀念是反函數：如果原函數把 a 送到 b，反函數就把 b 送回 a，像把販賣機的過程倒帶。但倒帶要成功，原函數必須是一對一的，否則兩個輸入擠到同一個輸出，倒回去就不知道該回哪一個。圖形上，函數與其反函數對稱於直線 y＝x。</p><p>生活中的計費方式幾乎都是函數：計程車費隨里程增加、電費隨用電度數分段計算、郵資隨重量跳級。分段函數提醒我們，規則可以依輸入所在的範圍而改變，讀題時先確認輸入落在哪一段，再套那一段的公式。常見誤解是把「有公式」當成函數的必要條件，或以為 f(x) 是 f 乘以 x——f(x) 讀作「f 在 x 處的值」，括號裡是輸入，不是乘法。把函數看成一台輸入—輸出的機器，許多題目就從背公式變成檢查機器怎麼運作。</p>`,guide:`<p>例題走讀：某電信方案月租費函數為 f(x)＝30x＋50，其中 x 是當月使用的流量（GB），f(x) 是月費（元）。第一步，確認輸入與輸出：x＝5 表示用 5GB，代入得 f(5)＝30×5＋50＝200，所以月費 200 元。第二步，反過來問：月費 350 元時用了多少流量？解 30x＋50＝350，得 30x＝300，x＝10，即 10GB，這其實就是在求反函數的值。第三步，檢查定義域：流量不能是負數，所以 x≥0，這個限制在題目沒明說時也要自己意識到。走讀時請自己回答：如果方案改成「前 2GB 免費，之後每 GB 30 元，月租 50 元」，f(1) 和 f(5) 分別是多少？（f(1)＝50；f(5)＝50＋30×3＝140。）</p>`,points:['函數定義：一對多不行，多對一可以；鉛直線檢驗判圖形','定義域限制：分母不為零、根號內非負、實際情境的合理範圍','合成函數順序不可交換；反函數存在需一對一，圖形對稱於 y＝x','分段函數先判輸入落在哪一段，再代公式'],quiz:{q:'設 f(x)＝3x−2，g(x)＝x²，求 (f∘g)(2) 與 (g∘f)(2)，並說明兩者為何不同。',a:'(f∘g)(2)＝f(g(2))＝f(4)＝3×4−2＝10；(g∘f)(2)＝g(f(2))＝g(4)＝4²＝16。兩者不同是因為合成順序不同：前者先平方再乘 3 減 2，後者先乘 3 減 2 再平方，合成函數一般不滿足交換律。'}},
+{t:'指數與對數的故事：放大與縮小的尺',tag:'指數與對數',src:'原創觀念選文',mins:9,body:`<p>十七世紀初，天文學家要計算龐大的乘法，手工算到眼睛發花。蘇格蘭數學家納皮爾發明了對數，把乘法變成加法：只要查表把兩個數換成對數、相加、再查回去，就完成一次大數乘法。這個發明被稱為讓天文學家的壽命延長了一倍。對數從誕生起就是一把「縮小的尺」：它把跨越好幾個數量級的數字，壓縮到人腦容易處理的範圍裡。</p><p>要理解對數，先看指數。2¹＝2、2²＝4、2³＝8，每多乘一次 2 就翻一倍，這種「每一步乘上固定倍數」的成長叫指數成長。細菌分裂、複利、病毒傳播都近似這種模式：起初看起來很慢，後來快得驚人，因為成長的速度正比於目前的數量本身。指數律告訴我們，同底數相乘時指數相加：2³×2⁴＝2⁷，這是因為左邊總共乘了七個 2，規則不是背出來的，是數出來的。</p><div class="formula">指數律：aᵐ×aⁿ＝aᵐ⁺ⁿ；(aᵐ)ⁿ＝aᵐⁿ；a⁰＝1（a≠0）；a⁻ⁿ＝1/aⁿ</div><p>對數是指數的反過來問：2 的幾次方等於 32？答案是 5，寫成 log₂32＝5。所以 logₐb＝c 和 aᶜ＝b 是同一句話的兩種寫法，底數 a 必須大於 0 且不等於 1，真數 b 必須大於 0——因為正數的任何次方都是正數，不可能等於 0 或負數。對數律正是指數律的鏡像：乘法變加法 log(xy)＝log x＋log y，除法變減法，次方變乘法 log(xⁿ)＝n log x。納皮爾當年用的，正是第一條。</p><p>這把縮小的尺今天無所不在。地震規模每增加 1，釋放的能量約增為 32 倍；聲音的分貝每增加 10，強度變為 10 倍；pH 值每減少 1，酸性變為 10 倍。這些量本來跨越極大範圍，用對數刻度才能放在同一把尺上比較。讀到「規模 7 的地震比規模 6 強多少」時，要記得答案不是多一點點，而是能量差了三十幾倍。</p><p>常見誤解有三個。第一，以為 log(x＋y)＝log x＋log y，這是錯的，對數只拆乘法不拆加法。第二，解對數方程式時忘記檢查真數大於 0，算出讓真數變負的假根還不自知。第三，把指數成長想成線性成長：每天翻倍的東西，第 10 天和第 11 天的差距，等於前 10 天的總和還多。學測愛考的，正是這種「先換成指數或對數形式、再用律化簡」的轉換能力。</p>`,guide:`<p>例題走讀：培養皿中有 100 個細菌，每小時數量變為原來的 2 倍，幾小時後達到 6400 個？第一步，寫出模型：t 小時後數量為 100×2ᵗ。第二步，列方程式 100×2ᵗ＝6400，兩邊除以 100 得 2ᵗ＝64。第三步，把 64 認出來是 2⁶，所以 t＝6 小時。若數字不那麼整齊，例如達到 10000 個，則 2ᵗ＝100，取對數 t＝log₂100，用換底公式 log₁₀100÷log₁₀2≈2÷0.301≈6.64 小時。請自己檢查：2⁶＝64、2⁷＝128，100 介於兩者之間，所以 t 介於 6 與 7 之間，6.64 合理——養成這種夾擠檢查的習慣，可以抓出多數計算錯誤。</p>`,points:['logₐb＝c ⇔ aᶜ＝b；底數 a>0 且 a≠1，真數 b>0','對數律：log(xy)＝log x＋log y、log(xⁿ)＝n log x；log(x＋y) 不可拆','解指數／對數方程式後檢查真數範圍，剔除假根','數量級判讀：規模、分貝、pH 都是對數刻度'],quiz:{q:'解方程式 log₂(x−1)＝3，並說明為什麼要檢查 x 的範圍。',a:'由定義，x−1＝2³＝8，得 x＝9。檢查範圍是因為真數必須大於 0，即 x−1>0、x>1；x＝9 符合，所以是唯一解。若算出的 x 使真數小於或等於 0，該根必須捨去。'}},
+{t:'三角比的由來：量不到的高度怎麼量',tag:'三角比',src:'原創觀念選文',mins:8,body:`<p>古埃及人要重測尼羅河氾濫後消失的田界，希臘天文學家想算地球的大小，航海者要在海上定出位置——這些問題的共同點是：想量的長度量不到，只能量角度。三角比就是為此而生的工具：在直角三角形裡，只要知道一個銳角和一條邊，其他邊就被比例鎖定了，因為所有含相同銳角的直角三角形都相似，邊長的比值固定不變。</p><p>對銳角 θ 而言，正弦 sinθ＝對邊／斜邊，餘弦 cosθ＝鄰邊／斜邊，正切 tanθ＝對邊／鄰邊。請注意，這三個比值只跟角度有關，跟三角形大小無關：把三角形放大十倍，三邊同時放大十倍，比值不變。這是整個三角學的地基——角度決定形狀，邊長決定大小，三角比把形狀量化成數字。</p><div class="formula">sinθ＝對邊/斜邊，cosθ＝鄰邊/斜邊，tanθ＝對邊/鄰邊；sin²θ＋cos²θ＝1</div><p>把角度推廣到直角以外，就需要單位圓：在座標平面上畫半徑為 1 的圓，角 θ 的終邊與圓的交點座標正是 (cosθ, sinθ)。這樣一來，鈍角、負角、超過一圈的角都有了定義，sin 和 cos 的值域被鎖在 −1 到 1 之間，圖形也呈現週期性的波浪。恆等式 sin²θ＋cos²θ＝1 其實就是畢氏定理在單位圓上的化身：交點到原點的距離是 1。</p><p>有了三角比，量不到的距離可以間接算出來。站在離旗桿 20 公尺處，測得桿頂仰角 30°，桿高（不含眼睛高度）就是 20×tan30°。更一般地，正弦定理和餘弦定理把工具推廣到任意三角形：知道兩邊夾角可求第三邊（餘弦定理），知道一邊和兩角可求其他邊（正弦定理）。測量員在地面上布下三角網，就是靠這兩條定理把整個地形算出來的。</p><p>常見誤解包括：把 sinθ 當成 sin 乘以 θ；忘記 sin 和 cos 的值不可能超過 1，算出 sinθ＝1.2 還繼續往下寫；在非直角三角形裡直接套對邊／斜邊的定義。另一個陷阱是角度單位：學測多用度，但弧度在進階數學中是標準，看到 π/6 要能立刻反應是 30°。特殊角 30°、45°、60° 的三角比值請熟記到不用推導，因為它們是許多題目的入口。</p>`,guide:`<p>例題走讀：小華站在離旗桿底部 20 公尺處，眼睛離地 1.6 公尺，測得桿頂仰角為 30°，求旗桿高度。第一步，畫圖：眼睛、桿頂、與眼睛等高的桿身一點構成直角三角形，鄰邊 20 公尺，仰角 30°，對邊是桿頂高出眼睛的部分。第二步，用正切：對邊＝20×tan30°＝20×(1/√3)≈20×0.577＝11.55 公尺。第三步，加回眼睛高度：旗桿高約 11.55＋1.6＝13.15 公尺。最常見的錯誤是忘記加眼睛高度，或誤用 sin 代替 tan。檢查合理性：30° 比 45° 小，所以對邊應小於鄰邊 20，11.55 符合。</p>`,points:['三角比只與角度有關（相似形）；特殊角 30°、45°、60° 值熟記','單位圓定義推廣到任意角；sin、cos 值域為 [−1,1]','sin²θ＋cos²θ＝1；互餘關係 sin(90°−θ)＝cosθ','正弦定理、餘弦定理處理非直角三角形；仰角俯角題記得加觀測者高度'],quiz:{q:'已知 θ 為銳角且 sinθ＝3/5，求 cosθ 與 tanθ，並說明用了哪個恆等式。',a:'由 sin²θ＋cos²θ＝1 得 cos²θ＝1−9/25＝16/25，因 θ 為銳角 cosθ>0，所以 cosθ＝4/5。tanθ＝sinθ/cosθ＝(3/5)/(4/5)＝3/4。這正是邊長比 3:4:5 的直角三角形。'}},
+{t:'機率與期望值：公平的遊戲長什麼樣',tag:'機率與期望值',src:'原創觀念選文',mins:8,body:`<p>十七世紀，法國貴族德梅雷騎士向數學家巴斯卡抱怨賭局的獎金分配問題：兩人賭博約定先贏滿若干局者拿走全部獎金，但比賽中途被迫中斷，獎金該怎麼分才公平？巴斯卡與費馬的通信討論了這個問題，機率論由此誕生。這個起源提醒我們：機率不是研究「會不會發生」的玄學，而是研究「在不確定中怎樣分配才公平」的學問。</p><p>古典機率的定義很樸素：當每個結果出現的機會均等時，事件的機率＝有利結果數／全部結果數。擲一顆公正骰子，出現偶數的機率是 3/6＝1/2。關鍵在於「機會均等」這個前提：數結果之前，先確認每個基本結果真的等可能。抽籤、洗牌、擲硬幣之所以能這樣算，是因為對稱性保證了均等；天氣預報說降雨機率 70%，則是統計模型給出的估計，意義不同。</p><div class="formula">古典機率 P(A)＝有利結果數/全部結果數（各結果等可能時）；0≤P(A)≤1</div><p>期望值則回答另一個問題：這個遊戲平均每一局值多少？把每個可能結果乘上它的機率再相加，就是期望值。擲骰子的點數期望值是 (1＋2＋3＋4＋5＋6)/6＝3.5——注意，沒有一面是 3.5 點，期望值不是「最可能出現的結果」，而是玩很多次之後的平均值。賭場的每個遊戲期望值都對玩家不利，靠的不是運氣，而是大數法則：玩的次數夠多，平均結果會穩定靠近期望值。</p><p>判斷一個遊戲公不公平，就看期望值與入場費的關係：期望報酬等於成本，叫公平遊戲；小於成本，長期必輸。保險公司用的也是同一套邏輯：保費略高於期望理賠金額，公司賺取差額，投保人買到的是把大損失攤平的安心。理解期望值，就能看穿許多「穩賺不賠」話術背後的數學。</p><p>常見誤解有三個。第一，賭徒謬誤：連開五次大之後覺得「該開小了」——獨立事件沒有記憶，每次機率都一樣。第二，把期望值當成單次結果的保證：期望值 3.5 不代表擲一次會接近 3.5。第三，數結果時漏掉或重複：遇到排列組合情境，先想清楚「順序算不算不同」，分子分母必須用同一種數法，否則機率會算錯。</p>`,guide:`<p>例題走讀：夜市遊戲收費 15 元，擲一顆公正骰子，擲出 6 點得獎金 60 元，其他點數獎金 0 元，這遊戲公平嗎？第一步，列出結果與機率：得 60 元的機率 1/6，得 0 元的機率 5/6。第二步，算期望獎金：60×(1/6)＋0×(5/6)＝10 元。第三步，比較：期望獎金 10 元小於收費 15 元，平均每玩一次虧 5 元，不公平，對攤主有利。若收費改為 10 元就是公平遊戲。請想一想：若獎金改為擲出 5 或 6 點得 60 元，公平的收費應該是多少？（得獎機率 2/6，期望獎金 60×2/6＝20 元，所以收費 20 元公平。）</p>`,points:['古典機率前提：各基本結果等可能；分子分母數法一致','期望值＝Σ（結果×機率），是長期平均而非單次預測','公平遊戲：期望報酬＝成本；大數法則保證長期平均趨近期望值','獨立事件無記憶，避開賭徒謬誤'],quiz:{q:'袋中有 3 顆紅球、2 顆白球，隨機抽 1 顆，抽到紅球得 50 元，白球得 0 元。求抽到紅球的機率與獎金的期望值。',a:'全部 5 顆球等可能，紅球 3 顆，機率為 3/5。期望值＝50×(3/5)＋0×(2/5)＝30 元，表示平均每抽一次得 30 元；若參加費高於 30 元，長期下來不利於玩家。'}}
+];
+
+const readingsMathA=[
+{t:'平面向量：方向也是一種數量',tag:'數A・平面向量',src:'原創觀念選文',mins:9,body:`<p>溫度、身高、質量這些量只要一個數字就說清楚了，叫純量。但風不一樣：只說風速 10 公尺每秒還不夠，還要說往哪個方向吹。力、速度、位移都是這種「大小加方向」的量，數學家把它們抽象成向量——一支有長度、有指向的箭頭。向量觀念的威力在於，它把幾何問題翻譯成代數運算：證明平行、垂直、求夾角，都可以靠計算完成，不必再苦思巧妙的輔助線。</p><p>在座標平面上，向量寫成 (x, y)，表示水平分量 x、垂直分量 y。兩個向量相加就是分量分別相加，幾何上是把箭頭首尾相接的平行四邊形法則；乘上一個純量 k，長度變為 |k| 倍，k 為負時方向反轉。向量的長度用畢氏定理：|(x, y)|＝√(x²＋y²)。要注意，向量只由大小和方向決定，與起點位置無關——把箭頭平移到任何地方，它還是同一個向量，這是它和「點」最根本的差別。</p><div class="formula">a=(x₁,y₁)，b=(x₂,y₂)：a+b=(x₁+x₂, y₁+y₂)；|a|=√(x₁²+y₁²)；內積 a·b=x₁x₂+y₁y₂=|a||b|cosθ</div><p>內積是向量工具箱裡最重要的一件。a·b 有兩種算法：分量乘積和 x₁x₂＋y₁y₂，以及 |a||b|cosθ，其中 θ 是兩向量夾角。把兩種算法相等，就能反求夾角。特別地，a·b＝0 若且唯若兩向量垂直——這把「垂直」這個幾何條件變成一條代數方程式，解題時極為方便。內積還有投影的意義：a·b 除以 |b|，是 a 在 b 方向上的投影長（帶正負號），物理上力在位移方向的分量乘以位移就是作功，內積正是為此而生。</p><p>平行條件同樣代數化：a 與 b 平行，若且唯若分量成比例，即 x₁y₂＝x₂y₁。把向量放進三角形，還能寫出分點公式：內分點的位置向量是兩端點位置向量的加權平均，權重與距離成反比——離哪端近，權重就大。重心是三頂點位置向量的平均，這些公式讓許多原本要畫圖推理的題目變成列式計算。</p><p>常見誤解包括：把向量相加誤作長度相加（只有同方向時才成立）；以為內積的結果還是向量（內積是純量）；忘記夾角的範圍是 0° 到 180°，cos 為負代表鈍角。另一個陷阱是把位置向量和位移向量混淆：點 A 到點 B 的向量 AB 等於 B 的位置向量減 A 的位置向量，順序顛倒方向就反了。寫題目時先標明每個向量的起訖點，是避免符號錯誤的好習慣。</p>`,guide:`<p>例題走讀：已知 a＝(3, 4)，b＝(4, −3)，判斷 a 與 b 的關係並求夾角。第一步，算長度：|a|＝√(9＋16)＝5，|b|＝√(16＋9)＝5。第二步，算內積：a·b＝3×4＋4×(−3)＝12−12＝0。第三步，下結論：內積為 0 表示 a 與 b 垂直，夾角 90°。這組數字設計得很巧：兩向量長度相等又互相垂直，就像把 (3, 4) 順時針旋轉 90° 得到 (4, −3)。請自己驗證：向量 (x, y) 逆時針旋轉 90° 會變成 (−y, x)，那麼 (3, 4) 旋轉後是 (−4, 3)，它與 (3, 4) 的內積是 −12＋12＝0，同樣垂直。</p>`,points:['向量＝大小＋方向，與起點無關；分量運算與平行四邊形法則','內積兩算法：x₁x₂＋y₁y₂＝|a||b|cosθ；內積為 0 ⇔ 垂直','平行條件：分量成比例 x₁y₂＝x₂y₁','分點公式與重心：位置向量的加權平均；AB 向量＝B−A'],quiz:{q:'已知 a＝(1, 2)，b＝(3, k)，若 a 與 b 垂直，求 k；若 a 與 b 平行，求 k。',a:'垂直時內積為 0：1×3＋2×k＝0，得 k＝−3/2。平行時分量成比例：1×k＝2×3，得 k＝6。注意兩種條件用的是不同公式，不可混用。'}},
+{t:'空間概念：在三維裡找位置與距離',tag:'數A・空間',src:'原創觀念選文',mins:9,body:`<p>平面上的位置用兩個座標就夠了，但真實世界是三維的：飛機的位置要經緯度加高度，房間裡的燈要長寬加天花板高。空間座標系就是在平面上再加一條 z 軸，三個座標 (x, y, z) 鎖定空間中一個點。數A把平面向量的工具整套搬進空間，再加上平面方程式與直線參數式，讓我們能用代數處理三維幾何——這是工程、建築與電腦繪圖的共同語言。</p><p>距離公式是畢氏定理的延伸：兩點 (x₁,y₁,z₁) 與 (x₂,y₂,z₂) 的距離是 √((x₂−x₁)²＋(y₂−y₁)²＋(z₂−z₁)²)，就是把三個方向的差平方相加開根號。球面則是「到定點距離等於定長的點集合」，方程式 (x−a)²＋(y−b)²＋(z−c)²＝r²，圓心 (a,b,c)、半徑 r。看到方程式裡 x²、y²、z² 係數相同，就該想到球面，再用配方法讀出圓心與半徑。</p><div class="formula">空間距離＝√((Δx)²+(Δy)²+(Δz)²)；球面：(x−a)²+(y−b)²+(z−c)²=r²</div><p>空間中的平面由一個點和一個法向量決定：法向量是垂直於平面的方向，平面方程式 ax＋by＋cz＝d 裡，係數 (a, b, c) 正是法向量。這和平面上直線 ax＋by＝c 的法向量 (a, b) 是同一個道理。兩平面平行若且唯若法向量平行；兩平面垂直若且唯若法向量垂直（內積為 0）。點到平面的距離也有公式：把點座標代入平面方程式左邊減 d，取絕對值再除以法向量長度，本質是投影。</p><p>空間直線則由一點和一個方向向量決定，寫成參數式：(x, y, z)＝(x₀, y₀, z₀)＋t(a, b, c)，t 是參數。直線與平面的關係有三種：相交於一點、平行不交、整條線躺在平面上，判斷關鍵是方向向量與法向量是否垂直。兩條空間直線還可能歪斜——既不平行也不相交，這是平面幾何裡沒有的現象，教室裡天花板的邊和地板的邊就常是歪斜線。</p><p>常見誤解包括：以為空間中兩條不相交的直線必平行（忘了歪斜）；把平面方程式的係數看成方向向量（其實是法向量）；求距離時忘記除以法向量長度。另一個觀念陷阱是三垂線定理的應用情境：它處理的是「平面上的投影垂直，則原線也垂直」這類關係，畫圖時先分清楚哪條是投影、哪條是原線，才不會套錯。</p>`,guide:`<p>例題走讀：求原點 O(0,0,0) 到平面 x＋2y＋2z＝9 的距離，並求平面上離原點最近的點。第一步，讀出法向量 n＝(1, 2, 2)，其長度為 √(1＋4＋4)＝3。第二步，套距離公式：|0＋0＋0−9|/3＝9/3＝3，所以距離為 3。第三步，最近點在過原點、方向為法向量的直線上，設為 t(1, 2, 2)，代入平面：t＋4t＋4t＝9，得 t＝1，最近點為 (1, 2, 2)。檢查：它到原點的距離 √(1＋4＋4)＝3，與公式結果一致。這個走讀示範了「距離公式＋參數式」互相驗證的習慣。</p>`,points:['空間距離公式與球面方程式（配方法讀圓心半徑）','平面 ax＋by＋cz＝d 的係數是法向量；平行／垂直看法向量','點到平面距離：代入取絕對值再除以法向量長度','空間直線參數式；兩直線可能歪斜，不相交不等於平行'],quiz:{q:'求以 (1, −2, 3) 為球心、半徑 4 的球面方程式，並判斷點 (1, −2, 7) 是否在球面上。',a:'球面方程式為 (x−1)²＋(y＋2)²＋(z−3)²＝16。點 (1, −2, 7) 代入左邊：0＋0＋(7−3)²＝16，等於右邊，所以該點在球面上；它正是球心正上方距離 4 的點。'}},
+{t:'矩陣與線性變換：把平面揉一揉',tag:'數A・矩陣',src:'原創觀念選文',mins:9,body:`<p>手機照片可以放大、旋轉、翻轉、拉斜，這些操作背後都是同一種數學：線性變換。把平面上的每個點 (x, y) 依固定規則送到新位置，只要規則滿足「直線變直線、原點不動、平行保持平行」，就可以用一個 2×2 矩陣完整描述。矩陣不是一堆數字的排隊，而是一台變換機器的說明書：第一行決定新 x 座標怎麼算，第二行決定新 y 座標怎麼算。</p><p>矩陣乘上向量，就是把變換作用在點上。矩陣 [[2,0],[0,3]] 把 (1, 1) 送到 (2, 3)：水平拉長 2 倍、垂直拉長 3 倍。旋轉 90° 的矩陣是 [[0,−1],[1,0]]，把 (3, 4) 送到 (−4, 3)。對 x 軸的鏡射是 [[1,0],[0,−1]]，y 座標變號。理解矩陣的捷徑是看它的兩個行向量：它們正是單位向量 (1,0) 與 (0,1) 被送到的位置，整個平面的變換都由這兩個向量的去向決定。</p><div class="formula">矩陣 [[a,b],[c,d]] 作用：(x,y) → (ax+by, cx+dy)；行列式 ad−bc＝面積縮放倍率（帶正負號）</div><p>行列式 ad−bc 有漂亮的幾何意義：它等於變換後面積與原面積的比值，負號表示方向被翻轉（像鏡射）。行列式為 0 的變換會把整個平面壓扁成一條線或一個點，資訊遺失，無法還原——這正是「矩陣可逆若且唯若行列式不為 0」的幾何理由。反矩陣就是逆變換：先放大 2 倍再縮小一半，回到原狀。解聯立方程式也可以看成「已知變換後的點，反求原來的點」，所以反矩陣與克拉瑪公式是同一件事的兩種面貌。</p><p>矩陣乘法對應變換的合成：先做 B 再做 A，合起來是 AB，順序一般不可交換，先旋轉再鏡射與先鏡射再旋轉結果不同，和函數合成的道理一樣。這也解釋了矩陣乘法為什麼定義得那麼「奇怪」——它是為了讓合成變換對應到乘法而設計的，不是隨意規定的計算規則。</p><p>常見誤解包括：以為矩陣乘法可以交換順序；把行列式算成 ad＋bc（正確是 ad−bc）；以為每個矩陣都有反矩陣。另一個陷阱是矩陣乘向量的行列對應：新 x 用第一行乘、新 y 用第二行乘，寫錯行整題皆錯。把矩陣想成變換、把行列式想成面積倍率，許多抽象公式就有了畫面。</p>`,guide:`<p>例題走讀：變換 T 由矩陣 [[2,0],[0,3]] 給出。第一步，求 (1, 1) 的像：新 x＝2×1＋0×1＝2，新 y＝0×1＋3×1＝3，像為 (2, 3)。第二步，看面積：原單位正方形四頂點 (0,0)、(1,0)、(0,1)、(1,1) 被送到 (0,0)、(2,0)、(0,3)、(2,3)，成為 2×3 的長方形，面積由 1 變 6。第三步，對照行列式：2×3−0×0＝6，正好是面積倍率。請自己試：矩陣 [[0,−1],[1,0]] 的行列式是 0×0−(−1)×1＝1，面積不變，這符合旋轉不改變面積的直覺。</p>`,points:['矩陣＝線性變換；行向量是 (1,0)、(0,1) 的像','行列式 ad−bc＝面積縮放倍率；為 0 則不可逆','矩陣乘法＝變換合成，順序不可交換','反矩陣＝逆變換；與解聯立方程式、克拉瑪公式相通'],quiz:{q:'矩陣 A＝[[1,2],[0,1]] 把點 (2, 3) 送到哪裡？此變換的面積倍率是多少？',a:'新 x＝1×2＋2×3＝8，新 y＝0×2＋1×3＝3，像為 (8, 3)，這是水平方向的推移（剪切）變換。行列式＝1×1−2×0＝1，所以面積倍率為 1，圖形被推斜但面積不變。'}}
+];
+
+const readingsMathB=[
+{t:'週期性模型：潮汐與摩天輪的數學',tag:'數B・週期性',src:'原創觀念選文',mins:8,body:`<p>海邊的潮汐每天漲落兩次，摩天輪轉一圈回到原位，心跳、季節、日出時間都以固定節奏重複。描述這類現象的數學工具是正弦與餘弦函數，因為它們的圖形就是永不停止的波浪。數B的週期性模型，學的就是把「波浪」翻譯成函數：波有多高、多久重複一次、從哪裡開始，用三個參數說清楚。</p><p>基本模型寫成 y＝A sin(B(x−C))＋D。四個參數各管一件事：A 是振幅，決定波浪上下擺動的幅度，最大值與最小值相差 2|A|；D 是中線位置，整條波浪被抬高或降低；B 決定週期，週期＝2π/|B|，B 越大波浪越密；C 是相位移，整條波浪左右平移。讀模型時先分工：先看 D 定中心，再看 A 定範圍，再看 B 定快慢，最後看 C 定起點。</p><div class="formula">y=A sin(B(x−C))+D：振幅 |A|，中線 y=D，週期 2π/|B|，最大值 D+|A|，最小值 D−|A|</div><p>摩天輪是理解模型最好的例子。座艙的高度隨時間上下起伏：最低點、升到中心高度、最高點、降回中心、回到最低點，一圈一個週期。半徑決定振幅，輪心高度決定中線，轉一圈的時間決定週期，登艙位置決定相位。潮汐模型同理：平均海平面是中線，漲退潮的高度差是振幅，約 12 小時 25 分是一個週期。把情境翻譯成參數，是這類題目的核心能力。</p><p>反過來，給你數據或圖形，要能讀出參數：最大值與最小值的平均是 D，差的一半是 A，相鄰兩個最高點的時間間隔是週期。題目常問「何時達到某個高度」或「一天中有幾小時水深足夠船隻進港」，這需要解三角方程式，並在給定的時間範圍內數出所有解——週期性意味著答案往往不只一個，漏掉第二個解是最常見的失分原因。</p><p>常見誤解包括：把振幅當成最大值（最大值是 D＋|A|，不是 A）；把 B 直接當週期（週期是 2π/|B|）；忘記 sin 的值域限制，算出高度超過摩天輪頂點還不自覺。另一個陷阱是單位：時間用小時還是分鐘、角度用度還是弧度，代入前先統一。畫出波浪的草圖標出最高最低點，是檢查答案最可靠的方法。</p>`,guide:`<p>例題走讀：摩天輪半徑 10 公尺，輪心離地 12 公尺，轉一圈需 20 分鐘，座艙從最低點出發，t 分鐘後高度為 h(t)＝12−10cos(πt/10)。第一步，驗證起點：t＝0 時 cos0＝1，h＝12−10＝2 公尺，確實是最低點（12−10）。第二步，t＝5 時 cos(π/2)＝0，h＝12 公尺，升到輪心高度。第三步，t＝10 時 cosπ＝−1，h＝12＋10＝22 公尺，到達最高點。第四步，t＝20 時 cos2π＝1，h＝2，回到起點，週期 20 分鐘吻合。請自己算：座艙高度為 17 公尺時，cos(πt/10)＝−1/2，在一圈內有兩個時刻，分別約在第幾分鐘？（πt/10＝2π/3 或 4π/3，t 約 6.7 分鐘與 13.3 分鐘，上升與下降各一次。）</p>`,points:['模型 y＝A sin(B(x−C))＋D 四參數分工：振幅、中線、週期、相位','週期＝2π/|B|；最大值 D＋|A|、最小值 D−|A|','由圖形或數據反讀參數：中線是最大最小的平均','解週期方程式要在範圍內數齊所有解，畫草圖檢查'],quiz:{q:'函數 y＝3sin(2x)＋1 的振幅、週期、最大值與最小值各是多少？',a:'振幅為 3；週期為 2π/2＝π；中線為 y＝1，最大值＝1＋3＝4，最小值＝1−3＝−2。注意最大值不是振幅 3，而是中線加上振幅。'}},
+{t:'按比例成長：複利、半衰期與成長模型',tag:'數B・比例成長',src:'原創觀念選文',mins:8,body:`<p>銀行存款的利息會再生利息，放射性物質每過一段時間剩下一半，疫情初期病例數幾天翻一倍——這些現象的共同點是：變化的量正比於目前的量。每期乘上同一個倍數，叫按比例成長（或衰減），數B用它來建模真實世界的成長與衰減，重點不在背公式，而在把情境翻譯成「每期乘多少」。</p><p>模型的基本形是 y＝y₀×rᵗ：y₀ 是初始量，r 是每期倍率，t 是期數。r 大於 1 是成長，例如年利率 5% 的複利 r＝1.05；r 介於 0 與 1 之間是衰減，例如每年減少 20% 則 r＝0.8。半衰期是衰減的特殊說法：每過一個半衰期剩下一半，r＝1/2。倍增時間則是成長的對應概念。看懂 r，就看懂整個模型。</p><div class="formula">比例成長模型：y=y₀·rᵗ；r=1+成長率（衰減時 r=1−衰減率）；半衰期模型 r=1/2</div><p>複利與單利的差別，正是比例成長與線性成長的差別：單利每期加固定金額，複利每期乘固定倍率，時間拉長後差距驚人。這也是為什麼「每年成長 5%」不能用「20 年成長 100%」來估計——1.05²⁰約等於 2.65，實際成長了 165%。同理，連續兩次漲價 10% 不是漲 20%，而是乘 1.1 兩次共漲 21%；先漲 10% 再跌 10% 也回不到原價，而是變成原來的 99%。</p><p>真實成長不會無限加速：人口受資源限制、市場會飽和，成長率會隨接近上限而放緩，這種先快後慢、趨近天花板的曲線叫邏輯斯諦模型（S 型曲線）。數B介紹它是為了提醒：選模型之前先想情境，短期或資源充足時用比例成長，接近上限時要考慮飽和。考試中看到「趨近於某個上限」的敘述，就該想到 S 型曲線而非無限指數成長。</p><p>常見誤解包括：把成長率直接相加（應把倍率相乘）；混淆「成長為原來的 3 倍」與「成長了 3 倍」（後者是變為 4 倍）；解「幾年後達到多少」時忘記可用對數求期數。另一個陷阱是期數單位：月利率與年利率、每小時倍增與每天倍增，代入前先確認 t 的單位與 r 的期間一致。</p>`,guide:`<p>例題走讀：某放射性物質初始質量 80 公克，半衰期 5 年，15 年後剩多少？第一步，確認模型：每 5 年乘 1/2，15 年是 3 個半衰期。第二步，計算：80×(1/2)³＝80/8＝10 公克。再看複利例子：存入 10000 元，年利率 5% 複利，3 年後本利和為 10000×1.05³。1.05²＝1.1025，再乘 1.05 得 1.157625，所以本利和約 11576 元，比單利的 11500 元多 76 元——差距目前不大，但期數越長差距越大。請自己檢查：若改為每年衰減 20%、初始 500，2 年後是 500×0.8²＝320，而不是 500×0.6＝300，因為第二年的 20% 是對剩下的 400 計算的。</p>`,points:['模型 y＝y₀·rᵗ：先把情境翻譯成每期倍率 r','倍率相乘而非成長率相加；漲跌百分比不可直接抵銷','半衰期／倍增時間；求期數用對數','接近上限的成長用邏輯斯諦（S 型）模型，非無限指數成長'],quiz:{q:'某量初始為 500，每年衰減 20%，2 年後剩多少？為什麼不是 300？',a:'每年乘上倍率 0.8，2 年後為 500×0.8²＝500×0.64＝320。不是 300 是因為第二年的衰減 20% 是以第一年剩下的 400 為基準（減少 80），不是以初始 500 為基準；百分比的基準會隨時間改變，必須用倍率相乘。'}},
+{t:'圓錐曲線：切一刀切出的四種曲線',tag:'數B・圓錐曲線',src:'原創觀念選文',mins:9,body:`<p>拿一個冰淇淋甜筒形狀的圓錐，用平面去切它：切面水平，得到圓；切面斜一點，得到橢圓；切面與錐面母線平行，得到拋物線；切面陡到切過上下兩個錐，得到雙曲線。這四種曲線統稱圓錐曲線，古希臘人兩千多年前就研究它們，卻沒想到日後行星軌道是橢圓、探照燈反射面是拋物面、導航定位用到雙曲線。數B學它們，重點是定義、方程式與焦點性質三者的連結。</p><p>每種曲線都有「到定點距離」的定義。橢圓：到兩焦點距離之和為定值，像用一條繩子套住兩根釘子畫出的曲線。雙曲線：到兩焦點距離之差的絕對值為定值。拋物線：到焦點的距離等於到準線的距離。圓是橢圓的特例，兩焦點重合為圓心。定義不是裝飾——它直接決定方程式的形式，也解釋了光學性質：橢圓鏡面把一焦點的光反射到另一焦點，拋物面把平行光匯聚到焦點，衛星天線與車燈都靠這個原理。</p><div class="formula">橢圓 x²/a²+y²/b²=1（a>b）：c²=a²−b²，焦點 (±c,0)，距離和=2a；雙曲線 x²/a²−y²/b²=1：c²=a²+b²；拋物線 y²=4cx：焦點 (c,0)</div><p>標準式裡參數的關係最容易混淆：橢圓是 c²＝a²−b²（a 最大），雙曲線是 c²＝a²＋b²（c 最大）。記法是想像焦點位置：橢圓的焦點在曲線內部，所以 c 比 a 小；雙曲線的焦點在開口外側，所以 c 比 a 大。拋物線 y²＝4cx 的焦點是 (c, 0)、準線 x＝−c，開口方向由 c 的正負決定。看到方程式先判斷曲線種類與開口方向，再讀參數，是穩定的解題順序。</p><p>雙曲線還有漸近線：曲線無限延伸時會越來越貼近的兩條直線，x²/a²−y²/b²＝1 的漸近線是 y＝±(b/a)x。冷卻塔的外形、某些橋梁的曲線都用到雙曲線。平移過的曲線方程式把 x 換成 x−h、y 換成 y−k，中心或頂點移到 (h, k)，形狀不變——先配方整理成標準式，再讀中心與參數。</p><p>常見誤解包括：橢圓與雙曲線的 c 公式互換；把橢圓的長軸方向看反（分母大的那邊是長軸方向）；忘記雙曲線距離差要取絕對值，所以有兩支。另一個陷阱是一般式判斷：x² 與 y² 係數同號可能是橢圓或圓，異號是雙曲線，只有一項平方是拋物線——但係數同號也可能配方後右邊為負而無圖形，必須整理完再下結論。</p>`,guide:`<p>例題走讀：橢圓 x²/25＋y²/9＝1。第一步，讀參數：a²＝25 得 a＝5，b²＝9 得 b＝3，長軸在 x 軸上，長軸長 10、短軸長 6。第二步，求焦點：c²＝a²−b²＝25−9＝16，c＝4，焦點為 (4, 0) 與 (−4, 0)。第三步，用定義驗證：右頂點 (5, 0) 到兩焦點距離分別是 1 與 9，和為 10＝2a；上頂點 (0, 3) 到兩焦點距離都是 √(16＋9)＝5，和也是 10。定義與方程式互相吻合。請自己試拋物線 y²＝8x：寫成 y²＝4cx 得 c＝2，焦點 (2, 0)，準線 x＝−2，頂點在原點，開口向右。</p>`,points:['定義：橢圓距離和、雙曲線距離差絕對值、拋物線到焦點＝到準線','橢圓 c²＝a²−b²，雙曲線 c²＝a²＋b²，不可互換','標準式讀長短軸、焦點、頂點；分母大者為長軸方向','雙曲線漸近線 y＝±(b/a)x；平移先配方成標準式'],quiz:{q:'雙曲線 x²/9−y²/16＝1 的焦點與漸近線各是什麼？',a:'a²＝9 得 a＝3，b²＝16 得 b＝4，雙曲線 c²＝a²＋b²＝9＋16＝25，c＝5，焦點為 (5, 0) 與 (−5, 0)。漸近線為 y＝±(b/a)x＝±(4/3)x。'}}
+];
+
+/* 課文選讀內容來源：readings-science.js（已整合） */
+// 致知學堂・自然科課文選讀（原創科普選文）
+// 物理、化學、生物、地球科學各 4 篇，共 16 篇。
+
+const readingsPhysics=[
+{t:'煞車踩下去，車子為什麼還會往前滑一段',tag:'運動與力',src:'原創科普選文',mins:8,
+body:`<p>雨天開車經過路口，前方機車突然切進來，駕駛猛踩煞車，車子卻沒有立刻停住，而是往前滑了好幾公尺才停下來。這段距離常被誤以為只是「煞車不靈」，其實它由兩部分組成：駕駛看到狀況到踩下煞車之間的反應距離，以及煞車開始作用後車子減速到停止的煞車距離。兩者加起來，才是真正決定會不會撞上的停止距離。</p>
+<p>反應時間內，車子幾乎維持原速前進。假設車速約每小時 60 公里，換算約每秒 17 公尺；若反應時間約 0.7 秒，光是還沒踩煞車就已前進約 12 公尺。車速加倍時，反應距離也大約加倍，因為距離等於速率乘以時間，這是等速運動最直接的結果。疲勞、看手機或酒後駕駛會拉長反應時間，等於在煞車開始前就先「送掉」一段距離。</p>
+<p>煞車距離的關係更不直覺。當摩擦力大致固定、減速度相近時，煞車距離大約與初速率的平方成正比。也就是說，車速從每小時 40 公里提高到 80 公里，煞車距離不是變成 2 倍，而是接近 4 倍。這源自能量觀點：動能與速率平方成正比，煞車必須靠摩擦力做功把動能消耗掉；動能變 4 倍，需要的距離也大致變 4 倍。</p>
+<table><tr><th>約略車速</th><th>反應距離（約0.7秒）</th><th>乾燥路面煞車距離（約）</th><th>停止距離（約）</th></tr><tr><td>40 公里／小時</td><td>8 公尺</td><td>9 公尺</td><td>17 公尺</td></tr><tr><td>60 公里／小時</td><td>12 公尺</td><td>20 公尺</td><td>32 公尺</td></tr><tr><td>80 公里／小時</td><td>16 公尺</td><td>36 公尺</td><td>52 公尺</td></tr></table>
+<p>路面狀況會改變摩擦力的大小。乾燥柏油的摩擦較大，濕滑路面、水膜甚至結冰都會讓輪胎抓地力下降，減速度變小，煞車距離拉長。防鎖死煞車系統（ABS）的作用不是神奇縮短所有距離，而是避免輪胎完全鎖死打滑，讓駕駛在煞車時仍能轉向控制方向；在某些鬆散路面，ABS 的停止距離未必最短，但操控性通常較好。</p>
+<p>所以安全車距不能只看「跟得上前車」。前車若撞上固定物體幾乎瞬間停止，後車需要的正是自己的完整停止距離。速限、雨天減速、保持車距，背後都是同一條物理：反應距離隨速率線性增加，煞車距離隨速率平方增加。慢一點，不只是少一點風險，而是把需要的那段空間大幅縮回來。</p>`,
+guide:`<p>判讀數據時先分清楚三個名詞：反應距離、煞車距離、停止距離。表格中車速由 40 增至 80 公里／小時，反應距離約加倍，煞車距離約變 4 倍，這正是線性與平方關係的對照。若題目給速率—時間圖，圖線下面積代表位移；煞車階段斜率的絕對值代表減速度大小。</p><p>易混淆對照：摩擦力方向不是永遠與運動方向相反，而是與相對滑動或滑動趨勢相反；煞車時地面給輪胎的摩擦力向後，幫助車減速。ABS 也不等於「煞車距離一定最短」，它的核心價值是防鎖死與保持轉向能力。</p>`,
+points:['等速運動距離＝速率×時間，反應距離與速率成正比','動能與速率平方成正比，煞車距離約與初速率平方成正比','速率—時間圖的斜率為加速度、面積為位移','摩擦力大小受路面狀況影響，濕滑路面煞車距離較長'],
+quiz:{q:'某車以 60 公里／小時行駛，停止距離約 32 公尺。若其他條件相同，車速提高到 120 公里／小時，停止距離大約會是 64 公尺嗎？請說明理由。',a:'不會，約明顯大於 64 公尺。反應距離約加倍（12→24 公尺），但煞車距離約變 4 倍（20→80 公尺），合計約 104 公尺。關鍵在煞車距離與速率平方成正比，而非線性。'}},
+
+{t:'雲霄飛車為什麼不用引擎也能衝完整圈',tag:'力與能量',src:'原創科普選文',mins:7,
+body:`<p>雲霄飛車出發時，鏈條慢慢把車廂拉上最高點，之後便放手讓它自己衝下、爬升、俯衝、繞圈，整段路程幾乎不再需要動力。秘密不在軌道有什麼魔法，而在出發前那段緩慢爬升：馬達做的功被「存」成了重力位能，接下來的旅程就是位能與動能不斷互換。</p>
+<p>在最高點，車廂速率很小，動能接近零，但高度最大，重力位能最大。往下衝時高度下降，位能減少，速率增加，動能變大；爬上下一個坡時過程反過來，動能換回位能，速率變慢。若完全沒有摩擦與空氣阻力，動能與位能的總和，也就是力學能，會保持不變，車廂回到同一高度時速率也相同。</p>
+<p>真實世界當然有損耗。車輪與軌道的摩擦、空氣阻力、振動與聲音，都會把一部分力學能轉成熱能與聲能散失。因此後面的坡通常一座比一座低，設計者不能讓車廂在損耗之後還爬上同樣高的坡，否則可能停在半路。煞車段則刻意用摩擦把剩餘動能快速轉成熱，讓車廂平穩停下。</p>
+<ul><li>最高點：位能最大、動能最小</li><li>最低點：位能最小、速率與動能最大</li><li>爬坡中：動能減少、位能增加、速率變慢</li><li>全程損耗：摩擦與空氣阻力使力學能逐漸減少</li></ul>
+<p>繞垂直圈時，乘客在圈頂會感覺被「壓」在座椅上、甚至短暫失重。這與向心力有關：物體沿彎曲軌道運動需要指向圓心的淨力。圈頂時重力向下，正好朝向圓心，能提供一部分向心力；速率夠快時軌道還需再施力，速率太慢則可能掉下來。這也是為什麼入圈前必須先俯衝加速。</p>
+<p>同樣的能量帳本也適用於水力發電、溜滑梯與鐘擺。高處的水落下推動渦輪，是位能轉動能再轉電能；鐘擺左右擺動，是位能與動能來回交換，摩擦讓擺幅慢慢變小。學測常把情境換來換去，但判讀方法不變：先看高度與速率如何變化，再問能量去了哪裡。</p>`,
+guide:`<p>判讀能量題先找參考高度，再比較各點的高度與速率。高度愈高位能愈大，速率愈大動能愈大；若題目說「不計摩擦」，力學能守恆；若速率比預期小，就要把摩擦、空氣阻力造成的熱能算進去。</p><p>易混淆對照：位能不是物體「自己擁有」的絕對量，它與參考點選擇有關，但位能的變化量與參考點無關。另一個常見錯誤是把「速率為零」誤認為「加速度為零」；最高點或鐘擺端點速率雖小，重力仍在作用。</p>`,
+points:['重力位能隨高度增加，動能隨速率平方增加','不計摩擦時力學能守恆，位能與動能互換','摩擦與空氣阻力把力學能轉為熱能等其他形式','圓周運動需要指向圓心的向心力'],
+quiz:{q:'雲霄飛車第二座坡比第一座低，主要原因為何？若完全不計摩擦，兩座坡最高可做多高？',a:'行進中摩擦與空氣阻力使力學能減少，車廂無法再爬回原高度，故後坡須較低。若不計摩擦，力學能守恆，理論上可爬回與出發點相同的高度（速率趨近零），但不能更高。'}},
+
+{t:'降噪耳機是怎麼「用聲音消滅聲音」的',tag:'波動與聲音',src:'原創科普選文',mins:8,
+body:`<p>在捷運上戴上主動降噪耳機，列車低沉的轟隆聲立刻小了一截，彷彿有人把世界的音量旋鈕轉低。耳機並沒有把聲音「吸掉」，而是製造出另一道聲波，讓兩道波相遇時互相抵消。這正是波的干涉：當兩道波的波峰對上波谷，振幅相減，聲音就變弱。</p>
+<p>耳機外側的麥克風先收進環境噪音，晶片快速分析它的頻率與相位，再命令喇叭發出相位相反的「反噪音」。所謂相位相反，就是原波往上推空氣時，反噪音往下推；兩者在耳道附近疊加，淨振幅接近零。這個過程必須在極短時間內完成，因為聲音傳播很快，慢半拍的反噪音不但消不掉噪音，還可能變成新的干擾。</p>
+<p>降噪對持續、低頻的聲音效果最好，例如引擎聲、冷氣聲、列車行進聲。低頻波的波長較長、變化較慢，晶片有足夠時間預測與反制；人聲、警鈴、餐具碰撞這類突發或高頻聲音變化太快，較難完全抵消。這也是為什麼戴降噪耳機仍聽得到站名廣播，卻聽不太到車廂底盤的隆隆聲。</p>
+<table><tr><th>聲音類型</th><th>約略頻率</th><th>主動降噪效果</th><th>原因</th></tr><tr><td>引擎、冷氣低鳴</td><td>數十至數百赫茲</td><td>佳</td><td>持續穩定、波長長</td></tr><tr><td>一般人聲</td><td>約 100 至 4000 赫茲</td><td>有限</td><td>變化快、成分複雜</td></tr><tr><td>尖銳警鈴</td><td>數千赫茲</td><td>差</td><td>高頻、突發，難即時反制</td></tr></table>
+<p>耳罩本身的密合與泡棉則屬於被動隔音，靠阻擋與吸收減少高頻聲音進入，原理與主動干涉不同，兩者常一起使用。理解這點也能避免誤解：降噪耳機不是把耳朵「關閉」，它是在耳邊即時算出一道反波。走在馬路上若把環境聲消得太乾淨，反而可能聽不到來車，這是科技便利背後的安全取捨。</p>
+<p>干涉現象不只在耳機裡。兩支喇叭同時播放相同聲音，某些位置聲音變大、某些位置變小；水波相遇時波紋也會疊加。波的本質是能量的傳遞而非物質的搬運，疊加時振幅相加或相減，之後各自繼續前進，互不消滅對方的存在。</p>`,
+guide:`<p>判讀干涉題先看相位：波峰對波峰是建設性干涉、振幅相加；波峰對波谷是破壞性干涉、振幅相減。頻率決定音調高低，振幅決定響度大小，兩者不要混為一談。</p><p>易混淆對照：主動降噪靠干涉抵消，被動隔音靠材料阻擋吸收；「聽不到」不等於聲波能量憑空消失，而是疊加後淨振幅變小。波速、頻率、波長關係為波速＝頻率×波長，同一介質中波速大致固定，頻率愈高波長愈短。</p>`,
+points:['波的疊加：同相相加、反相相減（干涉）','頻率決定音調，振幅決定響度','波速＝頻率×波長','低頻持續噪音較易被主動降噪抵消'],
+quiz:{q:'為什麼降噪耳機消得掉冷氣聲，卻消不掉旁邊突然的拍手聲？請用波的性質說明。',a:'冷氣聲低頻、持續且規律，波長長、變化慢，晶片能即時產生相位相反的反波抵消。拍手聲突發、頻率成分複雜且變化快，來不及精確反制，故效果有限。'}},
+
+{t:'手機無線充電，電是怎麼隔空傳過去的',tag:'電與磁',src:'原創科普選文',mins:8,
+body:`<p>把手機往充電盤上一放，沒有插線，電池圖示卻開始充電。電並不是隔空「跳」進手機，而是靠磁場當橋梁：充電盤裡的線圈通入交變電流，產生不斷變化的磁場；手機背後的線圈感應到磁場變化，便產生電流，再經整流後充入電池。這就是電磁感應，與發電機把轉動變成電的原理相同，只是規模小得多。</p>
+<p>關鍵字是「變化」。若磁場靜止不變，即使磁力再強，線圈中也不會持續產生感應電流。充電盤因此使用高頻交變電流，讓磁場每秒來回變化許多萬次。手機線圈感應出的也是交變電流，需轉換成直流才能充電。變壓器、電磁爐、感應式悠遊卡，背後都是同一套法拉第電磁感應定律。</p>
+<p>距離與對齊程度影響很大。手機放偏了、隔著厚厚的手機殼、或夾著金屬片，磁場耦合變弱，充電變慢甚至發熱。金屬異物尤其麻煩：它在交變磁場中會產生渦電流而發燙，浪費能量也有安全疑慮，所以充電盤常有異物偵測。無線充電通常比有線慢、效率較低，損失的能量大多變成熱。</p>
+<ul><li>充電盤線圈：交變電流產生交變磁場</li><li>手機線圈：磁場變化感應出交變電流</li><li>整流電路：交變電流轉直流後充入電池</li><li>損耗來源：線圈電阻、渦電流、耦合不良轉成的熱</li></ul>
+<p>電與磁本來就是同一件事的兩面。電流會產生磁場，變化的磁場會產生電場與感應電流；電動機用電流在磁場中受力而轉動，發電機則反過來用轉動產生電流。捷運的牽引馬達、風力發電機、水力發電機，差別只在能量來源與規模，核心都是電磁之間的轉換。</p>
+<p>理解這點，就能看穿許多宣傳話術。「隔空快充」聽起來神奇，但距離拉遠時磁場迅速減弱，效率與安全都是難題。物理定律不會因為產品包裝而改變：要傳能量，就得有耦合的通道，損耗也必須有去處，通常就是熱。</p>`,
+guide:`<p>判讀電磁感應題先問：磁場有沒有變化？線圈面積、磁場強度或方向只要有一項隨時間改變，就可能產生感應電流。感應電流方向可用冷次定律判斷：它總是反抗磁通量的變化。</p><p>易混淆對照：電動機是電能轉力學能，發電機是力學能轉電能，兩者構造相似但能量流向相反。另注意「磁力強」不等於「感應強」，靜止的強磁場不會持續發電。</p>`,
+points:['電流產生磁場，變化的磁場產生感應電流','法拉第定律：磁通量變化率愈大，感應電動勢愈大','冷次定律：感應電流反抗磁通量變化','能量轉換必有損耗，多以熱的形式散失'],
+quiz:{q:'把一塊強力磁鐵靜止放在線圈旁，線圈會持續產生電流嗎？把磁鐵快速來回移動又如何？',a:'靜止時磁通量不變，不會持續產生感應電流。快速來回移動使磁通量不斷變化，線圈產生交變感應電流，移動愈快、磁鐵愈強，感應電動勢愈大。'}}
+];
+
+const readingsChemistry=[
+{t:'一杯海水裡，到底藏了多少種物質',tag:'物質的組成',src:'原創科普選文',mins:7,
+body:`<p>在海邊舀起一杯海水，看起來清澈透明，嚐起來卻又鹹又苦。海水不是純物質，而是混合物：主要成分是水，溶解了氯化鈉等許多鹽類，還有微量元素、溶解的氣體與有機物。平均而言，每公斤海水約含 35 公克鹽類，其中氯化鈉占大宗，鎂鹽、鈣鹽、鉀鹽等則帶來苦味與其他性質。</p>
+<p>化學上把物質先分成純物質與混合物。純物質有固定組成與性質，又分元素與化合物：氧氣、鐵是元素，只由一種原子組成；水、二氧化碳是化合物，由不同元素以固定比例結合。混合物則沒有固定比例，海水鹽度會因地區、蒸發與河水注入而不同，空氣中氧氣比例也隨高度略有變化。</p>
+<p>分離混合物靠的是物理性質差異。海水淡化可用蒸餾：加熱使水蒸發再冷凝，鹽留在原容器；也可用逆滲透膜，只讓水分子通過。過濾分離不溶固體，萃取利用溶解度差異，層析利用移動速度差異。這些過程通常不改變物質本身的化學身分，與化學反應把物質變成新物質不同。</p>
+<table><tr><th>物質</th><th>分類</th><th>理由</th></tr><tr><td>氧氣</td><td>元素</td><td>只由氧原子組成</td></tr><tr><td>水</td><td>化合物</td><td>氫、氧以固定比例結合</td></tr><tr><td>海水</td><td>混合物</td><td>水與多種鹽類，比例可變</td></tr><tr><td>空氣</td><td>混合物</td><td>氮、氧等氣體混合</td></tr></table>
+<p>為什麼海水鹹，河水卻不鹹？河流把岩石風化釋出的離子帶入海洋，水蒸發時鹽留下，經年累月累積。海水中的鈉離子與氯離子濃度高，喝海水反而讓人更渴，因為腎臟排出多餘鹽分需要更多水。鹽度也影響海水密度與結冰溫度：鹽水比淡水難結冰，這也是冬天在路面撒鹽除冰的原理之一。</p>
+<p>從一杯海水出發，化學的第一課其實是分類與證據：看組成是否固定、性質是否均一、能否用物理方法分離。學測常給陌生物質或流程圖，要考生判斷是元素、化合物還是混合物，或選擇適當分離方法，判準都在這些基本定義裡。</p>`,
+guide:`<p>判讀分類題先問兩件事：組成比例是否固定？能否用物理方法分離？比例固定且由不同元素組成是化合物；比例可變、物理方法可分離是混合物。溶液是均勻混合物，看起來透明不代表是純物質。</p><p>易混淆對照：蒸餾、過濾、層析是物理變化；燃燒、酸鹼中和、電解水是化學變化。鹽水導電是因為有可移動離子，純水導電性很弱；固態氯化鈉不導電，熔融或溶於水才導電。</p>`,
+points:['純物質分元素與化合物，混合物比例不固定','分離混合物利用沸點、溶解度、顆粒大小等物理性質','溶液是均勻混合物，含溶質與溶劑','電解質溶於水解離出離子而導電'],
+quiz:{q:'某透明液體加熱蒸餾後，冷凝液是純水，容器留下白色固體。此液體是純物質還是混合物？蒸餾屬於物理或化學變化？',a:'是混合物（如鹽水），因可用蒸餾分離出水與固體溶質，組成不固定。蒸餾只改變狀態與分離成分，未產生新物質，屬物理變化。'}},
+
+{t:'食物放冰箱為什麼比較不容易壞',tag:'化學反應速率',src:'原創科普選文',mins:7,
+body:`<p>同一鍋湯放在餐桌上半天就酸掉，放進冰箱卻能保存兩三天。冰箱沒有殺菌魔法，它只是把溫度降下來，讓造成腐敗的化學反應與微生物活動變慢。食物腐敗本質上是一連串反應：微生物分解蛋白質與醣類、油脂氧化產生油耗味、酵素持續作用改變質地與風味。</p>
+<p>反應速率受多個因素影響。溫度升高，粒子運動加快、碰撞更頻繁且更有能量，速率通常上升；一般經驗法則是溫度每升高約 10 度，許多反應速率約變為 2 倍左右，但這只是約略估計，不同反應差異很大。濃度愈高、接觸面積愈大，碰撞機會也愈多；催化劑則提供另一條較容易的路徑，大幅加速反應而自身不被消耗。</p>
+<p>保存食物就是反過來操作這些因素。低溫減慢反應與微生物繁殖；真空包裝減少氧氣，抑制氧化與需氧菌；醃漬用高鹽或高糖讓微生物脫水；加熱殺菌則直接破壞微生物與酵素。冷凍能保存更久，但冰晶會破壞細胞結構，解凍後口感變差，且冷凍主要讓微生物休眠而非全部殺死。</p>
+<ul><li>降溫：粒子能量降低，反應與微生物活動變慢</li><li>隔絕氧氣：減緩氧化與需氧微生物生長</li><li>高鹽高糖：滲透壓使微生物脫水</li><li>加熱：殺菌並使酵素失去活性</li></ul>
+<p>反應速率與反應是否「會發生」是兩回事。有些反應在熱力學上傾向進行，卻慢到幾乎看不見，例如鐵在乾燥空氣中生鏽緩慢；加了水與鹽分，速率立刻加快。催化劑只改變速率，不改變反應的最終產物與能量差。汽車觸媒轉化器、體內的酵素，都是催化劑的例子。</p>
+<p>學測素養題常把保存、燃燒、鏽蝕、藥物作用包裝成情境，核心都是同一組變因：溫度、濃度、表面積、催化劑。判讀時先找出題目改變了哪一個變因、其他條件是否控制相同，再推論速率變化方向。</p>`,
+guide:`<p>判讀速率題用碰撞理論思考：反應需要粒子碰撞，且能量足夠、方向正確。升溫、增濃、增大表面積、加催化劑，都讓有效碰撞變多。實驗設計題要檢查是否只改變一個變因。</p><p>易混淆對照：催化劑加速反應但不被消耗，也不改變產物；酵素是生物催化劑，對溫度與酸鹼敏感，過熱會變性失效。冷藏是減慢而非停止反應，食物放太久仍會壞。</p>`,
+points:['反應速率受溫度、濃度、表面積、催化劑影響','碰撞理論：有效碰撞需足夠能量與適當方向','催化劑降低活化能，不改變產物與能量差','保存食物是控制速率與微生物活動的應用'],
+quiz:{q:'把肉切成薄片比整塊肉更容易煎熟，也更容易腐敗。請用反應速率的觀點各說明一個原因。',a:'切薄增大表面積，與熱和氧氣、微生物的接觸面積變大，有效碰撞機會增加，故加熱反應與腐敗反應都變快。這是表面積影響速率的例子。'}},
+
+{t:'胃藥、酸雨與土壤：酸鹼就在日常裡',tag:'酸與鹼',src:'原創科普選文',mins:8,
+body:`<p>吃太飽胃酸逆流，嚼一片胃藥很快就舒服些。胃藥常見成分是氫氧化鋁、碳酸鈣等鹼性物質，它們與胃酸中的鹽酸發生中和反應，生成鹽和水，降低酸性。酸鹼反應看似課本名詞，其實每天都在身體、雨水與土壤裡發生。</p>
+<p>酸在水溶液中釋放氫離子，鹼釋放氫氧根離子（或接受氫離子）。酸鹼強弱可用 pH 值表示：pH 小於 7 為酸性，等於 7 約為中性，大於 7 為鹼性。pH 是對數尺度，pH 差 1，氫離子濃度差 10 倍；pH 3 的溶液酸性是 pH 5 的約 100 倍，不能只看數字差 2 就以為差一點點。</p>
+<table><tr><th>常見物質</th><th>約略 pH</th><th>酸鹼性</th></tr><tr><td>胃液</td><td>約 1 至 2</td><td>強酸性</td></tr><tr><td>檸檬汁</td><td>約 2 至 3</td><td>酸性</td></tr><tr><td>純水（25 度）</td><td>約 7</td><td>中性</td></tr><tr><td>肥皂水</td><td>約 9 至 10</td><td>鹼性</td></tr><tr><td>漂白水</td><td>約 12 至 13</td><td>強鹼性</td></tr></table>
+<p>正常雨水因溶解二氧化碳，pH 約 5.6，略帶酸性；當空氣中的硫氧化物、氮氧化物溶入雨水，形成硫酸、硝酸，pH 降到更低，就成了酸雨。酸雨會侵蝕大理石建築、酸化土壤與湖泊，影響植物與水生生物。減少化石燃料燃燒、為廢氣脫硫，是從源頭控制酸雨的方法。</p>
+<p>土壤太酸時農民撒石灰（氧化鈣或碳酸鈣）中和；水族箱、游泳池也要監測 pH。指示劑如石蕊、酚酞在不同 pH 呈現不同顏色，可用來粗略判斷酸鹼；精確測量則用 pH 計。要注意強酸強鹼都有腐蝕性，鹼性清潔劑傷皮膚的程度不輸酸，稀釋濃硫酸時應把酸加入水並攪拌，避免放熱噴濺。</p>
+<p>中和反應不代表「酸鹼消失變成沒事」：生成的鹽可能仍影響環境，過量胃藥也會干擾消化。判讀酸鹼題時，先看氫離子與氫氧根誰多，再看 pH 變化方向，最後才談應用與風險。</p>`,
+guide:`<p>判讀 pH 題記住三件事：小於 7 酸性、大於 7 鹼性、差 1 代表氫離子濃度差 10 倍。加酸使 pH 下降，加鹼使 pH 上升；中和不必然恰好到 pH 7，取決於酸鹼的量與強弱。</p><p>易混淆對照：酸性強弱與濃度不同，稀鹽酸 pH 可能比濃醋酸高；正常雨水本來就微酸，酸雨指的是酸性明顯更強。石蕊遇酸變紅、遇鹼變藍，酚酞遇鹼變紅、遇酸無色，別記反。</p>`,
+points:['酸釋放氫離子，鹼釋放氫氧根離子','pH 為對數尺度，差 1 為濃度差 10 倍','酸鹼中和生成鹽與水','酸雨源於硫、氮氧化物溶入雨水'],
+quiz:{q:'甲溶液 pH＝2，乙溶液 pH＝5。甲的氫離子濃度約為乙的幾倍？若在乙中加入鹼性物質，pH 如何變化？',a:'pH 差 3，氫離子濃度差 10 的 3 次方，約 1000 倍，甲較酸。加入鹼會中和氫離子，pH 上升，酸性減弱。'}},
+
+{t:'鐵會生鏽，電池會放電：氧化還原的兩面',tag:'氧化與還原',src:'原創科普選文',mins:8,
+body:`<p>腳踏車淋雨幾週，鏈條冒出紅褐色鏽斑；手機電池充放電上千次，容量慢慢衰退。看似無關的兩件事，背後都是氧化還原反應：物質之間電子轉移，一方失去電子被氧化，另一方得到電子被還原。生鏽是失控的氧化，電池則是把氧化還原「管束」起來，讓電子乖乖走電線做功。</p>
+<p>鐵生鏽需要氧氣與水同時存在。鐵原子失去電子形成鐵離子，氧氣得到電子，最終生成疏鬆多孔的氧化鐵水合物，也就是鐵鏽。鏽層不像鋁表面的氧化鋁那樣緻密保護，反而讓水分與氧氣繼續滲入，腐蝕一路向內。海邊鹽分提高導電性，加速鏽蝕，這就是沿海金屬特別容易壞的原因。</p>
+<p>防鏽方法都圍繞著隔絕或犧牲：油漆、鍍鋅、塗油隔開水與氧；不鏽鋼加入鉻形成緻密氧化層；在船體或地下管線旁接上鋅、鎂等更活潑的金屬，讓它們先被氧化，保護主體，稱為犧牲陽極。金屬活性愈大，愈容易失去電子被氧化。</p>
+<ul><li>氧化：失去電子（或與氧結合）</li><li>還原：得到電子（或失去氧）</li><li>還原劑：使他人還原，自己被氧化</li><li>氧化劑：使他人氧化，自己被還原</li></ul>
+<p>電池把氧化與還原分開在兩極進行。放電時，負極材料被氧化釋出電子，電子經外電路流向正極，在正極發生還原反應；電子流動就是電流，能驅動手機與馬達。充電則是外加電壓把反應逆推回去。鋰電池容量衰退，是副反應與材料劣化累積的結果，過熱、過充都會加速。</p>
+<p>燃燒、呼吸作用、漂白、食物褐變，也都有氧化還原的影子。蘋果切開變褐，是酚類物質被氧氣氧化；加檸檬汁（抗氧化劑）可減緩。理解電子轉移，就能把鏽蝕、電池、燃燒串成同一條線，而不是三個要背的章節。</p>`,
+guide:`<p>判讀氧化還原先找電子流向：失電子是氧化、得電子是還原，兩者必同時發生。電池放電時負極氧化、正極還原；電解時則由外加電源驅動非自發反應。</p><p>易混淆對照：氧化劑本身被還原，還原劑本身被氧化，名稱指的是它對「對方」的作用。生鏽需要水與氧，缺一不可；鋁的氧化層緻密保護，鐵鏽疏鬆不保護，兩者結果相反。</p>`,
+points:['氧化失電子、還原得電子，必同時發生','鐵生鏽需氧與水，鹽分加速鏽蝕','電池放電：負極氧化、正極還原，電子經外電路做功','防鏽：隔絕水氧、合金、犧牲陽極'],
+quiz:{q:'在鐵橋上加裝鋅塊防鏽，鋅與鐵何者被氧化？這種方法稱為什麼？',a:'鋅活性大於鐵，鋅先失去電子被氧化，鐵得到保護。此法稱為犧牲陽極（陰極保護），利用更活潑金屬代替主體腐蝕。'}}
+];
+
+const readingsBiology=[
+{t:'細胞裡的發電廠：粒線體與能量貨幣',tag:'細胞與能量',src:'原創科普選文',mins:8,
+body:`<p>跑完八百公尺，腿痠、心跳加速、呼吸急促。肌肉細胞在短時間內需要大量能量，這些能量主要由粒線體供應。粒線體常被稱為細胞的發電廠，它把葡萄糖等養分逐步氧化分解，釋放的能量轉存進一種叫 ATP 的分子裡。ATP 就像細胞通用的能量貨幣，哪裡需要做功，就在哪裡花用。</p>
+<p>細胞取得能量的路徑分幾步。葡萄糖先在細胞質中經糖解作用拆成較小分子，產生少量 ATP；接著產物進入粒線體，經一系列反應被徹底氧化成二氧化碳與水，產生多得多的 ATP。整個有氧呼吸需要氧氣，這正是運動時呼吸與心跳加快的原因：把氧氣更快送到肌肉，並帶走二氧化碳。</p>
+<p>氧氣不足時，細胞也能暫時應急。劇烈運動初期，肌肉細胞進行無氧的乳酸發酵，快速產生少量 ATP，同時累積乳酸，伴隨痠痛感。酵母菌在無氧時則進行酒精發酵，產生酒精與二氧化碳，釀酒與發麵都靠它。發酵產能效率低，卻能在缺氧時救急。</p>
+<table><tr><th>路徑</th><th>發生位置</th><th>需氧與否</th><th>ATP 產量（相對）</th></tr><tr><td>糖解作用</td><td>細胞質</td><td>不需氧</td><td>少</td></tr><tr><td>有氧呼吸後段</td><td>粒線體</td><td>需氧</td><td>多</td></tr><tr><td>乳酸發酵</td><td>細胞質</td><td>不需氧</td><td>少</td></tr></table>
+<p>植物細胞除了粒線體，還有葉綠體。葉綠體行光合作用，把光能轉成化學能存進葡萄糖；粒線體再把葡萄糖的能量釋放出來供細胞使用。植物白天光合作用大於呼吸作用，淨釋放氧氣；夜晚沒有光，仍持續呼吸。動物沒有葉綠體，必須靠攝食取得現成的有機物。</p>
+<p>粒線體有自己的 DNA 與雙層膜，科學家推測它源自遠古被吞入細胞的細菌，經長期共生演化而來，稱為內共生理論。理解細胞能量，就能串起呼吸、光合、發酵與生態系的能量流動——這是生物科最核心的一條主線。</p>`,
+guide:`<p>判讀能量題先分清方向：光合作用把光能存入有機物，呼吸作用把有機物能量釋放成 ATP，兩者在物質上大致相反。ATP 是直接供能的分子，葡萄糖是儲存與運輸的形式。</p><p>易混淆對照：植物也會呼吸，不只是動物；光合作用只在有光時進行，呼吸作用日夜都進行。發酵不需氧但產能少，有氧呼吸產能多但需要氧氣與粒線體參與後段反應。</p>`,
+points:['粒線體進行有氧呼吸後段，產生大量 ATP','糖解作用在細胞質進行，不需氧','發酵是缺氧時的應急產能方式，效率低','葉綠體行光合作用，粒線體行呼吸作用，植物兩者皆有'],
+quiz:{q:'短跑衝刺時肌肉痠痛、呼吸急促。請用細胞產能的觀點說明兩個原因。',a:'衝刺需能快，氧氣供應不及，肌肉細胞進行乳酸發酵快速產 ATP，乳酸累積伴隨痠痛；同時身體加快呼吸與心跳，提高氧氣輸送以支持有氧呼吸產能並排除二氧化碳。'}},
+
+{t:'血型為什麼分 A、B、O：遺傳的排列組合',tag:'遺傳',src:'原創科普選文',mins:7,
+body:`<p>捐血前要驗血型，輸錯血可能致命。人的 ABO 血型由一對等位基因決定，常見的等位基因有三種：I^A、I^B 與 i。每個人從父母各得到一個，組合出六種基因型，卻只表現四種血型：A 型、B 型、AB 型與 O 型。關鍵在顯隱性關係：I^A 與 I^B 對 i 都是顯性，彼此之間則是共顯性，同時存在時兩種特徵都表現。</p>
+<p>舉例來說，基因型 I^A i 的人表現 A 型，因為 I^A 蓋過 i；I^A I^B 的人是 AB 型，紅血球表面同時有 A 與 B 抗原；只有 ii 的人才是 O 型。父母都是 A 型，孩子卻可能是 O 型，只要父母都是 I^A i 的帶因者，各把 i 傳給孩子。這類「父母沒有、孩子卻出現」的現象，正是隱性遺傳的標誌。</p>
+<table><tr><th>基因型</th><th>表現型（血型）</th><th>紅血球抗原</th></tr><tr><td>I^A I^A、I^A i</td><td>A 型</td><td>A 抗原</td></tr><tr><td>I^B I^B、I^B i</td><td>B 型</td><td>B 抗原</td></tr><tr><td>I^A I^B</td><td>AB 型</td><td>A、B 抗原</td></tr><tr><td>ii</td><td>O 型</td><td>無 A、B 抗原</td></tr></table>
+<p>輸血相容與血漿中的抗體有關。A 型血漿有抗 B 抗體，輸入 B 型血會使紅血球凝集。O 型紅血球沒有 A、B 抗原，較不易被受血者抗體攻擊，常被稱為萬用供血者；AB 型血漿缺乏抗 A、抗 B 抗體，常被稱為萬用受血者。但臨床輸血仍須交叉配對檢驗，不能只靠口訣，Rh 血型等其他系統也要考慮。</p>
+<p>遺傳的本質是配子形成時等位基因分離、受精時重新組合。孟德爾用豌豆雜交歸納出分離律與自由組合律，後來發現基因位於染色體上。顯性不等於常見，隱性也不等於不重要；族群中某等位基因的頻率，取決於演化與遺傳漂變等多重因素。</p>
+<p>學測遺傳題常給家系圖或雜交結果，要考生反推基因型。方法不外乎：先找隱性表現者確定其基因型，再逐代往上推；機率計算則用棋盤格或分枝法，注意「至少一個」這類問法要用 1 減去相反事件。</p>`,
+guide:`<p>判讀家系圖先找「無中生有」：父母正常、孩子出現性狀，通常是隱性遺傳，父母皆為帶因者。共顯性（如 AB 型）與不完全顯性（如粉紅花）要分清：前者兩種特徵同時表現，後者表現中間型。</p><p>易混淆對照：基因型是遺傳組成，表現型是實際表現；同表現型可能有多種基因型。顯性基因不一定頻率較高，O 型在許多族群反而最常見。</p>`,
+points:['ABO 血型為複等位基因，I^A 與 I^B 共顯性、對 i 顯性','配子形成時等位基因分離，受精時重新組合','隱性性狀可在帶因者父母的孩子身上出現','輸血相容與紅血球抗原、血漿抗體有關'],
+quiz:{q:'父親 A 型、母親 B 型，孩子是 O 型。請推測父母的基因型，並說明孩子 O 型的機率。',a:'孩子 ii，兩個 i 分別來自父母，故父親為 I^A i、母親為 I^B i。兩人各有二分之一機率傳出 i，孩子為 ii 的機率為四分之一。'}},
+
+{t:'抗生素為什麼愈用愈沒效：演化正在發生',tag:'演化',src:'原創科普選文',mins:8,
+body:`<p>幾十年前一劑盤尼西林能治好的感染，如今有些細菌卻怎麼用藥都壓不下來。抗藥性不是細菌「學聰明」了，而是演化的結果：細菌族群中本來就存在少數帶有抗藥基因的個體，抗生素殺死大多數敏感菌，卻讓抗藥菌存活繁殖，下一代中抗藥比例大幅上升。藥物成了篩選壓力，把族群推向抗藥。</p>
+<p>達爾文的天擇說包含三個要素：個體間有變異、變異可遺傳、適應環境者留下較多後代。細菌繁殖極快，數十分鐘一代，加上突變與基因水平轉移，抗藥基因擴散特別迅速。濫用抗生素——感冒亂吃、療程未吃完自行停藥、畜牧業大量使用——都在加速這個篩選過程。</p>
+<p>演化不是朝向「更高等」的階梯，而是族群基因頻率隨環境改變。環境變了，原本不利的變異可能變有利：抗藥基因在沒藥時可能拖慢細菌生長，一旦用藥卻成了救命符。鐮刀型紅血球在瘧疾流行區較常見，也是類似的平衡：帶因者對瘧疾較有抵抗力。</p>
+<ul><li>變異來源：突變、基因重組、水平基因轉移</li><li>篩選壓力：抗生素、農藥、氣候、掠食者</li><li>結果：適應者比例上升，族群基因頻率改變</li><li>時間尺度：細菌數日可見，人類需許多世代</li></ul>
+<p>化石、解剖構造、胚胎發育與 DNA 序列，都為演化提供證據。不同物種的同源器官（如人手、蝙蝠翼、鯨鰭骨骼排列相似）顯示共同祖先；DNA 差異愈小，親緣通常愈近。演化解釋的是多樣性的由來：同一祖先在不同環境中分化，累積差異，最終形成新物種。</p>
+<p>理解演化有直接的公共衛生意義：抗生素只在細菌感染時使用、依醫囑完成療程、接種疫苗減少感染機會、醫院落實感染管制，都是在減緩篩選壓力。演化不是課本裡的過去式，它每天在醫院、農田與我們的身體裡進行。</p>`,
+guide:`<p>判讀演化題先分清「個體適應」與「族群演化」：個體不會因為需要而產生變異，變異先存在，環境再篩選。正確敘述是「抗藥菌被篩選下來」，錯誤敘述是「細菌為了抵抗藥物而突變」。</p><p>易混淆對照：天擇作用在表現型，結果改變族群基因頻率；突變是隨機的，不由環境「引導方向」。演化沒有預定目標，適應是相對當下環境而言。</p>`,
+points:['天擇三要素：變異、可遺傳、差異繁殖成功','變異隨機產生，環境負責篩選','抗藥性是族群基因頻率改變的演化現象','同源器官與 DNA 證據支持共同祖先'],
+quiz:{q:'有人說「細菌為了活下去，所以產生抗藥突變」。這句話錯在哪裡？請改成正確敘述。',a:'突變隨機發生，不由需求引導。正確敘述：族群中原本存在的少數抗藥變異個體，在抗生素篩選下存活繁殖，使抗藥基因頻率上升。'}},
+
+{t:'一塊濕地為什麼能養活那麼多生命',tag:'生態',src:'原創科普選文',mins:7,
+body:`<p>清晨的濕地水面霧氣未散，鷺鷥在淺水邊踱步，水下有魚苗與蝦蟹，泥裡藏著螺貝與水生昆蟲，岸邊蘆葦隨風搖曳。一塊濕地看似只是「一灘水」，卻是生產力極高的生態系：充足的水分、陽光與養分，讓藻類與水生植物大量行光合作用，成為整個食物網的能量基礎。</p>
+<p>生態系由生物與非生物環境組成。生產者（植物、藻類）把光能固定成有機物；消費者依序攝食，初級消費者吃植物，次級消費者吃初級消費者；分解者（細菌、真菌）把遺體與排泄物分解回無機養分，讓物質循環再利用。能量沿食物鏈流動時，每一層大約只有約十分之一傳到下一層，其餘以呼吸、熱等形式散失，這限制了食物鏈的長度。</p>
+<table><tr><th>營養階層</th><th>濕地例子</th><th>能量來源</th></tr><tr><td>生產者</td><td>藻類、蘆葦</td><td>光合作用</td></tr><tr><td>初級消費者</td><td>螺、浮游動物、草食魚</td><td>攝食生產者</td></tr><tr><td>次級消費者</td><td>小魚、蝦、青蛙</td><td>攝食初級消費者</td></tr><tr><td>高階消費者</td><td>鷺鷥、猛禽</td><td>攝食其他消費者</td></tr></table>
+<p>濕地還提供許多生態服務：洪水時蓄水緩衝、植物根系與微生物過濾污染物、泥炭與土壤儲存碳、提供魚蝦育幼場所。紅樹林的呼吸根與胎生苗，是適應潮間帶缺氧與鹽分的演化結果。濕地消失不只是少一塊地，而是食物網、漁業資源與防洪能力一起受損。</p>
+<p>物質循環與能量流動不同：碳、氮、水等物質在生物與環境間循環利用，能量則單向流動、逐層散失，必須不斷由太陽補充。外來種入侵、優養化（養分過多使藻類暴增、耗氧）都會打亂平衡。福壽螺、布袋蓮在台灣水域造成的問題，都是生態平衡被破壞的例子。</p>
+<p>學測生態題常給食物網圖或族群數量變化圖，判讀關鍵是：誰吃誰、移除某物種後連鎖影響為何、能量傳遞效率如何限制數量。把圖中的箭頭方向看清楚——箭頭通常指向攝食者，代表能量流向——許多題目就迎刃而解。</p>`,
+guide:`<p>判讀食物網先確認箭頭方向（多指向吃的一方，即能量流向），再推演移除或增加某物種的連鎖效應。能量金字塔必為正金字塔，數量金字塔則不一定。</p><p>易混淆對照：物質可循環、能量單向流動；分解者不是可有可無，沒有它們養分無法回到生產者。優養化的主因是氮、磷過多，藻類暴增後死亡分解耗氧，導致魚類缺氧。</p>`,
+points:['生態系含生產者、消費者、分解者與非生物環境','能量沿食物鏈逐層遞減，傳遞效率約十分之一','物質循環利用，能量單向流動需太陽補充','濕地具蓄洪、淨水、育幼與固碳等功能'],
+quiz:{q:'濕地中鷺鷥數量大減，數月後小魚變多、浮游動物變少。請用食物鏈關係解釋。',a:'鷺鷥捕食小魚，鷺鷥減少使小魚被捕食壓力降低而變多；小魚大量攝食浮游動物，使浮游動物減少。這是高階消費者移除後的連鎖效應。'}}
+];
+
+const readingsEarth=[
+{t:'地震為什麼總在那幾條線上：板塊運動',tag:'地球構造',src:'原創科普選文',mins:8,
+body:`<p>打開世界地震分布圖，震央不是隨機散布，而是集中成幾條帶狀：環太平洋一圈、從地中海延伸到喜馬拉雅與印尼。台灣正位於環太平洋地震帶上，地震頻繁不是運氣差，而是地理位置使然。這些帶狀分布，正是板塊邊界的位置。</p>
+<p>地球最外層的岩石圈分裂成十幾塊板塊，漂浮在較軟、能緩慢流動的軟流圈之上。板塊彼此相對運動，在邊界處擠壓、拉張或錯動。台灣位於歐亞板塊與菲律賓海板塊交界，菲律賓海板塊以每年數公分的速率向西北推擠，造成台灣島隆起、山脈高聳，也累積了地殼應力。</p>
+<p>應力累積到岩石承受不住時，斷層突然錯動，釋放能量形成地震波。地震波分縱波（P波，速度較快、振動方向與傳播方向平行）與橫波（S波，較慢、振動方向垂直傳播），兩者到達時間差可用來估計震央距離。芮氏規模每增加 1，釋放能量約增加 32 倍；規模 7 與規模 5 的能量差距約一千倍。</p>
+<table><tr><th>板塊邊界類型</th><th>相對運動</th><th>典型地形與現象</th></tr><tr><td>聚合型</td><td>互相擠壓</td><td>山脈、海溝、火山、強震</td></tr><tr><td>張裂型</td><td>互相分離</td><td>中洋脊、裂谷、新海洋地殼</td></tr><tr><td>錯動型</td><td>水平錯開</td><td>轉形斷層、淺層地震</td></tr></table>
+<p>板塊學說整合了許多證據：大陸海岸形狀的拼合、不同大陸相同化石、古地磁紀錄、海底擴張與地磁條紋。海洋地殼在中洋脊生成、向兩側擴張，最終在海溝隱沒回地函，地球表面因此不斷更新，海洋地殼年齡大多不超過約兩億年，遠比大陸地殼年輕。</p>
+<p>地震無法精確預測時間，但可由斷層分布、歷史紀錄與建築耐震設計降低災害。台灣的地震預警系統利用電波比地震波快的原理，在強烈搖晃到達前爭取數秒至數十秒。理解板塊，不只是背地名，而是理解我們腳下這座島為什麼長成今天的樣子。</p>`,
+guide:`<p>判讀板塊題先由地形與現象反推邊界類型：海溝與火山島弧多為聚合隱沒，中洋脊為張裂，水平錯動為轉形。地震規模是對數尺度，能量差異用 32 的倍數估算。</p><p>易混淆對照：震央是地表投影點，震源是地下錯動起始處，震源深度影響災害程度。規模描述釋放能量，震度描述各地搖晃與損害程度，同一地震規模只有一個、震度各地不同。</p>`,
+points:['岩石圈分為板塊，在軟流圈上緩慢移動','地震與火山集中於板塊邊界','台灣位於歐亞與菲律賓海板塊聚合邊界','規模每增 1，能量約增 32 倍；規模與震度不同'],
+quiz:{q:'某地規模 6 地震與規模 4 地震相比，釋放能量約為幾倍？兩地震度是否必然相同？',a:'規模差 2，能量約 32×32，約 1000 倍。震度受距離、深度、地質影響，各地不同，規模相同或不同都不能直接推定某地震度。'}},
+
+{t:'颱風是怎麼長大的：熱帶海洋的熱機',tag:'大氣與天氣',src:'原創科普選文',mins:8,
+body:`<p>每年夏秋之交，台灣人最關心的天氣名詞就是颱風。它從熱帶海洋上的一團雷雨雲，逐漸組織成直徑數百公里、中心有颱風眼的巨大渦旋，帶來狂風暴雨。颱風本質上是一台靠海洋熱量運轉的熱機：溫暖海水蒸發提供水氣，水氣上升凝結釋放潛熱，加熱空氣使其繼續上升，循環自我強化。</p>
+<p>颱風形成需要幾個條件：海水溫度約攝氏 26.5 度以上且暖水層夠深、足夠的水氣、大氣上下層風速差異小（垂直風切小）、以及地球自轉產生的科氏力讓氣流偏轉成渦旋。赤道附近科氏力太弱，颱風難以形成；北半球颱風逆時針旋轉，南半球則順時針。</p>
+<p>成熟颱風的結構分三部分：中心颱風眼風平浪靜、雲層稀少；眼牆是風雨最強的環狀區，上升氣流最旺盛；外圍螺旋雨帶一波波掃過，帶來間歇性豪雨。颱風登陸後失去海洋水氣與熱量供應，加上地形摩擦，通常逐漸減弱，但殘餘水氣遇山地抬升，仍可能造成嚴重豪雨與土石流。</p>
+<ul><li>能量來源：暖海水蒸發的水氣凝結釋放潛熱</li><li>旋轉方向：北半球逆時針、南半球順時針（科氏力）</li><li>颱風眼：下沉氣流、風雨小</li><li>眼牆：上升氣流最強、風雨最大</li></ul>
+<p>台灣地形讓颱風影響更複雜。中央山脈會破壞颱風結構、使路徑偏折，也讓迎風面降雨驚人；背風面則可能出現焚風。颱風帶來的雨水是台灣重要的水資源，豐水期水庫進帳多靠颱風與梅雨，但短時間強降雨也造成洪災。這種「既需要又害怕」的關係，是台灣氣候的寫照。</p>
+<p>氣象預報用衛星雲圖、雷達與數值模式追蹤颱風，路徑預報近年大幅進步，但強度與降雨量仍較難精確。判讀颱風資訊時，要分清警戒區域、預估雨量與風力級數各自代表什麼，而不是只看「幾級颱風」一個數字。</p>`,
+guide:`<p>判讀颱風題先抓能量來源（海洋潛熱）與旋轉方向（科氏力）。衛星雲圖上眼牆最亮白、雲頂最高，代表對流最旺盛；颱風眼則相對晴空。</p><p>易混淆對照：颱風眼風平浪靜不代表颱風結束，眼牆隨後掃過風雨更強。颱風減弱不等於災害結束，豪雨與土石流常在登陸後發生。季風是季節性大尺度風系，與颱風的渦旋系統不同。</p>`,
+points:['颱風靠暖海水水氣凝結釋放潛熱維持','科氏力使北半球颱風逆時針旋轉','颱風眼平靜、眼牆風雨最強','登陸後減弱但豪雨災害仍可能嚴重'],
+quiz:{q:'颱風中心通過某地上空時，風雨短暫停歇，隨後又狂風暴雨。這是為什麼？',a:'颱風眼為下沉氣流區，風雨小；眼通過後，另一側眼牆的強烈上升氣流與狂風暴雨接著掃過，風向也會反轉，故風雨再起。'}},
+
+{t:'黑潮：台灣東邊那條溫暖的海洋高速公路',tag:'海洋',src:'原創科普選文',mins:7,
+body:`<p>台灣東海岸的海水，即使在冬天也不算太冷，漁民世代追逐的鮪魚、鬼頭刀，也與一股強勁洋流有關。這就是黑潮：源自赤道附近的北赤道洋流，沿菲律賓東岸北上，流經台灣東部，再往日本方向前進。因海水清澈、浮游生物較少，陽光下呈深藍近黑色，故名黑潮。</p>
+<p>洋流是海水大規模的定向流動，主要由風吹拂與地球自轉偏向驅動，陸地形狀再加以導引。黑潮寬約一百公里、流速可達每秒約 1 公尺上下，流量巨大，攜帶大量熱量往高緯度輸送，調節東亞沿岸氣候，使日本沿岸比同緯度其他地區溫暖。</p>
+<p>洋流與漁業、氣候、生態緊密相連。黑潮邊緣與沿岸水混合處，養分較豐富，浮游生物滋生，吸引魚群聚集，形成漁場。台灣東部洄游魚類的季節，正與黑潮水溫與位置變化有關。洋流也會攜帶海洋生物幼體，影響物種分布；海漂垃圾同樣沿洋流長距離移動，海洋污染因此無國界。</p>
+<table><tr><th>洋流類型</th><th>水溫特徵</th><th>對沿岸氣候影響</th><th>例子</th></tr><tr><td>暖流</td><td>水溫高於周圍</td><td>增溫增濕</td><td>黑潮、灣流</td></tr><tr><td>寒流</td><td>水溫低於周圍</td><td>降溫減濕、易起霧</td><td>親潮、加利福尼亞洋流</td></tr></table>
+<p>海水的溫度與鹽度決定密度，深層海水因密度大而下沉，形成全球溫鹽環流，像一條緩慢的輸送帶，調節全球熱量與碳循環。表層洋流受風驅動、速度較快；深層環流速度極慢，一滴水繞行全球可能需上千年。聖嬰現象則是太平洋赤道海溫異常，牽動全球天氣與漁業。</p>
+<p>判讀海洋題時，先分清表層風驅洋流與深層溫鹽環流，再看暖流寒流對氣候與漁場的影響。台灣四面環海，黑潮、台灣海峽的潮流與季風，共同塑造了島嶼的氣候、漁業與生態。</p>`,
+guide:`<p>判讀洋流題先看流向與緯度：由低緯流向高緯多為暖流，反之多為寒流。再推論沿岸氣候：暖流增溫增濕，寒流降溫、易形成海霧與乾燥氣候。</p><p>易混淆對照：潮汐是月球引力造成的週期漲退，洋流是持續定向流動，兩者不同。黑潮水清澈養分少，漁場多在黑潮與沿岸水交會的邊緣，而非黑潮中心。</p>`,
+points:['表層洋流主要由風與科氏力驅動','黑潮為暖流，流經台灣東部往日本','暖流增溫增濕，寒流降溫減濕','深層溫鹽環流由溫度鹽度造成的密度差驅動'],
+quiz:{q:'為什麼黑潮中心漁獲不算多，黑潮邊緣反而常成漁場？',a:'黑潮海水清澈、養分與浮游生物較少；邊緣與沿岸水混合，養分較豐富，浮游生物滋生，吸引魚群聚集覓食，形成漁場。'}},
+
+{t:'月亮為什麼有圓缺，潮汐為什麼一天兩次',tag:'天文',src:'原創科普選文',mins:8,
+body:`<p>農曆初一幾乎看不到月亮，十五月圓如盤，之後又逐漸虧缺。月相變化不是月亮本身在變形，而是太陽照亮月球的那一半，隨月球繞地球公轉，我們從不同角度觀看的結果。當月球位於太陽與地球之間，亮面背對我們，是新月；月球在地球另一側，亮面正對我們，是滿月。</p>
+<p>月球公轉一圈約 27.3 天，但月相週期（朔望月）約 29.5 天。差別在於地球同時繞太陽公轉，月球要多走一段路，才能回到與太陽相同的相對位置。農曆以朔望月定月、以節氣校正年份，是陰陽合曆；中秋節在農曆八月十五，理論上接近滿月，但實際最圓時刻可能差一兩天。</p>
+<p>潮汐主要由月球引力造成。月球對地球近側海水的引力較強、遠側較弱，這種引力差使海水在近月側與背月側各隆起一處。地球自轉一圈，沿岸地區大致經歷兩次漲潮與兩次退潮，週期約 24 小時 50 分鐘，每天漲潮時刻約晚 50 分鐘，正是月球公轉的效應。</p>
+<table><tr><th>月相</th><th>日、地、月位置</th><th>潮汐特徵</th></tr><tr><td>新月（朔）</td><td>月球在日地之間</td><td>大潮，潮差大</td></tr><tr><td>上弦月</td><td>日地月約成直角</td><td>小潮，潮差小</td></tr><tr><td>滿月（望）</td><td>地球在日月之間</td><td>大潮，潮差大</td></tr><tr><td>下弦月</td><td>日地月約成直角</td><td>小潮，潮差小</td></tr></table>
+<p>太陽引力也影響潮汐，雖距離遠，仍有約月球一半不到的效應。新月與滿月時日、月引力方向一致，疊加成大潮；上弦、下弦時兩者方向垂直，部分抵消成小潮。日食發生在新月、月食發生在滿月，但因月球軌道面與黃道面有傾角，不是每個月都有食。</p>
+<p>四季成因則與地軸傾斜有關：地軸傾斜約 23.5 度，地球公轉時南北半球受光角度與晝長改變，形成季節。把月相、潮汐、四季放在一起看，都是天體相對位置與運動的幾何結果；學測天文題多半考圖形判讀，先標出太陽方向與天體位置，答案往往就清楚了。</p>`,
+guide:`<p>判讀月相圖先找太陽光方向，亮面永遠朝向太陽；再看從地球望去亮面比例。傍晚西方見到的眉月是農曆月初，清晨東方見到的是月末殘月。</p><p>易混淆對照：月相週期約 29.5 天，月球公轉週期約 27.3 天，差別來自地球公轉。四季主因是地軸傾斜，不是日地距離遠近；北半球冬季時地球反而接近近日點附近。</p>`,
+points:['月相由日、地、月相對位置決定，亮面朝向太陽','朔望月約 29.5 天，長於月球公轉 27.3 天','潮汐源於月球引力差，一天約兩次漲退','大潮在朔望、小潮在上下弦；四季源於地軸傾斜'],
+quiz:{q:'今天滿月且出現大潮。約一週後月相與潮差大致如何？',a:'約一週後為下弦月，日、地、月約成直角，太陽與月球引潮力部分抵消，潮差較小，為小潮。'}}
+];
+
+/* 課文選讀內容來源：readings-social.js（已整合） */
+// 致知學堂・社會科課文選讀（歷史／地理／公民）
+// 全原創自寫導讀與案例；歷史篇所引短句為公版史料節錄，地理數據為約略常識值並於文中標明。
+const readingsHistory=[
+{t:'「台灣固無史也」？讀連橫《台灣通史》序',tag:'台灣史・史料判讀',src:'公版史料節錄＋自寫導讀',mins:8,body:`<p><strong>先想一個問題：</strong>一本書的序言，能不能當成歷史證據？序言通常是作者親自說明「我為什麼寫這本書、我怎麼看這段歷史」的地方，它最能證明作者的立場與時代氛圍，卻不一定能直接證明書中敘述的每件事都屬實。讀史料的第一步，就是先分清楚：這份材料最適合回答哪一種問題。</p><p><strong>背景。</strong>連橫（1878—1936）是台南文人，台灣在1895年因《馬關條約》割讓給日本之後，他憂心台灣的歷史記憶將在殖民統治下逐漸消失，於是歷經多年蒐集資料，寫成《台灣通史》，1918年開始刊行，1920年全書出版。這是第一部由台灣人自己撰寫、系統整理台灣歷史的通史，在當時具有保存文化記憶的意義。</p><p><strong>史料節錄（公版）：</strong>連橫在序言開頭寫道：「台灣固無史也，荷人啟之，鄭氏作之，清代營之，開物成務，以立我丕基。至於今三百有餘年矣。」短短幾句，他把台灣歷史的起點放在荷蘭人來台（1624年）之後，依序是鄭氏政權、清朝統治，認為是這些政權的經營，才奠定了台灣的基礎。</p><p><strong>判讀一：誰在說話，說給誰聽？</strong>連橫是受漢學教育成長的文人，寫作對象主要是讀漢文的台灣知識分子。他用「我丕基」這樣的詞，把台灣的過去寫成「我們的根基」，在日本統治之下，這是一種認同的表態：台灣人有自己的歷史，不是殖民者的附屬品。理解這層用意，才能明白序言為什麼寫得如此慷慨激昂。</p><p><strong>判讀二：這句話排除了誰？</strong>「台灣固無史也」並不是說1624年以前台灣沒有人居住。原住民族早在數千年前就在這座島上生活、遷徙、貿易，有自己的口傳歷史與社會組織。連橫的說法反映的是當時漢人知識分子的史觀：以文字記載、政權更迭作為「歷史」的標準，於是原住民族的過去被放在歷史之外。今日的歷史研究會提醒我們：沒有文字記錄，不等於沒有歷史；口述傳統、考古遺址、語言與地名，都是重建過去的證據。</p><p><strong>判讀三：能證明什麼，不能證明什麼？</strong>這段序言能有力證明的是：日治時期一部分台灣知識分子如何理解自己的過去、如何用歷史書寫回應殖民統治。它不能單獨證明荷蘭人來台之前的台灣「什麼都沒有」，也不能證明鄭氏、清代的經營對所有居民都是好事——對原住民族與部分漢人移民而言，政權擴張同時伴隨土地流失與衝突。同一段過去，不同位置的人會有不同經驗，這正是史料判讀要同時看「作者位置」的原因。</p>`,guide:`<p><strong>判讀引導：</strong>遇到序言、宣言、回憶錄這類材料，先問三件事：作者是誰、寫於何時、想說服誰。連橫寫序的年代是日治時期，這個時間點決定了他的寫作動機；若把序言誤認為清代文獻，整個判讀就會錯位。</p><p><strong>易混淆對照：</strong>「一手史料」不等於「完全可信」，「二手著作」也不等於「沒有價值」。《台灣通史》對荷蘭、鄭氏、清代事件的敘述是二手整理，需要與檔案對照；但它的序言本身，對於研究日治時期台灣人的歷史意識，卻是珍貴的一手材料。判斷史料價值，要先看你要問的問題是什麼。</p><p><strong>考試提醒：</strong>學測常給一段史料，再問作者立場或時代背景。作答時不要只抄原文，要把「關鍵詞」連回時代：例如由「荷人啟之，鄭氏作之，清代營之」的政權序列，可推知作者以漢人政權為主軸；由出版年代在日治時期，可推知保存記憶的動機。</p>`,points:['史料判讀三問：作者、年代、對象','一手／二手史料的價值取決於所問的問題','漢人中心史觀與原住民族歷史的再認識','日治時期台灣知識分子的文化保存行動'],quiz:{q:'若考題引「台灣固無史也，荷人啟之」一句，問這句話最能反映什麼，下列判讀何者最恰當？（A）1624年以前台灣無人居住（B）作者以政權與文字記載作為歷史起點的判準（C）荷蘭人是台灣最早的居民（D）連橫否定鄭氏政權的存在',a:'答案是（B）。原住民族早已在台灣生活數千年，（A）（C）與考古及口述證據不符；（D）與原文「鄭氏作之」矛盾。連橫的說法反映漢人知識分子以政權更迭、文字記錄界定「歷史」的史觀，這正是判讀史料立場的關鍵。'}},
+{t:'燕雀與鴻鵠：司馬遷如何寫陳勝',tag:'中國史・史料判讀',src:'公版史料節錄＋自寫導讀',mins:8,body:`<p><strong>先想一個問題：</strong>兩千多年前一個農民說的話，我們今天怎麼會知道？史書裡的對話，常常是史家根據傳聞、檔案與自己的理解重構出來的。讀這類材料時，要分辨哪些是事件骨架、哪些是史家的文學加工與價值判斷。</p><p><strong>背景。</strong>秦始皇統一六國後大興土木、嚴刑峻法，秦二世繼位後統治更加苛暴。西元前209年，一隊被徵發前往漁陽戍守的役夫因大雨延誤行程，依秦法延誤者可能被處死。帶隊的陳勝、吳廣於是在大澤鄉起事，揭開秦末反抗的序幕。司馬遷在約一百年後寫《史記》，把陳勝列入「世家」——那是記載諸侯王的體例——本身就傳達了評價。</p><p><strong>史料節錄（公版）：</strong>《史記・陳涉世家》寫年輕時的陳勝替人耕田，對同伴說：「苟富貴，無相忘。」同伴笑他：「若為傭耕，何富貴也？」陳勝嘆道：「嗟乎，燕雀安知鴻鵠之志哉！」起事時他又對眾人說：「王侯將相寧有種乎！」意思是王侯將相難道是天生的嗎？這句話後來成為挑戰世襲秩序的名言。</p><p><strong>判讀一：對話是真的嗎？</strong>陳勝耕田時的私下談話，沒有官方記錄流傳，司馬遷不可能逐字聽見。這類對話很可能是民間傳說與史家塑造人物的手法：用「燕雀與鴻鵠」的對比，預先點出陳勝不甘平凡的性格，讓後面的起事顯得有跡可循。讀史時若把每句對話都當錄音逐字稿，就會誤判史料的性質。</p><p><strong>判讀二：司馬遷的立場。</strong>司馬遷寫《史記》有「究天人之際，通古今之變，成一家之言」的抱負，他同情受壓迫者，也批評暴政。把出身卑微的陳勝放進「世家」，與諸侯王並列，是刻意的安排：陳勝雖敗亡，卻是推翻秦朝的先聲，「其所置遣侯王將相竟亡秦」，功過不能只看成敗。這種安排提醒我們，史書的分類與篇目本身就是一種論述。</p><p><strong>判讀三：能證明什麼？</strong>這篇傳記能證明西漢史家如何評價秦亡與陳勝，也能與其他材料互證秦末役夫起事的基本事實；但陳勝的內心活動、逐字言談，則屬於文學重構，證據力較弱。考試若問「司馬遷為何將陳勝列入世家」，要答的是史家的評價意圖，而不是陳勝真的當過諸侯王。</p>`,guide:`<p><strong>判讀引導：</strong>讀古代傳記，先分三層：事件骨架（何時、何地、發生什麼）、人物言行細節（對話、心理）、史家評論（篇目安排、結尾「太史公曰」）。三層的證據力不同，越是私密的對話，越要保留懷疑。</p><p><strong>易混淆對照：</strong>「陳勝吳廣起事」與「楚漢相爭」不要混為一談：前者是秦末役夫反抗秦朝，後者是秦亡之後劉邦與項羽爭奪天下。陳勝的意義在「首倡」，真正滅秦的是項羽的軍隊、建立漢朝的是劉邦。</p><p><strong>考試提醒：</strong>題目若引「王侯將相寧有種乎」，考點通常不是翻譯，而是這句話挑戰了什麼秩序——世襲的貴賤身分；或問它反映秦末什麼社會矛盾——嚴刑峻法與沉重徭役使平民走投無路。</p>`,points:['史書對話多為重構，需分辨證據層次','《史記》篇目安排反映史家評價','秦末苛政與陳勝吳廣起事的背景','挑戰世襲秩序的思想意義'],quiz:{q:'司馬遷將出身役夫的陳勝列入記載諸侯王的「世家」，最能說明什麼？（A）陳勝曾被秦朝封為諸侯王（B）司馬遷以篇目安排表達對陳勝首倡反秦的評價（C）《史記》記載完全依照官方檔案（D）陳勝最後成功建立了新王朝',a:'答案是（B）。陳勝未曾受封、起事後不久敗亡，（A）（D）不符史實；耕田對話等細節也顯示《史記》並非逐字檔案，（C）錯誤。把陳勝列入世家，是史家藉體例表達評價的典型例子。'}},
+{t:'自主的而非奴隸的：陳獨秀《敬告青年》',tag:'中國近代史・史料判讀',src:'公版史料節錄＋自寫導讀',mins:8,body:`<p><strong>先想一個問題：</strong>一篇寫給年輕人的宣言，能告訴我們什麼？它未必能證明當時所有年輕人都這樣想，卻能清楚顯示作者眼中的社會病症，以及他想推動的方向。宣言類史料，是研究思想變遷的第一手材料。</p><p><strong>背景。</strong>1915年，中華民國成立才三年多，袁世凱正籌劃稱帝，日本提出企圖控制中國的「二十一條要求」，國家處境危急。陳獨秀在上海創辦《青年雜誌》（後改名《新青年》），創刊號第一篇文章就是他親自寫的《敬告青年》，向年輕一代喊話。四年後（1919年）爆發五四運動，這本雜誌成為新文化運動的重要陣地。</p><p><strong>史料節錄（公版）：</strong>陳獨秀提出青年應具備六種特質：「自主的而非奴隸的；進步的而非保守的；進取的而非退隱的；世界的而非鎖國的；實利的而非虛文的；科學的而非想像的。」每一組都是「要什麼、不要什麼」的對比，矛頭指向他認為阻礙中國進步的舊觀念。</p><p><strong>判讀一：對比句式透露的立場。</strong>「自主／奴隸」「科學／想像」這類二分法，顯示作者把傳統與現代放在對立面：舊的是束縛，新的是出路。這種寫法在宣傳上很有力，卻也簡化了現實——傳統文化並非全然負面，科學與人文也不是敵人。判讀宣言時，要看見修辭的力量，也要看見它刻意省略的部分。</p><p><strong>判讀二：為什麼寫給青年？</strong>陳獨秀在文中把青年比作初春、朝日，認為社會的新陳代謝要靠年輕一代。這反映新文化運動知識分子的策略：舊官僚與舊制度難以改變，於是轉向教育與思想啟蒙，先改變人的觀念。後來五四運動以學生為主力走上街頭，與這種訴求對象的選擇密切相關。</p><p><strong>判讀三：能證明什麼，不能證明什麼？</strong>《敬告青年》能證明1915年前後一部分知識分子如何診斷中國的問題、主張用民主與科學（後來被稱為「德先生」與「賽先生」）改造社會。它不能證明當時多數青年已經接受這些主張，更不能證明中國社會已經現代化。思想史料要與發行量、讀者回應、後續運動等證據配合，才能判斷影響範圍。</p>`,guide:`<p><strong>判讀引導：</strong>讀宣言先抓三個訊號：訴求對象（青年）、核心對比（自主對奴隸、科學對想像）、寫作時機（1915年袁世凱稱帝前夕、二十一條危機）。三者連起來，就能推出作者的診斷與策略，而不只是背誦六句口號。</p><p><strong>易混淆對照：</strong>新文化運動與五四運動相關但不同：新文化運動約自1915年起，是思想文化層面的啟蒙（白話文、民主、科學、反傳統禮教）；五四運動是1919年因巴黎和會外交失敗引發的學生愛國示威，隨後擴大為全國性運動。前者是土壤，後者是爆發點。</p><p><strong>考試提醒：</strong>題目引《敬告青年》六義，常問作者主張或時代背景。注意年份：1915年還沒有五四運動，若選項把本文說成五四運動的宣言，就是時間錯置。</p>`,points:['宣言類史料適合研究思想與立場','新文化運動：民主、科學、白話文','新文化運動與五四運動的區別','二分對比修辭的說服力與簡化'],quiz:{q:'陳獨秀1915年發表《敬告青年》，提出「科學的而非想像的」等六義。這篇文章最適合用來證明下列何者？（A）1915年中國多數青年已接受科學思想（B）當時部分知識分子主張以思想啟蒙改造社會（C）五四運動已經爆發並取得勝利（D）袁世凱支持新文化運動',a:'答案是（B）。宣言能證明作者與其陣營的主張，不能直接證明多數人接受，（A）過度推論；1915年五四運動尚未發生，（C）時間錯誤；袁世凱籌劃稱帝，與新文化運動立場對立，（D）錯誤。'}},
+{t:'人生來自由：法國《人權宣言》第一條',tag:'世界史・史料判讀',src:'公版史料節錄（自譯）＋自寫導讀',mins:8,body:`<p><strong>先想一個問題：</strong>一份兩百多年前的宣言，為什麼到今天還被引用？因為它不只記錄一場革命的訴求，還提出一套關於「人應該擁有什麼權利」的主張，後來被寫進許多國家的憲法。讀這類文件，要同時看它的歷史處境與長遠影響。</p><p><strong>背景。</strong>1789年的法國，社會分為三個等級：教士、貴族享有特權，佔人口絕大多數的第三等級（平民）負擔沉重稅賦卻缺乏政治權利。財政危機迫使國王召開三級會議，第三等級代表宣布成立國民議會，隨後巴黎民眾攻佔巴士底獄，革命爆發。同年8月，國民議會通過《人與公民權利宣言》，簡稱《人權宣言》。</p><p><strong>史料節錄（公版原文，自譯）：</strong>宣言第一條寫道：「人生來自由，在權利上平等。社會區別只能建立在公共利益的基礎之上。」短短兩句，前一句宣告天賦的平等，後一句承認社會仍可有區別，但區別的理由必須是公共利益，而不是出身門第。</p><p><strong>判讀一：這句話在反對什麼？</strong>「人生來自由、權利平等」直接挑戰舊制度的世襲特權：貴族身分不再是天生的優越。把它放回1789年的處境，它是革命者向舊秩序發出的宣戰書；但要注意，宣言談的是「人」的普遍權利，實際上當時法國女性、殖民地奴隸並未立即獲得平等政治權利，理想與現實之間存在落差，這也是後來婦女與廢奴運動援引同一原則爭取權利的起點。</p><p><strong>判讀二：宣言與法律的差別。</strong>《人權宣言》本身不是一部可直接執行的法典，而是宣示原則的文件，後來被置於法國憲法之前，成為立法與司法的指導精神。判讀時要分辨「宣示理想」與「落實制度」：宣言通過，不代表社會立刻平等；它提供的是日後改革與爭取權利時可以援引的依據。</p><p><strong>判讀三：與其他文件的對照。</strong>1776年美國《獨立宣言》主張「人人生而平等」並列舉生命、自由與追求幸福等不可剝奪的權利；1789年法國《人權宣言》則更系統地列舉自由、財產、安全與抵抗壓迫等權利，並強調主權在民、法律之前人人平等。兩者都源自啟蒙思想（洛克、盧梭、孟德斯鳩等人的影響），卻因處境不同而重點有別：美國是殖民地爭取獨立，法國是國內推翻特權等級。</p>`,guide:`<p><strong>判讀引導：</strong>讀權利宣言，先問它在反對什麼舊秩序、主張什麼新原則、實際涵蓋了誰。第一條的關鍵不只是「平等」二字，還有後半句對社會區別的限制條件——這正是考試喜歡設陷阱的地方。</p><p><strong>易混淆對照：</strong>《人權宣言》（1789，法國）與《世界人權宣言》（1948，聯合國）名稱相似但時代不同：前者是法國大革命的產物，後者是第二次世界大戰後國際社會的共同宣示。看到年份先定位，再談內容。</p><p><strong>考試提醒：</strong>題目若引第一條，選項常把「權利平等」誤解為「財富完全平均」或「社會不得有任何區別」。原文承認基於公共利益的區別，平等指的是權利地位，不是結果齊頭式平等。</p>`,points:['法國大革命與三級制度的背景','啟蒙思想對權利宣言的影響','宣示理想與落實制度的落差','美法兩份宣言的異同'],quiz:{q:'《人權宣言》第一條說「社會區別只能建立在公共利益的基礎之上」，這句話最能說明什麼？（A）革命者主張廢除一切社會分工（B）宣言承認區別可以存在，但必須有公共利益的理由而非出身特權（C）貴族特權符合公共利益應予保留（D）宣言要求所有人財富完全平均',a:'答案是（B）。宣言反對的是世襲特權這類缺乏正當理由的區別，並未主張消滅一切分工或財富齊頭平等，（A）（D）過度解讀；（C）與革命推翻特權的宗旨相反。'}},
+];
+const readingsGeography=[
+{t:'老街與新市鎮：聚落如何長大',tag:'聚落・案例閱讀',src:'原創案例選文',mins:8,body:`<p><strong>案例情境。</strong>想像一座台灣中型城市：舊城區有一條百年老街，店屋連棟、騎樓相通，廟口是居民聚集聊天的地方；往外兩公里，是近三十年開發的新市鎮，道路筆直寬敞，大樓與連鎖商店林立，假日人潮多，平日夜晚卻安靜。同一座城市裡，兩種聚落景觀並存，背後是不同的形成年代、交通方式與生活需求。</p><p><strong>聚落的形成條件。</strong>早期聚落多依賴水源與交通節點：河港、渡口、驛站、廟宇周邊容易聚集人口，形成集村——住家集中、農田在外圍；山區或灌溉不便地區則可能形成散村，住家分散在田地之間。台灣西部平原的傳統聚落多為集村，街道沿著主要道路延伸，店屋兼具居住與商業功能，這就是老街的由來。</p><p><strong>都市化與空間擴張。</strong>隨著工業化與服務業成長，人口往都市集中。台灣的都市人口比例約八成（約略常識值，各縣市差異很大），都市邊緣不斷開發新市鎮與重劃區。都市擴張帶來就業與便利，也帶來地價上漲、通勤距離拉長、農地流失等問題；舊城區則可能因人口外移、建物老舊而沒落，需要都市更新或老街活化。</p><p><strong>數據判讀練習。</strong>假設你看到一張「某市各行政區人口密度圖」：舊城區密度最高但近十年人口微減，新市鎮密度中等但人口快速成長，郊區鄉鎮密度最低。判讀時先看圖例與單位（每平方公里人數），再比較「密度高低」與「成長快慢」是兩回事：密度高代表現況擁擠，成長快代表趨勢。考試常把兩者混在選項裡，必須分開判斷。</p><p><strong>聚落機能的轉變。</strong>老街未必只能沒落。有些老街透過保存歷史建築、發展文創與觀光，重新吸引人潮，但也可能出現租金上漲、在地店家被觀光商店取代的「仕紳化」現象。新市鎮則面臨公共設施是否跟上人口成長的問題：學校、公園、公共運輸不足時，居民生活品質會受影響。聚落發展的課題，核心是「人、活動、空間」三者是否配合。</p><p><strong>小結。</strong>看聚落景觀時，可以用三個問題切入：它在什麼年代、因什麼條件形成？現在的主要機能是什麼（居住、商業、工業、觀光）？它正面臨成長、停滯還是衰退？回答這三問，就能把老街、新市鎮、農村、工業區等案例放在同一個分析架構裡比較。</p>`,guide:`<p><strong>判讀引導：</strong>聚落題常給地圖、照片或人口數據。先辨認空間分布（集中或分散、沿路或沿河），再推形成原因，最後判斷發展趨勢。不要看到大樓就答「都市化程度最高」，要看數據是密度、人口總數還是成長率。</p><p><strong>易混淆對照：</strong>「都市化」指人口與活動往都市集中的過程；「都市擴張」指都市建成區面積向外擴大；「郊區化」指人口與機能由市中心往郊區移動。三者方向不同：都市化是集中，郊區化是分散，考試常互換干擾。</p><p><strong>數據提醒：</strong>本文「都市人口約八成」是約略常識值，實際比例依定義（行政區劃或建成區）而不同。作答引用數據時，重點在趨勢與比較，不必背誦精確百分比。</p>`,points:['集村與散村的形成條件','都市化、都市擴張與郊區化的區別','人口密度與人口成長率的判讀','仕紳化與老街活化的兩面'],quiz:{q:'某市舊城區人口密度最高但十年來人口微減，新市鎮密度中等但人口快速成長。下列判讀何者正確？（A）舊城區是目前成長最快的地區（B）密度高代表成長快（C）新市鎮正處於人口集中成長階段，舊城區可能面臨人口外移（D）兩區的人口趨勢相同',a:'答案是（C）。密度是現況、成長率是趨勢，兩者必須分開看：（A）（B）混淆兩者，（D）與題幹數據矛盾。新市鎮成長、舊城區微減，正是都市空間重組的常見型態。'}},
+{t:'一座園區如何牽動全球：半導體產業聚落',tag:'產業・案例閱讀',src:'原創案例選文',mins:9,body:`<p><strong>案例情境。</strong>台灣新竹一帶的科學園區，聚集了晶圓製造、封裝測試、設備與材料供應商、研發機構與大學。全球許多電子產品的核心晶片在這裡生產或設計；一旦這裡因地震、缺水或缺電而停工，遠在其他洲的汽車、手機工廠都可能被迫減產。這種「一個地點牽動全球」的現象，是產業地理的經典案例。</p><p><strong>為什麼聚集在這裡？</strong>產業區位受多種因素影響：早期政府設立科學園區、提供土地與優惠，吸引廠商進駐；鄰近大學與研究機構提供人才；上下游廠商聚集後，運輸與溝通成本降低、資訊流通快，形成「聚集經濟」。當聚落規模夠大，專業供應商願意就近設廠，又進一步強化聚集，形成正向循環。</p><p><strong>全球供應鏈的分工。</strong>現代電子產品很少在單一國家完成：設計可能在美國、製造在台灣、組裝在東南亞、銷售遍及全球。這種分工讓每個環節發揮比較優勢、降低成本，卻也讓供應鏈變得脆弱——任一節點中斷，整條鏈都受影響。近年各國推動供應鏈「韌性」與分散布局，正是對這種脆弱性的回應，但分散也意味著成本上升與效率下降，存在取捨。</p><p><strong>圖表判讀練習。</strong>假設一張長條圖顯示某產業各國產能占比，台灣在先進製程的占比明顯高於其他國家（此為趨勢示意，不引用精確統計）。判讀時先確認圖表定義：是「產能」還是「產值」？是全部製程還是先進製程？定義不同，結論完全不同。考試常在圖表標題與註解藏關鍵字，忽略註解就容易誤判。</p><p><strong>產業聚落的代價。</strong>聚集帶來效率，也帶來壓力：園區周邊地價與房價上漲、交通壅塞；晶圓廠用水用電量大，與民生、農業爭奪水資源的討論時有所聞；產業過度集中於單一部門，也使整體經濟容易受該產業景氣循環影響。評估產業政策時，經濟效益與環境、社會成本必須一起看。</p><p><strong>小結。</strong>分析產業案例可用四個角度：區位因素（為何在此）、聚集經濟（聚集帶來什麼好處）、供應鏈位置（在全球分工中扮演什麼角色）、外部成本（對環境與社會的影響）。台灣半導體聚落同時示範了四者，是理解產業地理的好例子。</p>`,guide:`<p><strong>判讀引導：</strong>產業題給圖表時，先讀標題、單位、註解，再看數值。特別注意「占比」的分母是什麼：佔全球產能、佔全國出口、佔該公司營收，意義完全不同。</p><p><strong>易混淆對照：</strong>「聚集經濟」是廠商因彼此靠近而獲得的效益（共享供應商、人才、資訊）；「規模經濟」是單一廠商擴大產量使平均成本下降。前者談地點，後者談廠商大小，不要混用。</p><p><strong>數據提醒：</strong>本文不引用半導體占比的精確數字，因為各機構統計口徑不一、變化快速。考試若給數據，以題幹圖表為準，不要用記憶中的數字推翻題幹。</p>`,points:['產業區位因素與政府政策角色','聚集經濟與規模經濟的區別','全球供應鏈分工與脆弱性','產業集中的環境與社會成本'],quiz:{q:'半導體廠商紛紛在科學園區周邊設廠，以就近取得設備維修、材料供應與專業人才。這種現象最適合用哪個概念解釋？（A）規模經濟（B）聚集經濟（C）都市化（D）區域貿易協定',a:'答案是（B）。廠商因彼此靠近、共享供應商與人才而降低成本，是聚集經濟；規模經濟指單一廠商擴大產量降低平均成本，兩者不可混淆。'}},
+{t:'雨下在哪裡，水往哪裡流：洪氾與土地利用',tag:'環境・案例閱讀',src:'原創案例選文',mins:8,body:`<p><strong>案例情境。</strong>一場颱風帶來連日豪雨：山區土石滑落、溪水暴漲；平原地區的低窪社區淹水，地下室與一樓住戶忙著搬東西；河川下游的農田則一片汪洋。新聞畫面年年相似，背後是台灣特殊的自然條件與土地利用方式共同作用的結果。</p><p><strong>台灣的水文條件。</strong>台灣位於季風氣候區，年平均雨量約兩千五百毫米（約略常識值，山區與平地差異極大），雨量集中在夏季梅雨與颱風季節。全島約三分之二為山地丘陵（約略值），河川短促、坡度陡，雨水迅速匯集下沖，平原面積有限。這種條件下，洪水來得快、退得也快，但瞬間流量驚人。</p><p><strong>洪氾平原的雙面性。</strong>河川氾濫時淹沒的平坦土地稱為洪氾平原，它土壤肥沃、水源方便，自古是農業與聚落的好地點；但住在這裡，就等於住在河川「預留的排水空間」裡。當都市擴張把農田、埤塘填平蓋成建物與道路，地表不透水面積增加，雨水無法入滲，逕流（地表流動的水）速度與流量都上升，淹水風險隨之提高。</p><p><strong>數據判讀練習。</strong>假設一張示意圖呈現某地全年各月雨量：五、六月有一高峰（梅雨），七至九月更高（颱風），冬季明顯較低（此為型態示意，非特定測站數據）。判讀時先看橫軸月份、縱軸單位，再描述「集中程度」：雨量越集中於少數月份，水資源調度與防洪壓力越大。把雨量圖與河川流量圖對照，還能看出流量高峰是否與雨量高峰同步。</p><p><strong>治理思維的轉變。</strong>傳統防洪以築堤、截彎取直為主，試圖把水快速排走；但堤防越築越高，下游流量越集中，潰堤後果也越嚴重。近年「與水共存」的觀念興起：保留滯洪池與濕地讓水有地方暫存、推動透水鋪面、限制高風險區開發、建立淹水潛勢圖供民眾查詢。治理目標從「完全不淹」轉為「降低災害損失」。</p><p><strong>小結。</strong>環境案例的分析主線是「自然條件＋人類活動＝災害風險」。同樣的豪雨，落在森林覆蓋完整的山區、透水良好的農地、與水泥化的都市低窪區，後果截然不同。看懂這條主線，就能理解為什麼防災不只是工程問題，也是土地利用規劃問題。</p>`,guide:`<p><strong>判讀引導：</strong>雨量圖先看季節分配，再看總量。台灣雨量型態的關鍵字是「集中」：梅雨與颱風帶來大量降雨，冬季（尤其南部）相對乾燥，這同時造成淹水與缺水兩種問題。</p><p><strong>易混淆對照：</strong>「逕流」是地表流動的水；「入滲」是水滲入土壤；「蒸發散」是水回到大氣。都市化使不透水面增加，入滲減少、逕流增加，三者要能互相推論。另注意「洪氾平原」是地形概念，「淹水潛勢」是風險評估概念。</p><p><strong>數據提醒：</strong>本文年雨量與山地比例均為約略常識值，實際數值依測站與定義而異。考試重點在判讀趨勢與因果，不在背誦精確數字。</p>`,points:['季風氣候與雨量季節集中','洪氾平原的利用與風險','都市化對逕流與入滲的影響','從築堤防洪到與水共存的治理轉變'],quiz:{q:'某都市將郊區埤塘與農田填平開發為住宅區後，每逢豪雨市區淹水更嚴重。最合理的解釋是？（A）雨量因此增加（B）不透水面增加使入滲減少、逕流增加（C）河川長度變短（D）季風方向改變',a:'答案是（B）。開發不改變降雨本身，卻改變水在地表的去向：埤塘與農田原本能蓄水入滲，水泥化後雨水快速形成逕流匯集低窪處，淹水風險上升。'}},
+{t:'西部走廊與東部山海：區域發展的差異',tag:'區域・案例閱讀',src:'原創案例選文',mins:8,body:`<p><strong>案例情境。</strong>搭火車環島一圈，你會發現台灣東西兩側像是兩個世界：西部平原城市連綿、工廠與大學密集、高鐵與高速公路並行；東部則是山脈緊貼海岸，平原狹窄，城鎮規模小，保留較多自然景觀與原住民族文化。這種差異不是偶然，而是自然條件與歷史發展共同塑造的區域格局。</p><p><strong>自然條件的基礎。</strong>台灣山脈南北縱貫，西部有較寬廣的沖積平原，適合農業與都市發展；東部平原狹小、交通受山脈阻隔，開發較晚。全台人口密度約每平方公里六百餘人（約略常識值），但分布極不平均：絕大多數人口集中在西部平原與盆地，山區與東部人口稀疏。用全國平均密度描述台灣，會掩蓋真實的空間差異——這是讀統計時的重要警覺。</p><p><strong>交通與區域連結。</strong>交通建設會重塑區域關係：高速公路與高鐵強化了西部走廊各城市的連結，形成一日生活圈；東部鐵路與公路改善後，觀光人潮增加，卻也帶來地價上漲、環境負荷與文化衝擊的討論。交通改善不必然帶來均衡發展，有時反而讓人才與消費更快流向大都市，強化核心地區的優勢。</p><p><strong>圖表判讀練習。</strong>假設一張地圖以顏色深淺表示各縣市人口密度，西部縣市顏色深、東部與山區淺（型態示意）。判讀時先看圖例分級，再注意「縣市面積大小」的誤導：面積大的山地縣市即使人口不少，密度仍低；面積小的都市縣市密度必然偏高。密度圖呈現的是分布型態，不能直接讀成人口總數排名。</p><p><strong>核心與邊陲。</strong>區域地理常用「核心—邊陲」模型描述發展差異：核心地區聚集資本、人才與決策權，邊陲地區提供勞力、原料與市場，兩者互賴卻不平等。台灣的都會區與偏鄉之間、全球的已開發與開發中國家之間，都能看到類似結構。政策上以公共投資、產業輔導、交通建設縮小差距，成效取決於是否配合地方特色，而非複製核心地區的模式。</p><p><strong>小結。</strong>區域分析要同時看三層：自然基礎（地形、氣候、資源）、歷史過程（開發先後、政策投入）、現今連結（交通、產業、人口流動）。東西差異不是「進步與落後」的簡單標籤，而是不同條件下發展出不同生活方式與課題。</p>`,guide:`<p><strong>判讀引導：</strong>看到密度圖、平均值，先問「分布是否平均」。台灣人口高度集中西部，全國平均密度對理解任何一個實際地方的幫助都有限；考試愛用平均值設陷阱。</p><p><strong>易混淆對照：</strong>「人口密度」是每單位面積的人數；「人口總數」是絕對量；「都市化程度」是都市人口占比。三者排名可以完全不同，讀圖前先確認指標。</p><p><strong>概念提醒：</strong>核心—邊陲是分析模型，不是價值判斷。邊陲地區在生態、文化、觀光上可能有核心地區缺乏的價值，發展策略應因地制宜。</p>`,points:['地形條件與人口分布不均','交通建設對區域關係的雙面影響','平均密度掩蓋空間差異的判讀警覺','核心—邊陲模型與區域均衡政策'],quiz:{q:'台灣全國人口密度約每平方公里六百餘人，但東部與山區實際居住密度遠低於此。這說明判讀統計時應注意什麼？（A）平均值可能掩蓋空間分布的差異（B）人口密度無法計算（C）東部人口比西部多（D）密度與面積無關',a:'答案是（A）。全國平均把高度集中的西部與稀疏的東部、山區混在一起，無法代表各地實況；判讀時必須結合分布圖與區域差異，不能只看單一平均數字。'}},
+];
+const readingsCivics=[
+{t:'在網路上罵人會怎樣：言論自由與它的界線',tag:'憲法權利・情境案例',src:'原創案例選文',mins:8,body:`<p><strong>情境。</strong>小宇在社群平台公開批評一家餐廳「食材不新鮮、老闆態度差」，貼文被大量轉發。餐廳主張內容不實、損害名譽，要求刪文道歉；小宇則說：「憲法保障言論自由，我想說什麼都可以。」兩邊都有道理嗎？這正是憲法權利學習的核心：自由不是沒有限制，限制也不是沒有限制。</p><p><strong>言論自由的憲法基礎。</strong>中華民國憲法第十一條保障人民有言論、講學、著作及出版之自由。言論自由不只是個人表達的權利，更是民主社會運作的基礎：公民批評政府、媒體監督權力、學術自由討論，都建立在這項保障上。因此，國家限制言論必須有正當理由，不能因為言論「不中聽」就禁止。</p><p><strong>自由的界線。</strong>憲法第二十三條規定，人民的自由權利在防止妨礙他人自由、避免緊急危難、維持社會秩序或增進公共利益所必要時，得以法律限制。換句話說，限制必須有法律依據、目的正當、手段合乎比例——這就是「比例原則」：限制不能超過達成目的所需的程度。例如誹謗他人名譽的言論，可能涉及刑法誹謗罪與民法侵權賠償；但若言論涉及公共事務、且發言者有相當理由確信為真實，法院在衡量時會給予較大保護，這是兼顧名譽權與言論自由的結果。</p><p><strong>回到情境分析。</strong>小宇的貼文若是真實消費經驗的分享，屬於意見表達與事實陳述，受到言論自由保障，餐廳不能僅因負評就要求刪文；若小宇捏造事實、惡意散布不實指控，則可能侵害餐廳名譽，須負法律責任。關鍵在於：內容是事實還是意見？是否有查證？是否涉及公共利益？這些判斷標準，比「能不能罵人」這種是非題更接近真實的法律思維。</p><p><strong>校園與網路的延伸。</strong>同樣原則適用於校園：學生批評校方政策受言論自由保障，學校若要處分，須有正當理由與合比例手段；但霸凌、騷擾、散布他人隱私，則侵害他人權利，不在保障範圍。網路匿名也不改變責任：匿名發言仍可能透過合法程序追查，鍵盤之後的身分與現實世界是同一個人。</p><p><strong>小結。</strong>憲法權利的學習方法，是把「我有權利」這句話拆開：權利的內容是什麼、界線在哪裡、限制要滿足什麼條件、與他人權利衝突時如何衡量。能這樣分析情境，就掌握了公民科素養題的核心能力。</p>`,guide:`<p><strong>判讀引導：</strong>權利衝突題先找出雙方主張的權利（言論自由對名譽權），再看限制是否符合憲法第二十三條與比例原則。不要選「自由絕對不受限制」或「政府可任意限制」的極端選項，憲法採取的是衡量與平衡。</p><p><strong>易混淆對照：</strong>「誹謗」涉及散布不實事實損害名譽；單純的意見批評（如「我覺得不好吃」）原則上受保障。事實陳述可真可假，意見表達無所謂真假，法律評價不同。</p><p><strong>重要提醒：</strong>本文是公民教育的概念說明，不是法律建議。實際個案的責任認定涉及具體事實與證據，應諮詢專業法律人士。</p>`,points:['憲法第十一條言論自由的保障','憲法第二十三條與比例原則','言論自由與名譽權的衡量','事實陳述與意見表達的區別'],quiz:{q:'小宇在網路捏造某餐廳使用過期食材的不實訊息，導致餐廳生意受損。下列分析何者正確？（A）言論自由絕對保障，任何發言都不必負責（B）捏造不實事實侵害他人名譽，可能須負法律責任，言論自由並非毫無界線（C）餐廳可以自行刪除小宇的帳號（D）只要匿名發言就沒有責任',a:'答案是（B）。憲法保障言論自由，但第二十三條允許為防止妨礙他人自由等目的以法律作合比例限制；捏造不實事實侵害名譽，可能涉及誹謗與侵權責任。匿名不免除責任，（D）錯誤；私人不具刪帳權限，（C）錯誤。本文為概念說明，非法律建議。'}},
+{t:'總統、行政院長與立法院：誰向誰負責',tag:'政府體制・情境案例',src:'原創案例選文',mins:9,body:`<p><strong>情境。</strong>新聞標題寫著：「立法院通過某項法案，行政院認為窒礙難行，提出覆議；同時在野黨揚言對行政院長提出不信任案。」總統、行政院長、立法院三者同時登場，許多同學分不清誰是誰、誰能制衡誰。台灣的政府體制，正是理解這些新聞的鑰匙。</p><p><strong>基本架構。</strong>中華民國憲法原設計偏向內閣制色彩，後經多次增修，總統由人民直選產生，任命行政院長不需立法院同意，行政院長與各部會首長負責實際施政，向立法院負責。這種總統擁有實權、同時設有向國會負責的行政院長的體制，常被稱為「半總統制」或「雙首長制」，學者分類略有不同，但關鍵特徵一致：行政權由總統與行政院長分享。</p><p><strong>制衡機制一：覆議。</strong>立法院通過的法律案，行政院若認為窒礙難行，經總統核可後，可在法定期間內移請立法院覆議。立法院若維持原決議，行政院院長應即接受該決議。覆議讓行政部門有機會要求國會重新考慮，但最終決定權仍在立法院，體現立法權對行政權的制衡。</p><p><strong>制衡機制二：不信任案與解散國會。</strong>立法院得對行政院院長提出不信任案，經全體立法委員二分之一以上贊成，行政院院長應辭職，並得同時呈請總統解散立法院；立法院解散後須重新改選。這組設計讓倒閣與解散國會互相牽制：立法院倒閣要承擔自己也可能改選的成本，避免輕率動用。</p><p><strong>總統的角色。</strong>總統是國家元首，統率陸海空軍，依法任免官員、發布命令，決定國家安全有關大政方針，並主持涉及國安、外交、兩岸事務的會議。日常內政施政則由行政院負責。這種分工在總統與立法院多數同黨時運作順暢；若總統所屬政黨在立法院居少數（分立政府），行政與立法容易僵持，覆議、不信任案等機制就成為政治攻防焦點。</p><p><strong>小結。</strong>看政府體制新聞時，先定位三個角色：總統（民選元首、任命行政院長）、行政院（施政、向立法院負責）、立法院（立法、監督、預算審查）。再看動用的機制是覆議、不信任案還是解散國會，就能判斷權力如何互相制衡。</p>`,guide:`<p><strong>判讀引導：</strong>體制題先分「誰產生誰、誰向誰負責」：總統由人民直選，行政院長由總統任命、向立法院負責，立法委員由人民選舉。責任鏈條理清，選項的對錯就清楚一半。</p><p><strong>易混淆對照：</strong>總統制（如美國）行政權集中於總統，國會不能倒閣，總統也不能解散國會；內閣制（如英國）行政首長由國會多數產生、向國會負責；台灣半總統制兼具兩者特徵：總統直選有實權，行政院長向立法院負責且可被倒閣。</p><p><strong>考試提醒：</strong>覆議的發動者是行政院（經總統核可），不是總統直接否決；這與美國總統否決法案的制度不同，是常見陷阱。</p>`,points:['半總統制／雙首長制的基本特徵','覆議的程序與效力','不信任案與解散立法院的連動','總統制、內閣制與半總統制的比較'],quiz:{q:'立法院通過法案後，行政院認為窒礙難行。依憲法增修條文，正確的處理方式是？（A）總統直接宣布法案無效（B）行政院經總統核可，移請立法院覆議（C）行政院長自行拒絕執行即可（D）司法院自動廢止該法案',a:'答案是（B）。覆議由行政院經總統核可後提出，立法院若維持原決議，行政院院長應接受；總統並無直接否決法案的權力，這與美國總統制不同。'}},
+{t:'一杯手搖飲的價格：市場、外部性與政府角色',tag:'市場經濟・情境案例',src:'原創案例選文',mins:8,body:`<p><strong>情境。</strong>學校附近的手搖飲店把招牌飲料從五十元漲到六十元，理由是茶葉、牛奶、人力成本都上升。有些同學改買便利商店的瓶裝茶，有些照買不誤，老闆則觀察銷量決定是否維持新價格。這杯飲料的定價過程，濃縮了市場經濟的基本運作。</p><p><strong>供給與需求。</strong>價格由供給與需求共同決定：成本上升使供給減少（同樣價格下願意提供的數量變少），價格因而上漲；價格上漲後，部分消費者退出市場，需求量減少，直到新的均衡。注意區分「需求改變」與「需求量改變」：價格變動造成的是沿著需求曲線移動（需求量改變）；所得、偏好、替代品價格變動，才會使整條需求曲線移動（需求改變）。</p><p><strong>競爭與替代品。</strong>手搖飲市場競爭激烈，附近有其他飲料店、便利商店、咖啡店都是替代品，替代品越多，消費者對漲價越敏感，店家漲價空間越小。反之，若某商品缺乏替代品（如獨占事業提供的自來水），價格決定方式就不同，政府通常會介入管制，以保障民生需求。</p><p><strong>外部性：價格沒算到的成本。</strong>一杯手搖飲的價格，包含了茶葉、杯子、人力，卻未必包含塑膠杯與吸管造成的環境清理成本。這種「交易雙方以外的人承擔的成本」稱為外部成本（負外部性）；反之，接種疫苗保護他人健康是正外部性。外部性存在時，市場價格無法反映真實社會成本，資源配置會偏離最適狀態，這是「市場失靈」的典型例子。</p><p><strong>政府可以做什麼？</strong>面對負外部性，政府常用課稅（如污染相關稅費）、管制（如限用一次性塑膠製品）、補助替代方案等方式，讓價格更接近真實成本；面對正外部性，則以補助鼓勵。這些政策都有取捨：課稅提高價格、可能影響低所得者，管制增加業者成本。經濟學分析不只問「要不要介入」，還問「用什麼工具、代價由誰承擔」。</p><p><strong>小結。</strong>分析市場情境可用三步驟：先看供給需求如何決定價格，再看競爭與替代品的影響，最後檢查有無外部性等市場失靈、政府介入的理由與工具。手搖飲漲價的日常新聞，用這三步就能讀出完整的經濟邏輯。</p>`,guide:`<p><strong>判讀引導：</strong>價格變動題先判斷是供給面還是需求面因素：成本、技術、生產者數量影響供給；所得、偏好、替代品與互補品價格、預期影響需求。因素歸類正確，價格與數量方向就不會答反。</p><p><strong>易混淆對照：</strong>「需求量改變」由商品自身價格引起；「需求改變」由價格以外的因素引起，整條曲線移動。另注意「外部性」與「公共財」不同：公共財是具非敵對性與非排他性的財貨（如國防、路燈），容易出現搭便車問題。</p><p><strong>考試提醒：</strong>選項若說「價格上漲所以需求減少」，要看它指的是需求量還是需求曲線移動，學測常在此設陷阱。</p>`,points:['供給、需求與均衡價格','需求量改變與需求改變的區別','替代品與市場競爭程度','外部性、市場失靈與政府工具'],quiz:{q:'塑膠杯造成的環境清理成本未反映在飲料價格中，由社會共同承擔。這種現象稱為？（A）正外部性（B）負外部性（C）公共財（D）規模經濟',a:'答案是（B）。交易雙方以外的第三者承擔成本，是負外部性，會使市場價格低於真實社會成本，造成市場失靈；政府可用課稅、管制等方式因應。'}},
+{t:'我們都會變老：高齡化、年金與世代正義',tag:'社會議題・情境案例',src:'原創案例選文',mins:9,body:`<p><strong>情境。</strong>小美的祖母八十多歲，行動漸漸不便，家人討論申請長照服務；小美的父母則擔心退休後年金夠不夠用；小美自己聽到新聞說「少子化、高齡化」，好奇這跟自己有什麼關係。其實，一個家庭三代人的煩惱，正是台灣社會正在面對的結構性課題。</p><p><strong>人口結構的轉變。</strong>隨著醫療進步、平均壽命延長，加上生育率長期偏低，台灣老年人口占比持續上升，幼年人口占比下降，扶養比（工作年齡人口負擔幼年與老年人口的比例）隨之提高。這意味著較少的勞動人口，要支撐較多的退休與照顧需求，醫療、長照、年金制度都承受壓力。</p><p><strong>社會安全制度的類型。</strong>政府因應的制度大致分三類：社會保險（如勞工保險、國民年金、全民健康保險），由被保險人與雇主、政府共同繳費，風險分攤；社會救助，針對低收入等弱勢者，由政府以稅收支應基本生活；社會福利服務（如長照服務、托育補助），直接提供服務或補助。三者財源與資格不同，考試常要求分辨。</p><p><strong>世代正義的爭論。</strong>年金改革是典型例子：若維持原給付水準，基金可能入不敷出，未來年輕世代繳更多、領更少；若調降給付，現已退休者生活受影響。爭論核心是「不同世代之間負擔與受益如何公平分配」，沒有純技術的答案，必須透過民主程序討論、立法決定。公民素養在於理解各方立場的理由，而非只記結論。</p><p><strong>不只是政府的事。</strong>高齡化社會的因應還包括：企業推動中高齡就業與友善職場、社區發展共餐與互助、科技輔助照顧（如遠距健康監測）、個人及早規劃退休儲蓄。家庭、市場、社區與政府共同分擔，稱為福利多元主義。把問題全丟給任何一方，都難以持續。</p><p><strong>小結。</strong>社會議題的分析架構是：先確認結構事實（人口轉變），再辨認制度類型（保險、救助、福利服務），最後討論價值爭論（公平、效率、世代正義）與多元解方。用這個架構讀長照、年金、少子化新聞，就不會只停留在情緒層面。</p>`,guide:`<p><strong>判讀引導：</strong>人口議題先看結構指標：老年人口占比、扶養比、生育率。指標的方向（上升或下降）與意涵（負擔加重或減輕）要能互相推論，這是圖表題的基本功。</p><p><strong>易混淆對照：</strong>社會保險「繳費才有給付、風險分攤」；社會救助「依需求審查、稅收支應」；社會福利服務「提供服務或補助」。全民健保是社會保險，不是免費醫療，保費與部分負擔正是保險邏輯的展現。</p><p><strong>考試提醒：</strong>世代正義題沒有唯一正確的價值立場，考的是能否辨認各選項代表的立場與理由；選項若把複雜議題簡化為單一方的錯，通常不是最佳答案。</p>`,points:['高齡化、少子化與扶養比','社會保險、社會救助與福利服務的區別','年金改革與世代正義','福利多元主義：家庭、市場、社區、政府'],quiz:{q:'全民健康保險由被保險人、雇主與政府共同繳納保費，生病時由保險給付醫療費用。這種制度屬於？（A）社會救助（B）社會保險（C）慈善捐款（D）市場自由交易',a:'答案是（B）。共同繳費、風險分攤、繳費與給付連動，是社會保險的特徵；社會救助則依經濟弱勢審查、由稅收支應，兩者財源與資格邏輯不同。'}},
+];
+
 /* ---------- 教材擴充（2026-12-20）：講義加節＋新題＋觀念卡 ---------- */
 function applyExpandLectures(list,map){list.forEach(l=>{if(map[l.t])l.b+=map[l.t]})}
 applyExpandLectures(lecturesCommon,expandMathLectures);
@@ -2140,7 +2554,7 @@ Object.values(lecturesSocial).forEach(l=>applyExpandLectures(l,expandSocialLectu
 questions.push(...expandMathQuestions,...expandChineseQuestions,...expandEnglishQuestions,...expandScienceQuestions,...expandSocialQuestions);
 questions.forEach(q=>{if(q.subject)q.t=q.subject});
 formulas.push(...expandMathFormulas,...expandChineseFormulas,...expandEnglishFormulas,...expandScienceFormulas,...expandSocialFormulas);
-renderSubjects();renderChapters();renderUnits();renderQ();renderFormulas();renderPast();renderExamHome();renderExamHistory();renderWriting();
+renderSubjects();renderChapters();renderReadings();renderUnits();renderQ();renderFormulas();renderPast();renderExamHome();renderExamHistory();renderWriting();
 refresh();updatePageLabel();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
