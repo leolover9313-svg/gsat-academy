@@ -9,7 +9,7 @@ const [year, subject] = [Number(process.argv[2]), process.argv[3]];
 const manifest = JSON.parse(readFileSync(join(root,'data/past-exams/manifest.json'),'utf8'));
 const spec = manifest.subjects.find(s => s.id === subject);
 if (!(year >= 111 && year <= 115) || !spec) {
-  console.error('用法：node tools/scaffold-past-paper.mjs <111-115> <chinese|english|mathA|mathB|science|social>');
+  console.error('用法：node tools/scaffold-past-paper.mjs <111-115> <chinese-comprehensive|chinese-writing|english|mathA|mathB|science|social>');
   process.exit(1);
 }
 const id = `${year}-${subject}`;

@@ -238,6 +238,10 @@ input,textarea,select{border-radius:12px}
 <section id="notes"><div class="card"><h2 id="notesTitle">數學A課堂筆記</h2>
   <p class="muted" id="notesDesc"></p>
   <div class="chips" id="chapters"></div><div id="lecture"></div>
+<div class="mini" id="inquiryCard"><h3>探究與實作（自然必修跨科・約三分之一）</h3>
+<p>自然領域部定必修共12學分，其中約三分之一（4學分量）須為跨科目主題式<b>探究與實作</b>，不是與四科完全分開的另一科。學測自然含探究題，重點不是背實驗步驟，而是：提出可檢驗問題、辨認操縱／控制／應變變因、設計對照、讀圖表趨勢、判斷結論是否超出證據、指出誤差與限制。</p>
+<p class="muted">練習法：每讀一章自然筆記，挑一個現象寫下「改變什麼、量什麼、什麼不變」，再想若結果相反能推翻什麼。相關不等於因果；單次測量不能下結論。</p>
+<p class="muted">必修補強清單（依108課綱Vc條目，站內逐步補齊，勿以進階內容替代）：物理尺度單位、克卜勒定律、強弱作用力；化學混合物分離純化、三相圖、水溶液濃度、醣類蛋白質油脂核酸與界面活性劑；生物基因轉殖應用與科學史；地科化石相對年代與放射性定年、星等、太陽星雲說。</p></div>
   <div class="row"><button class="ghost" onclick="openPad('筆記演算：把剛讀的公式自己推導一次')">開手寫演算</button></div>
 </div></section>
 
@@ -365,7 +369,7 @@ input,textarea,select{border-radius:12px}
   <div id="examResult"></div>
 
   <div class="card"><h2>級分估算器</h2>
-    <p class="muted">正式級距每年、每科都不同：大考中心以該科原得總分前 1% 考生平均除以 15。下方預設用 115 學年度級距作參考，只能估計，不能當正式成績。</p>
+    <p class="muted">正式級距每年、每科都不同：大考中心以該科原得總分前 1% 考生平均除以 15。下方預設用 115 學年度級距作參考，只能估計，不能當正式成績。國文請先合併：國綜原始分×0.5＋國寫原始分（滿分100），再輸入合併分；不要輸入150分制總分。</p>
     <div class="grid2">
       <div><label class="field" for="gradeSubject">考科</label><select id="gradeSubject" onchange="syncGradeEstimator()"></select></div>
       <div><label class="field" for="gradeRaw">原得總分</label><input id="gradeRaw" type="number" min="0" step="0.01" placeholder="例如 68"></div>
@@ -439,7 +443,7 @@ input,textarea,select{border-radius:12px}
 </div>
 <p class="muted" id="pastScoreDesc">成績呈現：原始分、估計級分（明標估計）、四冊與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。</p></div>
 <div class="card"><h2>歷屆匯入進度與預覽驗證</h2>
-<p class="muted">111–115 五年六科共 30 卷，逐題核對大考中心試題與答案、解析自寫、圖表原創重繪。
+<p class="muted">111–115 五年六考科共 35 份試卷（國綜、國寫分開計算），逐題核對大考中心試題與答案、解析自寫、圖表原創重繪。
 未完成的卷誠實標示進度，不假裝已收錄。匯入順序：115、114 先，再 113→111。</p>
 <div class="score-grid" id="pastProgress"></div>
 <div class="progress" aria-label="歷屆匯入進度"><i id="pastProgressBar"></i></div>
@@ -467,7 +471,7 @@ input,textarea,select{border-radius:12px}
 
 <section id="identity"><div class="card"><h2>學員身分</h2>
   <p class="muted">免費使用、邀請制。訪客可閱讀筆記與練習；學員以邀請碼啟用，未來開雲端同步與更多 AI 助教次數。沒有價格、沒有付費牆。</p>
-  <div class="row"><input id="invite" placeholder="輸入邀請碼（示範碼：ZHIZHI）"><button class="primary" onclick="activate()">啟用學員身分</button></div>
+  <div class="row"><input id="invite" placeholder="輸入邀請碼"><button class="primary" onclick="activate()">啟用學員身分</button></div>
   <p id="identityText" class="muted">目前身分：訪客</p></div>
   <div class="card"><h2>AI 助教</h2><p class="muted">正式版接 Gemini：先給提示、再給解法，不直接代寫。作文已可在「寫作」頁做本機檢核並複製 AI 回饋資料包；手寫演算可保存 PNG，未來上傳給 AI 看步驟、找錯在哪一步。</p><button class="primary" onclick="go('writing')">去寫作練習</button></div>
   <div class="card"><h2>上線準備狀態</h2>
@@ -538,9 +542,9 @@ function renderSubjects(){
     const n=scienceFields[scienceField];
     $('trackDesc').textContent='自然考科含物理、化學、生物、地球科學與探究實作，四科比例相當。目前看'+n+'；切換分科後，筆記、刷題、圖鑑與錯題只顯示該科，不與其他科混排。';
     $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：自然・'+n+'。觀念講清楚、圖表讀得懂、題目練扎實，比一次塞滿更重要。';
-    $('homeNotesDesc').textContent='自然・'+n+'：必修核心六章，白話說明、關鍵關係與常見陷阱。';
+    $('homeNotesDesc').textContent='自然・'+n+'：六章自編整理（非課綱章名），白話說明、關鍵關係與常見陷阱。';
     $('notesTitle').textContent='自然・'+n+'課堂筆記';
-    $('notesDesc').textContent='依必修核心整理成六章；讀的時候建議同步開手寫演算或畫圖，把關係自己推一次。';
+    $('notesDesc').textContent='章名為自編整理、非108課綱章名；學測只考部定必修，加深加廣屬分科測驗範圍，站內進階內容會標示。讀的時候建議同步開手寫演算或畫圖，把關係自己推一次。';
     $('practiceTitle').textContent='刷題教室・自然・'+n;
     $('practiceDesc').textContent='只出'+n+'原創練習；作答後立即看解析，答錯自動進錯題本。';
     $('formulasTitle').textContent='公式・觀念圖鑑・'+n;
@@ -548,15 +552,15 @@ function renderSubjects(){
     $('search').placeholder='搜尋'+n+'觀念或公式';
     $('mockDesc').textContent='正式自然考科 110 分鐘、128 分；示範先做 5 題・10 分鐘，跨物理、化學、生物、地科抽題，練配速與檢查。計算與作圖請開手寫演算紙。';
     $('pastTitle').textContent='歷屆試題・自然考科';
-    $('pastDesc').textContent='111–115 學年度自然考科每卷 60 題、128 分、110 分鐘：第壹部分選擇題 36 題占 72 分，第貳部分混合題或非選擇題占 56 分；物理、化學、生物、地球科學比例相當，並含探究與實作。題目匯入時逐題標年度、題號、科目、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
+    $('pastDesc').textContent='111–115 學年度自然考科每卷約 56–60 題、128 分、110 分鐘：第壹部分選擇題 36 題占 72 分，第貳部分混合題或非選擇題占 56 分；物理、化學、生物、地球科學比例相當，並含探究與實作。題目匯入時逐題標年度、題號、科目、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
     $('pastExamDesc').textContent='110 分鐘倒數、交卷才批改；第壹部分選擇題，第貳部分混合題與非選書寫，多選依官方部分給分。';
     $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、物化生地四科與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }else if(subject==='chinese'){
-    $('trackDesc').textContent='國文分國綜與國寫兩節，各 90 分鐘；國綜滿分 100 分、國寫滿分 50 分，兩部分各占一半。筆記含字音字形、文言、古文、詩詞、現代文學、素養閱讀、國學應用與國寫攻略。';
+    $('trackDesc').textContent='國文分國綜與國寫兩節，各 90 分鐘；國綜滿分 100 分、國寫滿分 50 分，兩部分各占一半。範圍為部定必修第1–5冊（含中華文化基本教材2學分；領綱推薦選文為15篇（教科書編選參考，非保證出題清單））；筆記含字音字形、文言、古文、詩詞、現代文學、素養閱讀、應用文與國寫攻略。「國學常識」為加深加廣課名，站內僅作應用文常識整理，不列為必修核心。';
     $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：國文。文本讀懂、文言不怕、國寫寫得出自己的觀點，比死背更重要。';
     $('homeNotesDesc').textContent='國文：八章筆記，從字音字形、文言文到國寫攻略，白話說明與關鍵對照。';
     $('notesTitle').textContent='國文課堂筆記';
-    $('notesDesc').textContent='依必修核心整理成八章；文言章節建議同步開手寫紙逐句翻譯，國寫章節先審題再列提綱。';
+    $('notesDesc').textContent='章名為自編整理、非108課綱章名（國文必修第1–5冊含中華文化基本教材）。文言章節建議同步開手寫紙逐句翻譯，國寫章節先審題再列提綱。';
     $('practiceTitle').textContent='刷題教室・國文';
     $('practiceDesc').textContent='只出國文原創練習；作答後立即看解析，答錯自動進錯題本。';
     $('formulasTitle').textContent='觀念圖鑑・國文';
@@ -568,11 +572,11 @@ function renderSubjects(){
     $('pastExamDesc').textContent='國綜 90 分鐘倒數交卷批改；國寫 90 分鐘手寫兩大題，交卷後對照評分原則自評，AI 回饋不等於正式閱卷。';
     $('pastScoreDesc').textContent='成績呈現：國綜原始分、國寫自評、合併估計級分（明標估計）、各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }else if(subject==='english'){
-    $('trackDesc').textContent='英文考科 100 分鐘：字彙、克漏字、文意選填、篇章結構、閱讀測驗、混合題、翻譯與英文作文。筆記含字彙字根、文法、閱讀策略與作文攻略；英聽只用大考中心官方示例，不自製音檔冒充。';
+    $('trackDesc').textContent='英文考科 100 分鐘、滿分100分，範圍為部定必修第1–5冊，詞彙以字頻最高的4,500字詞為主，可對照大考中心參考詞彙表第1–5級，偶有第6級以上：字彙、克漏字、文意選填、篇章結構（115學年度起4空格、5選項，1個為干擾選項）、閱讀測驗、混合題、翻譯與英文作文。筆記含字彙字根、文法、閱讀策略與作文攻略；英聽只用大考中心官方示例，不自製音檔冒充。';
     $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：英文。單字每天累積、文法看懂句子結構、閱讀抓主旨，比一次背完更重要。';
     $('homeNotesDesc').textContent='英文：八章筆記，從字彙字根、文法核心到閱讀策略與作文攻略。';
     $('notesTitle').textContent='英文課堂筆記';
-    $('notesDesc').textContent='依必修核心整理成八章；例句先自己造句一次，作文章節先列提綱再寫段落。';
+    $('notesDesc').textContent='章名為自編整理、非108課綱章名（英文必修第1–5冊、詞彙4,500字第1–5級）。例句先自己造句一次，作文章節先列提綱再寫段落。';
     $('practiceTitle').textContent='刷題教室・英文';
     $('practiceDesc').textContent='只出英文原創練習；作答後立即看中文解析，答錯自動進錯題本。';
     $('formulasTitle').textContent='觀念圖鑑・英文';
@@ -580,22 +584,22 @@ function renderSubjects(){
     $('search').placeholder='搜尋英文觀念：例如 關係子句、假設、轉折詞';
     $('mockDesc').textContent='正式英文 100 分鐘整卷，含翻譯與作文；示範先做 5 題・10 分鐘選擇題小考，練閱讀配速。作文請開手寫紙列提綱。';
     $('pastTitle').textContent='歷屆試題・英文';
-    $('pastDesc').textContent='111–115 學年度英文 100 分鐘：字彙、克漏字、文意選填、篇章結構、閱讀測驗等選擇題，加上混合題、中譯英與英文作文。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。英聽僅連結大考中心官方示例。';
+    $('pastDesc').textContent='111–115 學年度英文 100 分鐘：字彙、克漏字、文意選填、篇章結構（115學年度起4空格、5選項；111–114為舊制）、閱讀測驗等選擇題，加上混合題、中譯英與英文作文。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。英聽僅連結大考中心官方示例。';
     $('pastExamDesc').textContent='100 分鐘倒數、交卷才批改；翻譯與作文手寫後對照評分原則自評，AI 回饋不等於正式閱卷。';
     $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、各大題與單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }else if(subject==='social'){
     const n=socialFields[socialField];
     $('trackDesc').textContent='社會考科含歷史、地理、公民與社會，三科占分比例相當，110 分鐘整卷。目前看'+n+'；切換分科後，筆記、刷題、圖鑑與錯題只顯示該科，不與其他科混排。';
     $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：社會・'+n+'。時間軸、圖表與概念對照讀懂，比死背名詞更重要。';
-    $('homeNotesDesc').textContent='社會・'+n+'：必修核心六章，白話說明、關鍵對照與常見陷阱。';
+    $('homeNotesDesc').textContent='社會・'+n+'：六章自編整理（非課綱章名），白話說明、關鍵對照與常見陷阱。';
     $('notesTitle').textContent='社會・'+n+'課堂筆記';
-    $('notesDesc').textContent='依必修核心整理成六章；讀的時候建議同步開手寫紙畫時間軸、地圖或概念圖。';
+    $('notesDesc').textContent='章名為自編整理、非108課綱章名；歷史、地理、公民各6學分，學測只考部定必修。讀的時候建議同步開手寫紙畫時間軸、地圖或概念圖。';
     $('practiceTitle').textContent='刷題教室・社會・'+n;
     $('practiceDesc').textContent='只出'+n+'原創練習；作答後立即看解析，答錯自動進錯題本。';
     $('formulasTitle').textContent='觀念圖鑑・'+n;
     $('formulasDesc').textContent='只顯示'+n+'的關鍵對照與概念關係；先看懂因果與比較，再記名詞。';
     $('search').placeholder='搜尋'+n+'觀念';
-    $('mockDesc').textContent='正式社會考科 110 分鐘整卷，史地公比例相當、混合題占近半；示範先做 5 題・10 分鐘，跨歷史、地理、公民抽題，練圖表判讀與配速。';
+    $('mockDesc').textContent='正式社會考科 110 分鐘整卷，史地公占分以均衡為原則、全卷非選擇題約占20–30%（填充、問答、繪圖、製表）；示範先做 5 題・10 分鐘，跨歷史、地理、公民抽題，練圖表判讀與配速。';
     $('pastTitle').textContent='歷屆試題・社會考科';
     $('pastDesc').textContent='111–115 學年度社會考科 110 分鐘：單選題與混合題或非選擇題題組，歷史、地理、公民與社會占分比例相當。題目匯入時逐題標年度、題號、科目、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
     $('pastExamDesc').textContent='110 分鐘倒數、交卷才批改；混合題手寫作答，交卷後對照評分原則自評。';
@@ -615,7 +619,7 @@ function renderSubjects(){
     $('search').placeholder='搜尋：例如 判別式、對數、餘弦';
     $('mockDesc').textContent='正式數學'+mathTrack+'為 100 分鐘整卷；示範先做 5 題・10 分鐘，只抽目前分流題目，練配速與檢查。計算請開手寫演算紙。';
     $('pastTitle').textContent='歷屆試題・數學'+mathTrack;
-    $('pastDesc').textContent='111–115 學年度為 108 課綱、數A／數B分卷後試卷；此頁只列數學'+mathTrack+'卷，不與另一分流混排。每卷 20 題、100 分、100 分鐘：單選 6 題（30 分）、多選 6 題（30 分）、選填 5 題（25 分）、混合題組 3 小題（15 分）。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
+    $('pastDesc').textContent='111–115 學年度為 108 課綱、數A／數B分卷後試卷；此頁只列數學'+mathTrack+'卷，不與另一分流混排。每卷 20 題、100 分、100 分鐘：'+(mathTrack==='A'?'單選 6 題、多選 6 題、選填 5 題、混合題組 3 小題（合計15分，小題配分不等）':'單選 7 題、多選 5 題、選填 5 題、混合題組 3 小題（合計15分，小題配分不等）')+'。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
     $('pastExamDesc').textContent='100 分鐘倒數、交卷才批改；多選依官方部分給分，選填全對才給分。';
     $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、四冊與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }
@@ -669,7 +673,7 @@ const lecturesB=[
 {t:'第三冊B・週期性數學模型',b:`<details open><summary>弧度與正弦函數</summary><p>180°=π 弧度。y=sin x 週期 2π、值域 [-1,1]，先看圖形再談公式。</p><div class="formula">y=A sin(Bx)+D</div></details><details><summary>振幅、週期與平移</summary><p>A 管振幅、B 管週期（2π/B）、D 管上下平移；對照潮汐、溫度、日照情境讀圖。</p><div class="formula">週期 T=2π/B</div></details><details><summary>週期模型建模</summary><p>先找最大值、最小值與週期，再寫模型；數B重情境判讀，不推和差角與疊合（那是數A）。</p><div class="formula">A=(max-min)/2，D=(max+min)/2</div></details>`},
 {t:'第三冊B・按比例成長模型',b:`<details open><summary>指數成長與衰減</summary><p>每期乘固定倍數就是按比例成長；倍數大於 1 成長、小於 1 衰減。</p><div class="formula">A(t)=A0·r^t</div></details><details><summary>連續複利與 e</summary><p>計息次數越來越密，趨近連續複利；e 是自然成長的底數，約 2.718。</p><div class="formula">A=Pe^(rt)</div></details><details><summary>對數與成長時間</summary><p>問「多久變兩倍」就取對數；數B重模型與估計，不做數A式的對數函數圖形深究。</p><div class="formula">倍增時間 t=ln2/r</div></details>`},
 {t:'第三冊B・平面向量與平面上的比例',b:`<details open><summary>平面向量運算</summary><p>分量加減、係數積、內積判垂直，與數A共同基礎相同。</p><div class="formula">a·b=x1x2+y1y2</div></details><details><summary>比例、相似與縮放</summary><p>地圖比例尺、影長、相似形都先寫比例式；長度比 k，面積比 k²。</p><div class="formula">面積比=(長度比)²</div></details><details><summary>設計與透視</summary><p>平面上的比例用在設計圖、透視與投影判讀；這是數B專屬，數A沒有這一章。</p><div class="formula">圖上長：實際長=比例尺</div></details>`},
-{t:'第四冊B・空間概念與坐標',b:`<details open><summary>空間坐標</summary><p>三個坐標定位置；兩點距離用三個差的平方和開根號。</p><div class="formula">d=√[(Δx)²+(Δy)²+(Δz)²]</div></details><details><summary>球面與經緯線</summary><p>經度、緯度是球面上的角度座標；同緯線是小圓、經線是大圓。</p><div class="formula">緯度 φ、經度 λ</div></details><details><summary>由經緯度看空間位置</summary><p>把地球看成球，經緯度可換成空間坐標概念；數B重判讀，不推空間平面與直線方程式（那是數A）。</p><div class="formula">x=R cosφ cosλ（概念）</div></details>`},
+{t:'第四冊B・空間概念與坐標',b:`<details open><summary>空間坐標</summary><p>三個坐標定位置；兩點距離用三個差的平方和開根號。</p><div class="formula">d=√[(Δx)²+(Δy)²+(Δz)²]</div></details><details><summary>球面與經緯線</summary><p>經度、緯度是球面上的角度座標；同緯線除赤道外是小圓；單條經線是半圓，兩條相對經線合成的經線圈才是大圓。</p><div class="formula">緯度 φ、經度 λ</div></details><details><summary>由經緯度看空間位置</summary><p>把地球看成球，經緯度可換成空間坐標概念；數B重判讀，不推空間平面與直線方程式（那是數A）。</p><div class="formula">x=R cosφ cosλ（概念）</div></details>`},
 {t:'第四冊B・圓錐曲線',b:`<details open><summary>截痕從哪來</summary><p>平面截圓錐，截痕依角度不同得到圓、橢圓、拋物線、雙曲線。</p><div class="formula">截面角度決定曲線種類</div></details><details><summary>四種曲線辨識</summary><p>封閉卵形是橢圓、開口單支是拋物線、兩支分開是雙曲線；數B只辨識與應用，不推方程式。</p><div class="formula">橢圓／拋物線／雙曲線</div></details><details><summary>生活中的圓錐曲線</summary><p>衛星軌道、拋物面天線、冷卻塔外形，先連情境再記名稱。此章數B專屬。</p><div class="formula">先辨形、再連情境</div></details>`},
 {t:'第四冊B・矩陣與資料表格',b:`<details open><summary>資料表格與矩陣</summary><p>矩陣先當資料表：列、行意義要標清，加減與係數積同位置運算。</p><div class="formula">同型矩陣才能相加</div></details><details><summary>矩陣乘法</summary><p>列乘行再相加，意義常是加權總和；順序不可交換。</p><div class="formula">(AB)ij=Σ aik·bkj</div></details><details><summary>二階反方陣</summary><p>行列式不為 0 才有反方陣；數B到此為止，線性變換深究是數A。</p><div class="formula">A⁻¹=1/(ad-bc) [[d,-b],[-c,a]]</div></details>`},
 {t:'第四冊B・條件機率',b:`<details open><summary>條件機率</summary><p>已知條件發生，樣本空間縮小；先畫樹狀圖或列聯表。</p><div class="formula">P(A|B)=P(A∩B)/P(B)</div></details><details><summary>獨立事件</summary><p>互不影響才可把機率相乘；不要把互斥誤當獨立。</p><div class="formula">P(A∩B)=P(A)P(B)</div></details><details><summary>貝氏定理的生活判讀</summary><p>篩檢、品質檢驗先分先驗與後驗；數B重情境判讀與列聯表。</p><div class="formula">P(A|B)=P(B|A)P(A)/P(B)</div></details>`},
@@ -1016,7 +1020,9 @@ function currentLectures(){return subject==='science'?lecturesScience[scienceFie
 function renderChapters(){const L=currentLectures();
   $('chapters').innerHTML=L.map((l,i)=>`<button data-c="${i}" onclick="showLecture(${i})">${l.t}</button>`).join('');
   showLecture(0)}
-function showLecture(i){const L=currentLectures();$('lecture').innerHTML='<h3 class="serif">'+L[i].t+'</h3>'+L[i].b;
+const ADVANCED_CHAPTERS=['物理・功與能量','物理・電與磁','物理・熱與能量','化學・原子構造與週期性','化學・化學鍵與物質性質','化學・反應能量、速率與平衡','化學・有機化學、生活與永續','生物・細胞與酵素','生物・細胞分裂與分子遺傳','生物・植物生理','生物・動物生理與免疫','生物・生態與生物多樣性','地科・岩石與地表作用','國學常識與應用文'];
+function showLecture(i){const L=currentLectures();const adv=ADVANCED_CHAPTERS.includes(L[i].t)?'<div class="notice"><b>範圍標示：</b>本章含加深加廣（分科測驗）內容，學測只考部定必修；先讀必修核心，進階段落當延伸，不要把整章當學測必背範圍。</div>':'';
+$('lecture').innerHTML='<h3 class="serif">'+L[i].t+'</h3>'+adv+L[i].b;
   document.querySelectorAll('#chapters button').forEach((b,j)=>b.classList.toggle('on',i===j))}
 let readingIdx=0,readDone=store.get('readDone',{});
 function currentReadings(){return subject==='science'?{physics:readingsPhysics,chemistry:readingsChemistry,biology:readingsBiology,earth:readingsEarth}[scienceField]
@@ -1095,7 +1101,7 @@ const questions=[
 {u:'按比例成長（數B）',t:'B',q:'細菌每小時變為原來 1.5 倍，約幾小時變為原來 2.25 倍？',o:['1','2','3','4'],a:1,e:'1.5²=2.25，所以 2 小時。'},
 {u:'平面比例（數B）',t:'B',q:'地圖比例尺 1:50000，圖上 2 公分代表實際距離多少？',o:['100 公尺','1 公里','10 公里','100 公里'],a:1,e:'2×50000=100000 公分=1 公里。'},
 {u:'平面比例（數B）',t:'B',q:'相似圖形長度比 1:3，面積比為何？',o:['1:3','1:6','1:9','1:27'],a:2,e:'面積比是長度比平方，1:9。'},
-{u:'空間概念（數B）',t:'B',q:'下列何者正確？',o:['經線是大圓','緯線都是大圓','赤道是小圓','經緯度是長度單位'],a:0,e:'經線（子午線）是大圓；除赤道外緯線是小圓。'},
+{u:'空間概念（數B）',t:'B',q:'下列何者正確？',o:['單條經線是大圓','緯線都是大圓','經線圈與赤道是大圓','經緯度是長度單位'],a:2,e:'單條經線是連接南北極的半圓，兩條相對經線合成經線圈才是大圓；除赤道外緯線是小圓。'},
 {u:'圓錐曲線（數B）',t:'B',q:'平面截圓錐得到兩支分開的曲線，是哪一種？',o:['橢圓','拋物線','雙曲線','圓'],a:2,e:'雙曲線有兩支。數B只辨識截痕，不推方程式。'},
 {u:'圓錐曲線（數B）',t:'B',q:'拋物面天線利用拋物線的什麼性質匯聚訊號？',o:['焦點性質','漸近線','離心率大於1','兩焦點距離和固定'],a:0,e:'平行入射反射後匯聚於焦點。'},
 {u:'矩陣資料表（數B）',t:'B',q:'兩張同型資料表矩陣相加，正確做法為何？',o:['列乘行','同位置相加','對角相加','不能相加'],a:1,e:'矩陣加法同位置相加，前提是同型。'}];
@@ -1288,7 +1294,7 @@ mathB:{label:'數學B',short:'數學B',minutes:100,maxRaw:100,interval:6.21400,c
 formal:'正式數學B 100 分鐘、20 題、100 分：單選、多選、選填與混合題。',
 sections:'本卷只抽共同單元＋數B專屬題，不混數A；多選、選填與混合題待歷屆題匯入後啟用。'},
 science:{label:'自然考科',short:'自然',minutes:110,maxRaw:128,interval:7.90533,count:36,
-formal:'正式自然 110 分鐘、60 題、128 分，物理、化學、生物、地科比例相當，含混合／非選。',
+formal:'正式自然 110 分鐘、約 56–60 題、128 分（第壹部分36題72分＋第貳部分6題組56分），物理、化學、生物、地科比例相當，含混合／非選。',
 sections:'本卷跨物化生地各抽 9 題，共 36 題選擇題演練；混合／非選待歷屆題匯入後啟用。'},
 social:{label:'社會考科',short:'社會',minutes:110,maxRaw:144,interval:7.80133,count:36,
 formal:'正式社會 110 分鐘、原得總分滿分 144，歷史、地理、公民比例相當，含混合／非選。',
@@ -1335,7 +1341,7 @@ return ids;
 function estimateGrade(raw,interval){
 raw=Number(raw);interval=Number(interval);
 if(!isFinite(raw)||!isFinite(interval)||raw<=0||interval<=0)return 0;
-return Math.min(15,Math.ceil(raw/interval));
+return Math.min(15,Math.ceil((raw-1e-9)/interval));
 }
 function gradeRangeText(raw,interval){
 const g=estimateGrade(raw,interval);
@@ -1820,21 +1826,21 @@ function renderPast(){
   }
   if(subject==='science'){
     $('pastList').innerHTML=[111,112,113,114,115].map(y=>
-      `<div class="mini"><span class="tag">${y} 學年度・自然</span><h3>${y} 學測自然考科</h3><p class="muted">60 題・128 分・110 分鐘<br>第壹部分選擇題 36 題・72 分<br>第貳部分混合／非選・56 分<br>物理、化學、生物、地科比例相當<br>狀態：題目逐題匯入中</p><button class="ghost" onclick="go('practice')">先練${scienceFields[scienceField]}題</button></div>`).join('');
+      `<div class="mini"><span class="tag">${y} 學年度・自然</span><h3>${y} 學測自然考科</h3><p class="muted">約 56–60 題・128 分・110 分鐘<br>第壹部分選擇題 36 題・72 分<br>第貳部分混合／非選・56 分<br>物理、化學、生物、地科比例相當<br>狀態：題目逐題匯入中</p><button class="ghost" onclick="go('practice')">先練${scienceFields[scienceField]}題</button></div>`).join('');
     return;
   }
   $('pastList').innerHTML=[111,112,113,114,115].map(y=>{
     const dist=mathTrack==='A'?('配分分布：'+pastDistA[y]+' 分'):'配分分布：匯入時依官方數學B卷逐題統計，不套用數A數字';
     const st=(y===115&&mathTrack==='A')?'狀態：架構示範20題位已驗證（原創示範題）<br>真題匯入0題・未ready':'狀態：題目逐題匯入中';
-    return `<div class="mini"><span class="tag">${y} 學年度・數學${mathTrack}</span><h3>${y} 學測數學${mathTrack}</h3><p class="muted">20 題・100 分・100 分鐘<br>單選6・多選6・選填5・混合3<br>${dist}<br>${st}</p><button class="ghost" onclick="go('practice')">先練同單元題</button></div>`}).join('')}
+    return `<div class="mini"><span class="tag">${y} 學年度・數學${mathTrack}</span><h3>${y} 學測數學${mathTrack}</h3><p class="muted">20 題・100 分・100 分鐘<br>${mathTrack==='A'?'單選6・多選6・選填5・混合3（合計15分）':'單選7・多選5・選填5・混合3（合計15分）'}<br>${dist}<br>${st}</p><button class="ghost" onclick="go('practice')">先練同單元題</button></div>`}).join('')}
 function renderBadges(){const done=Object.keys(answers).length;
   const bs=[['入門',true,'開始學習'],['勤學',points>=10,'累積 10 點'],['博聞',done>=5,'完成 5 題'],
             ['精進',done>=10,'完成 10 題'],['首席',done>=30&&points>=80,'完成 30 題且累積 80 點']];
   $('badgeList').innerHTML=bs.map(([n,on,desc],i)=>`<div class="mini" style="text-align:center;${i===bs.length-1?`border:2px solid ${on?'#a98a5b':'#e3d5b8'};background:${on?'linear-gradient(150deg,#f8f0dc,#efe2c4)':'#fbf8f1'};opacity:${on?1:.8}`:''}"><h3 class="serif" style="letter-spacing:.3em">${n}</h3><p class="muted">${desc}<br>${on?'已達成':'未達成'}</p></div>`).join('')}
 function activate(){const code=$('invite').value.trim().toUpperCase();
-  if(code==='ZHIZHI'||code==='QINGKONG'){identity='學員（邀請碼啟用）';store.set('identity',identity);addPoints(20);
+  if(code==='ZHIZHI'||code==='QINGKONG'){if(store.get('inviteRewarded',false)){alert('此裝置已啟用過邀請碼，不重複發點。');return}identity='學員（邀請碼啟用）';store.set('identity',identity);store.set('inviteRewarded',true);addPoints(20);
     alert('啟用成功，歡迎加入致知學堂。')}
-  else alert('邀請碼不正確，示範碼是 ZHIZHI');refresh()}
+  else alert('邀請碼不正確，請確認後再輸入');refresh()}
 /* 致知學堂・數學教材擴充：講義補充（四～六節）、原創練習題、公式卡。
    章節標題與 index.html 的 lectures（共同8＋A7）與 lecturesB（B7）完全一致。
    數A／數B專屬內容不混排：B 不含和差角、疊合、外積與空間平面方程式推導；
@@ -1860,7 +1866,7 @@ const expandMathLectures = {
 '第三冊B・週期性數學模型': `<details><summary>四、例題精講</summary><p>例：模型 y=2sin(πx/6)+3 的振幅是 2、週期=2π/(π/6)=12、最大值 5、最小值 1。若 x 是月份，週期 12 正好對應一年的季節循環。</p></details><details><summary>五、易錯陷阱</summary><p>週期是 2π/B，不是 B 本身；B 越大，波動越密、週期越短。振幅 A 要取絕對值，上下平移 D 是最大值與最小值的平均。</p></details><details><summary>六、學測素養應用</summary><p>一日氣溫、潮汐水深、摩天輪高度都呈週期變化，先找最大值、最小值與週期再寫模型。讀圖時先標出一個完整週期的起訖，避免把半個週期看成一個。</p></details>`,
 '第三冊B・按比例成長模型': `<details><summary>四、例題精講</summary><p>例：放射性物質半衰期 5 年，原有 80 公克，15 年後經過 3 個半衰期，剩下 80×(1/2)³=10 公克。連續成長率 r 時倍增時間 t=ln2/r，例如 r=0.05 時約 13.86 年。</p></details><details><summary>五、易錯陷阱</summary><p>「每期增加 10%」是乘 1.1，不是每期加固定量；兩期後是 1.21 倍，不是 1.2 倍。衰減率 20% 表示每期乘 0.8，不是乘 0.2。</p></details><details><summary>六、學測素養應用</summary><p>人口、存款、病毒傳播與藥物濃度都常用按比例成長或衰減模型。判讀新聞圖表時，先看是等量增加還是等比例增加，兩者長期差距很大。</p></details>`,
 '第三冊B・平面向量與平面上的比例': `<details><summary>四、例題精講</summary><p>例：身高 1.6 公尺的人影長 2 公尺，同一時間樹影長 10 公尺，依相似比例樹高=1.6×(10/2)=8 公尺。向量 a=(3,4) 長度為 5，與 b=(1,0) 內積為 3，可判讀水平分量。</p></details><details><summary>五、易錯陷阱</summary><p>長度比 1:3 時面積比是 1:9、體積比是 1:27，不能全部寫 1:3。比例尺 1:50000 表示圖上 1 公分對應實際 50000 公分，換算單位時先統一成公分。</p></details><details><summary>六、學測素養應用</summary><p>地圖、建築平面圖與模型製作都靠比例尺：圖上 2 公分、比例尺 1:50000，實際距離=100000 公分=1 公里。設計圖放大縮小時，面積與材料用量要按平方比例估算。</p></details>`,
-'第四冊B・空間概念與坐標': `<details><summary>四、例題精講</summary><p>例：空間兩點 (1,2,3) 與 (4,6,3) 的距離=√(3²+4²+0²)=5。地球上赤道是緯度 0° 的大圓，往南北緯度越高，緯線圓的半徑越小。</p></details><details><summary>五、易錯陷阱</summary><p>經線都是大圓，緯線只有赤道是大圓，其餘是小圓。經緯度是角度座標，不是長度；同樣差 1° 經度，在赤道與高緯度的實際距離不同。</p></details><details><summary>六、學測素養應用</summary><p>GPS 定位、飛航路線與時區判讀都建立在經緯度上：經度每差 15°，地方時間約差 1 小時。看世界地圖時，平面投影會扭曲面積，高緯地區常被放大。</p></details>`,
+'第四冊B・空間概念與坐標': `<details><summary>四、例題精講</summary><p>例：空間兩點 (1,2,3) 與 (4,6,3) 的距離=√(3²+4²+0²)=5。地球上赤道是緯度 0° 的大圓，往南北緯度越高，緯線圓的半徑越小。</p></details><details><summary>五、易錯陷阱</summary><p>經線圈（兩條相對經線）與赤道是大圓，單條經線是半圓；其餘緯線是小圓，其餘是小圓。經緯度是角度座標，不是長度；同樣差 1° 經度，在赤道與高緯度的實際距離不同。</p></details><details><summary>六、學測素養應用</summary><p>GPS 定位、飛航路線與時區判讀都建立在經緯度上：經度每差 15°，地方時間約差 1 小時。看世界地圖時，平面投影會扭曲面積，高緯地區常被放大。</p></details>`,
 '第四冊B・圓錐曲線': `<details><summary>四、例題精講</summary><p>例：行星繞太陽的封閉卵形軌道是橢圓，太陽位於一個焦點；拋物面天線的截面是拋物線，平行訊號反射後匯聚於焦點。冷卻塔的雙曲面外形，截面可看到雙曲線的兩支。</p></details><details><summary>五、易錯陷阱</summary><p>橢圓是封閉曲線、拋物線是單支開口、雙曲線是兩支分開，先辨形再記名稱。圓是橢圓的特殊情形，兩焦點重合於圓心。</p></details><details><summary>六、學測素養應用</summary><p>衛星軌道、探照燈反射面、拱橋與冷卻塔都用到圓錐曲線的形狀與焦點性質。素養題通常給情境圖，先判斷封閉或開口、單支或兩支，再連到應用。</p></details>`,
 '第四冊B・矩陣與資料表格': `<details><summary>四、例題精講</summary><p>例：買 2 件單價 100 元與 3 件單價 50 元的商品，總價可用列向量乘行向量：2×100+3×50=350 元。兩張同型銷售表相加，就是同位置數字相加，表示兩期銷量合計。</p></details><details><summary>五、易錯陷阱</summary><p>矩陣相加必須同型，列數與行數都要相同。矩陣乘法是列乘行再相加，不是同位置相乘；乘之前先確認前者行數等於後者列數。</p></details><details><summary>六、學測素養應用</summary><p>成績表、庫存表與營養成分表都能用矩陣整理，乘上價格或權重向量就得到總價或總分。試算表中的加權總和，本質上就是矩陣乘法。</p></details>`,
 '第四冊B・條件機率': `<details><summary>四、例題精講</summary><p>例：100 名學生中有 60 人有複習，其中 48 人通過；已知有複習，通過機率=48/60=4/5。用列聯表先圈出「已知條件」那一列或那一行，再在縮小的範圍內算比例。</p></details><details><summary>五、易錯陷阱</summary><p>條件機率的分母是已知條件的總數，不是全部人數，上例若寫 48/100 就錯了。互斥與獨立也不要混：擲骰子「點數 1」與「點數 2」互斥，但不獨立。</p></details><details><summary>六、學測素養應用</summary><p>篩檢陽性後真正患病的比例、廣告點擊後購買的比例，都要用條件機率判讀。看百分比時先問分母是誰，避免被「90% 準確率」誤導。</p></details>`
@@ -1930,7 +1936,7 @@ const expandMathFormulas = [
 ['反矩陣（數A）','A⁻¹=1/(ad-bc)·[[d,-b],[-c,a]]','交換對角、變號非對角，再除以行列式，數A專屬','A'],
 ['面積比（數B）','面積比=(長度比)²','相似圖形長度比 1:3，面積比 1:9，數B專屬','B'],
 ['半衰期模型（數B）','A(t)=A₀·(1/2)^(t/T)','T 是半衰期，每經過 T 就剩一半，數B專屬','B'],
-['經緯線判讀（數B）','經線與赤道是大圓，其餘緯線是小圓','經緯度是角度座標，高緯度緯線圓較小，數B專屬','B']
+['經緯線判讀（數B）','經線圈與赤道是大圓，單條經線是半圓，其餘緯線是小圓','經緯度是角度座標，高緯度緯線圓較小，數B專屬','B']
 ];
 
 // 致知學堂・國英教材擴充（原創）
@@ -2890,6 +2896,12 @@ Object.values(lecturesSocial).forEach(l=>applyExpandLectures(l,expandSocialLectu
 questions.push(...expandMathQuestions,...expandChineseQuestions,...expandEnglishQuestions,...expandScienceQuestions,...expandSocialQuestions);
 questions.forEach(q=>{if(q.subject)q.t=q.subject});
 formulas.push(...expandMathFormulas,...expandChineseFormulas,...expandEnglishFormulas,...expandScienceFormulas,...expandSocialFormulas);
+/* 答案位置平衡：確定性輪轉選項，避免猜同一字母有利；解析提到選項字母或選項為數值排序者不動 */
+(function(){let slot=0;questions.forEach(q=>{if(!Array.isArray(q.o)||q.o.length!==4||typeof q.a!=='number')return;
+const txt=(q.q||'')+(q.e||'');if(/[（(][A-D][）)]|選項\s*[A-D]/.test(txt))return;
+if(q.o.every(x=>/^[\s\-0-9.\/√π°%元公分公尺公里秒分鐘小時倍]+$/.test(String(x))))return;
+const target=slot++%4,shift=(target-q.a+4)%4;if(!shift)return;
+q.o=q.o.map((_,i)=>q.o[(i-shift+4)%4]);q.a=target;});})();
 renderSubjects();renderChapters();renderReadings();renderUnits();renderQ();renderFormulas();renderPast();renderExamHome();renderExamHistory();renderWriting();
 refresh();updatePageLabel();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}

@@ -1,13 +1,27 @@
 {
-  "note": "111–115 學年度歷屆卷匯入清單。status: planned=待匯入, importing=匯入中, review=待複核, ready=可上線。題目逐題匯入、標大考中心出處、解析自寫；未完成前不假裝已收錄。",
+  "note": "111–115學年度歷屆卷匯入清單，共35份（國綜、國寫分開）。status: planned=待匯入, importing=匯入中, review=待複核, ready=可上線。題目逐題匯入、標大考中心出處、解析自寫；未完成前不假裝已收錄。大考中心試題僅供非營利使用、轉載註明出處，營利須事前書面同意。",
   "papers": [
     {
-      "id": "115-chinese",
+      "id": "115-chinese-comprehensive",
       "importedQuestions": 0,
       "priority": 1,
       "status": "planned",
-      "subject": "chinese",
-      "year": 115
+      "subject": "chinese-comprehensive",
+      "year": 115,
+      "label": "國綜",
+      "minutes": 90,
+      "fullMarks": 100
+    },
+    {
+      "id": "115-chinese-writing",
+      "importedQuestions": 0,
+      "priority": 1,
+      "status": "planned",
+      "subject": "chinese-writing",
+      "year": 115,
+      "label": "國寫",
+      "minutes": 90,
+      "fullMarks": 50
     },
     {
       "id": "115-english",
@@ -25,7 +39,7 @@
       "subject": "mathA",
       "year": 115,
       "demoQuestions": 20,
-      "structure": "單選6・多選6・選填5・混合3，各5分，共100分",
+      "structure": "正式卷單選6・多選6・選填5・混合3（混合合計15分、小題配分不等）；本站示範20題位暫以各5分驗證計分架構，非正式配分",
       "note": "架構示範20題位已驗證；題目為原創示範、非歷屆原題，真題匯入0題，未ready"
     },
     {
@@ -53,12 +67,26 @@
       "year": 115
     },
     {
-      "id": "114-chinese",
+      "id": "114-chinese-comprehensive",
       "importedQuestions": 0,
       "priority": 1,
       "status": "planned",
-      "subject": "chinese",
-      "year": 114
+      "subject": "chinese-comprehensive",
+      "year": 114,
+      "label": "國綜",
+      "minutes": 90,
+      "fullMarks": 100
+    },
+    {
+      "id": "114-chinese-writing",
+      "importedQuestions": 0,
+      "priority": 1,
+      "status": "planned",
+      "subject": "chinese-writing",
+      "year": 114,
+      "label": "國寫",
+      "minutes": 90,
+      "fullMarks": 50
     },
     {
       "id": "114-english",
@@ -101,12 +129,26 @@
       "year": 114
     },
     {
-      "id": "113-chinese",
+      "id": "113-chinese-comprehensive",
       "importedQuestions": 0,
       "priority": 3,
       "status": "planned",
-      "subject": "chinese",
-      "year": 113
+      "subject": "chinese-comprehensive",
+      "year": 113,
+      "label": "國綜",
+      "minutes": 90,
+      "fullMarks": 100
+    },
+    {
+      "id": "113-chinese-writing",
+      "importedQuestions": 0,
+      "priority": 3,
+      "status": "planned",
+      "subject": "chinese-writing",
+      "year": 113,
+      "label": "國寫",
+      "minutes": 90,
+      "fullMarks": 50
     },
     {
       "id": "113-english",
@@ -149,12 +191,26 @@
       "year": 113
     },
     {
-      "id": "112-chinese",
+      "id": "112-chinese-comprehensive",
       "importedQuestions": 0,
       "priority": 3,
       "status": "planned",
-      "subject": "chinese",
-      "year": 112
+      "subject": "chinese-comprehensive",
+      "year": 112,
+      "label": "國綜",
+      "minutes": 90,
+      "fullMarks": 100
+    },
+    {
+      "id": "112-chinese-writing",
+      "importedQuestions": 0,
+      "priority": 3,
+      "status": "planned",
+      "subject": "chinese-writing",
+      "year": 112,
+      "label": "國寫",
+      "minutes": 90,
+      "fullMarks": 50
     },
     {
       "id": "112-english",
@@ -197,12 +253,26 @@
       "year": 112
     },
     {
-      "id": "111-chinese",
+      "id": "111-chinese-comprehensive",
       "importedQuestions": 0,
       "priority": 3,
       "status": "planned",
-      "subject": "chinese",
-      "year": 111
+      "subject": "chinese-comprehensive",
+      "year": 111,
+      "label": "國綜",
+      "minutes": 90,
+      "fullMarks": 100
+    },
+    {
+      "id": "111-chinese-writing",
+      "importedQuestions": 0,
+      "priority": 3,
+      "status": "planned",
+      "subject": "chinese-writing",
+      "year": 111,
+      "label": "國寫",
+      "minutes": 90,
+      "fullMarks": 50
     },
     {
       "id": "111-english",
@@ -247,39 +317,46 @@
   ],
   "subjects": [
     {
-      "fullMarks": 150,
-      "id": "chinese",
-      "label": "國文（國綜／國寫）",
-      "minutes": 180,
-      "parts": "國綜90分鐘100分＋國寫90分鐘50分，各占一半"
+      "id": "chinese-comprehensive",
+      "label": "國綜",
+      "minutes": 90,
+      "fullMarks": 100,
+      "parts": "選擇題＋混合題；合併分=國綜×0.5＋國寫"
+    },
+    {
+      "id": "chinese-writing",
+      "label": "國寫",
+      "minutes": 90,
+      "fullMarks": 50,
+      "parts": "知性＋情意兩大題；合併分=國綜×0.5＋國寫，國文滿分100"
     },
     {
       "fullMarks": 100,
       "id": "english",
       "label": "英文",
       "minutes": 100,
-      "parts": "選擇題＋混合題＋中譯英＋英文作文"
+      "parts": "選擇題（篇章結構115起4空格5選項）＋混合題＋中譯英＋英文作文；詞彙4,500字第1–5級"
     },
     {
       "fullMarks": 100,
       "id": "mathA",
       "label": "數學A",
       "minutes": 100,
-      "parts": "單選6・多選6・選填5・混合3，共20題"
+      "parts": "單選6・多選6・選填5・混合3（合計15分，小題配分不等），共20題"
     },
     {
       "fullMarks": 100,
       "id": "mathB",
       "label": "數學B",
       "minutes": 100,
-      "parts": "單選6・多選6・選填5・混合3，共20題"
+      "parts": "單選7・多選5・選填5・混合3（合計15分，小題配分不等），共20題"
     },
     {
       "fullMarks": 128,
       "id": "science",
       "label": "自然",
       "minutes": 110,
-      "parts": "60題：第壹部分選擇72分＋第貳部分混合／非選56分"
+      "parts": "約56–60題：第壹部分36題72分＋第貳部分6題組56分，含探究與實作"
     },
     {
       "fullMarks": 144,

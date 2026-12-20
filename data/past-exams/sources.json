@@ -1,1 +1,58 @@
-{"note":"歷屆題官方來源登記表。只登記大學入學考試中心官方連結；補習班詳解不進站。paperUrl=試題、answerUrl=參考答案、scoringUrl=評分原則。null=尚未登記，不要猜網址。","papers":{"114-chinese":{"answerUrl":null,"paperUrl":null,"scoringUrl":null},"114-english":{"answerUrl":null,"paperUrl":null,"scoringUrl":null},"114-mathA":{"answerUrl":null,"paperUrl":null,"scoringUrl":null},"114-science":{"answerUrl":null,"paperUrl":null,"scoringUrl":null},"115-chinese":{"answerUrl":null,"paperUrl":null,"scoringUrl":null},"115-english":{"answerUrl":null,"paperUrl":null,"scoringUrl":null},"115-mathA":{"accessed":"2026-12-20","answerUrl":"https://www.ceec.edu.tw/files/file_pool/1/0Q018623055943601950/03-115%E5%AD%B8%E6%B8%AC%E6%95%B8%E5%AD%B8A%E5%8F%83%E8%80%83%E7%AD%94%E6%A1%88.pdf","note":"答案 PDF 已登記；試題與評分原則連結待至大考中心歷屆試題專區逐一核對後補上","paperUrl":null,"scoringUrl":null},"115-science":{"answerUrl":null,"paperUrl":null,"scoringUrl":null}},"updated":"2026-12-20"}
+{
+  "note": "歷屆題官方來源登記表。只登記大學入學考試中心官方連結；補習班詳解不進站。paperUrl=試題、answerUrl=參考答案、scoringUrl=評分原則。null=尚未登記，不要猜網址。 共35份（國綜國寫分開）；大考中心試題僅供非營利使用、轉載註明出處，營利須事前書面同意。",
+  "papers": {
+    "114-chinese-comprehensive": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "114-chinese-writing": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "114-english": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "114-mathA": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "114-science": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "115-chinese-comprehensive": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "115-chinese-writing": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "115-english": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "115-mathA": {
+      "accessed": "2026-12-20",
+      "answerUrl": "https://www.ceec.edu.tw/files/file_pool/1/0Q018623055943601950/03-115%E5%AD%B8%E6%B8%AC%E6%95%B8%E5%AD%B8A%E5%8F%83%E8%80%83%E7%AD%94%E6%A1%88.pdf",
+      "note": "答案 PDF 已登記；試題與評分原則連結待至大考中心歷屆試題專區逐一核對後補上",
+      "paperUrl": null,
+      "scoringUrl": null
+    },
+    "115-science": {
+      "answerUrl": null,
+      "paperUrl": null,
+      "scoringUrl": null
+    }
+  },
+  "updated": "2026-12-20"
+}

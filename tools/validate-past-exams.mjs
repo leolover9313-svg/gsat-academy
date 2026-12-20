@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scoreQuestion } from './scoring.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SUBJECTS = ['chinese','english','mathA','mathB','science','social'];
+const SUBJECTS = ['chinese-comprehensive','chinese-writing','english','mathA','mathB','science','social'];
 const TYPES = ['single','multiple','fill','mixed-choice','mixed-written','translation','writing'];
 let errors = [], warnings = [];
 const err = m => errors.push(m), warn = m => warnings.push(m);
@@ -65,7 +65,7 @@ for (const [q,a,want] of cases) {
 }
 
 const manifest = JSON.parse(readFileSync(join(root,'data/past-exams/manifest.json'),'utf8'));
-if (manifest.papers.length !== 30) err(`manifest 應有 30 卷（6 科×5 年），實際 ${manifest.papers.length}`);
+if (manifest.papers.length !== 35) err(`manifest 應有 35 份（國綜國寫分開，7 份×5 年），實際 ${manifest.papers.length}`);
 const mids = new Set(manifest.papers.map(p=>p.id));
 if (mids.size !== manifest.papers.length) err('manifest 卷 id 重複');
 
