@@ -13,7 +13,9 @@ check('viewport 設定（含 viewport-fit=cover）', /name="viewport"[^>]*width=
 check('全域 overflow-x:hidden（不左右滑）', /overflow-x:hidden/.test(html));
 check('無 100vw 寬度（避免捲軸溢出）', !/100vw/.test(html));
 check('晶片 flex 撐滿尾排（分散對齊）', /\.chips button\{flex:1 1/.test(html));
-check('分頁桌機 12 欄等寬', /nav\.tabs\{display:grid;grid-template-columns:repeat\(12,1fr\)/.test(html));
+check('主導覽 6 大入口等寬', /nav\.tabs\{grid-template-columns:repeat\(6,1fr\)/.test(html));
+check('手機底部導覽', /nav\.tabs\{position:fixed/.test(html));
+check('科目列常駐（subjects 在首頁外）', html.indexOf('id="subjects"') < html.indexOf('<section id="home"'));
 check('內文分散對齊 justify', /text-align:justify/.test(html));
 check('觸控目標 ≥46px（分頁/晶片）', /min-height:46px/.test(html));
 check('手寫畫布 touch-action:none', /touch-action:none/.test(html));

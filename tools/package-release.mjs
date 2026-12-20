@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // 上線檔案清單：執行期需要的才進包；內容原始檔 content-*.js 已整合進
 // index.html，不進包（保留在 repo 當內容來源）。
 const include = [
-  'index.html', 'vercel.json', 'manifest.webmanifest', 'sw.js', 'icons/icon-192.png', 'icons/icon-512.png',
+  'index.html', 'vercel.json', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png',
   'firebase.json', 'firestore.rules', '.gitignore', '.env.example',
   'api/ai-feedback.js',
   'data/past-exams/manifest.json', 'data/past-exams/schema.json',
