@@ -222,6 +222,18 @@ nav.tabs button small{display:none}
 .mode-row button:hover{border-color:var(--gold)}
 .mode-row button small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
 @media(max-width:760px){#subjects{grid-template-columns:repeat(3,1fr)}nav.tabs button{font-size:15px}.mode-row{grid-template-columns:1fr}}
+/* 素養題組：先讀本文，再接題 */
+.mode-row.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.mode-row.three{grid-template-columns:1fr}}
+.passage-box{background:#fff7e8;border:1px solid var(--gold2);border-radius:14px;padding:18px;margin:14px 0}
+.passage-box h3{margin:8px 0 6px;font-size:19px}
+.passage-body{font-size:16.5px;line-height:1.9;text-align:justify}
+.passage-body p{margin:0 0 12px}
+.passage-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;background:#fff}
+.passage-body th,.passage-body td{border:1px solid var(--line);padding:8px 9px;text-align:left;word-break:break-word}
+.passage-body th{background:var(--soft)}
+.passage-hint{color:var(--teal);font-weight:800;margin:0}
+#groupChips:empty{display:none}
 </style></head><body><div class="wrap">
 <div class="topbar">
   <div class="brand"><b>致知學堂</b><span>學測備考</span></div>
@@ -300,13 +312,16 @@ nav.tabs button small{display:none}
 </div></section>
 
 <section id="practice"><div class="card"><h2 id="practiceTitle">練題・數學A</h2><p class="muted" id="practiceDesc"></p>
-  <div class="mode-row">
+  <div class="mode-row three">
     <button onclick="startSession(10)">隨機練 10 題<small>不知道練什麼就按這個</small></button>
+    <button id="groupBtn" onclick="startGroup()">素養題組<small>先讀本文，再連答 3 題</small></button>
     <button onclick="endSession()">自己選章節<small>在下面挑一章，慢慢練</small></button>
   </div>
+  <div class="chips" id="groupChips"></div>
   <p class="muted" id="unitsLabel">想練哪一章？不選就是全部混合。</p>
   <div class="chips" id="units"></div>
   <p class="muted" id="qmeta"></p><div class="progress"><i id="qbar"></i></div>
+  <div id="passageBox"></div>
   <p class="q" id="question"></p><div class="opts" id="options"></div>
   <div id="explain"></div>
   <div class="row">
@@ -685,7 +700,7 @@ function renderSubjects(){
   $('homePracticeDesc').textContent=currentLabel()+'目前 '+trackQuestions().length+' 題原創練習，作答後立即看解析。';
 }
 function rerenderSubject(){unit='全部';qi=0;session=null;mockIdx=[];mockAns={};
-  renderSubjects();renderPastProgress();renderChapters();renderReadings();renderUnits();renderQ();renderFormulas();renderWrong();renderPast();renderExamHome();refresh()}
+  groupMode=false;session=null;unit='全部';qi=0;renderSubjects();renderPastProgress();renderChapters();renderReadings();renderUnits();renderQ();renderFormulas();renderWrong();renderPast();renderExamHome();refresh()}
 function setTrack(t){subject='math';mathTrack=t;store.set('subject',subject);store.set('mathTrack',t);rerenderSubject()}
 function setScienceField(f){subject='science';scienceField=f;store.set('subject',subject);store.set('scienceField',f);rerenderSubject()}
 function setSocialField(f){subject='social';socialField=f;store.set('subject',subject);store.set('socialField',f);rerenderSubject()}
@@ -1194,7 +1209,7 @@ questions.push(...questionsPhysics,...questionsChemistry,...questionsBiology,...
 /* 題目分流標記：共同單元兩邊都出；空間向量／空間平面直線為數A專屬；
    新增題以 t 欄標 A／B。平面向量、條件機率、矩陣基礎為兩邊共同。 */
 questions.forEach(q=>{if(q.subject)q.t=q.subject;else if(!q.t)q.t=(q.u==='空間向量'||q.u==='空間平面直線')?'A':'common'});
-let unit='全部',qi=0,session=null;
+let unit='全部',qi=0,session=null,groupMode=false,currentGroupId=null;
 function trackQuestions(){return questions.map((q,i)=>({...q,i})).filter(q=>
   subject==='science'?(q.subject==='science'&&q.field===scienceField)
   :subject==='social'?(q.subject==='social'&&q.field===socialField)
@@ -1202,16 +1217,33 @@ function trackQuestions(){return questions.map((q,i)=>({...q,i})).filter(q=>
   :subject==='english'?q.subject==='english'
   :(!q.subject&&(q.t==='common'||q.t===mathTrack)))}
 function renderUnits(){const units=['全部',...new Set(trackQuestions().map(q=>q.u))];
-  $('units').innerHTML=units.map(u=>`<button data-u="${u}" onclick="setUnit('${u}')">${u}</button>`).join('')}
-function list(){if(session)return session;return trackQuestions().filter(q=>unit==='全部'||q.u===unit)}
-function startSession(n){const all=[...trackQuestions()];for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
-  session=all.slice(0,Math.min(n,all.length));unit='全部';qi=0;renderQ()}
-function endSession(){session=null;unit='全部';qi=0;renderQ()}
-function setUnit(u){session=null;unit=u;qi=0;renderQ()}
-function currentQuestionText(){const q=list()[qi];return q?('演算題目（'+q.u+'）：'+q.q.replace(/&lt;/g,'<')):''}
-function renderQ(){document.querySelectorAll('#units button').forEach(b=>b.classList.toggle('on',b.dataset.u===unit));
-  const L=list(),q=L[qi];$('qmeta').textContent=(session?'隨機練習・':'')+`${q.u}・第 ${qi+1} / ${L.length} 題`;
-  $('qbar').style.width=((qi+1)/L.length*100)+'%';$('question').innerHTML=q.q;$('explain').innerHTML='';
+  $('units').innerHTML=units.map(u=>`<button data-u="${u}" onclick="setUnit('${u}')">${u}</button>`).join('');
+  const gb=$('groupBtn');if(gb)gb.style.display=currentGroups().length?'':'none'}
+function currentGroups(){return (typeof passageGroupsAll!=='undefined'?passageGroupsAll:[]).filter(g=>
+  subject==='science'?(g.subject==='science'&&g.field===scienceField)
+  :subject==='social'?(g.subject==='social'&&g.field===socialField)
+  :subject==='chinese'?g.subject==='chinese'
+  :subject==='english'?g.subject==='english':false)}
+function startGroup(id){const gs=currentGroups();if(!gs.length)return;
+  currentGroupId=id||gs[0].id;groupMode=true;session=null;unit='全部';qi=0;renderQ();
+  $('passageBox').scrollIntoView({behavior:'smooth',block:'start'})}
+function nextGroup(){const gs=currentGroups(),i=gs.findIndex(g=>g.id===currentGroupId);
+  if(i>=0&&i<gs.length-1)startGroup(gs[i+1].id);else startSession(10)}
+function list(){if(groupMode)return trackQuestions().filter(q=>q.passageId===currentGroupId);
+  if(session)return session;return trackQuestions().filter(q=>unit==='全部'||q.u===unit)}
+function startSession(n){const all=trackQuestions().filter(q=>!q.passageId);
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  session=all.slice(0,Math.min(n,all.length));groupMode=false;unit='全部';qi=0;renderQ()}
+function endSession(){session=null;groupMode=false;unit='全部';qi=0;renderQ()}
+function setUnit(u){session=null;groupMode=false;unit=u;qi=0;renderQ()}
+function currentQuestionText(){const q=list()[qi];return q?('演算題目（'+q.u+(q.passageTitle?'・題組「'+q.passageTitle+'」第'+q.groupPos+'題，先讀站內本文':'')+'）：'+q.q.replace(/&lt;/g,'<')):''}
+function renderQ(){document.querySelectorAll('#units button').forEach(b=>b.classList.toggle('on',!groupMode&&b.dataset.u===unit));
+  const L=list(),q=L[qi];
+  $('groupChips').innerHTML=groupMode?currentGroups().map(g=>`<button class="${g.id===currentGroupId?'on':''}" onclick="startGroup('${g.id}')">${g.title}</button>`).join(''):'';
+  $('qmeta').textContent=(groupMode?'素養題組・':session?'隨機練習・':'')+`${q.u}・第 ${qi+1} / ${L.length} 題`+(q.passageId?`（本組第 ${q.groupPos} / ${q.groupTotal} 題）`:'');
+  $('qbar').style.width=((qi+1)/L.length*100)+'%';
+  $('passageBox').innerHTML=q.passage?`<div class="passage-box"><span class="tag">素養題組・先讀本文</span><h3>${q.passageTitle}</h3><div class="passage-body">${q.passage}</div><p class="passage-hint">讀完本文，再回答下面第 ${q.groupPos} 題（共 ${q.groupTotal} 題，本文會一直留在這裡）。</p></div>`:'';
+  $('question').innerHTML=q.q;$('explain').innerHTML='';
   $('options').innerHTML=q.o.map((o,i)=>`<button onclick="answer(${q.i},${i},this)">${'ABCD'[i]}. ${o}</button>`).join('')}
 function answer(idx,choice,btn){const q=questions[idx],ok=choice===q.a;const first=!(idx in answers);
   answers[idx]=ok;store.set('answers',answers);
@@ -1219,7 +1251,9 @@ function answer(idx,choice,btn){const q=questions[idx],ok=choice===q.a;const fir
   $('explain').innerHTML=`<div class="mini"><b>${ok?'答對了':'已收進錯題本'}</b><p>${q.e}</p><p class="muted">訂正建議：先說出這題用哪個觀念，再看解析，會記得更久。</p></div>`;
   if(!ok&&!wrong.includes(idx)){wrong.push(idx);store.set('wrong',wrong)}
   if(ok&&first)addPoints(2);refresh()}
-function nextQ(){if(qi>=list().length-1){if(session){const L=list(),ok=L.filter(q=>answers[q.i]).length;$('explain').innerHTML='<div class="mini"><b>這一輪練完了：答對 '+ok+' / '+L.length+' 題</b><p>答錯的已收進錯題本，回去看一次解析再重做。</p><div class="row"><button class="primary" onclick="startSession(10)">再練10題</button><button class="ghost" onclick="go(\'wrong\')">去看錯題</button></div></div>';return}return}qi++;renderQ()}
+function nextQ(){if(qi>=list().length-1){if(groupMode){const L=list(),ok=L.filter(q=>answers[q.i]).length,gs=currentGroups(),gi=gs.findIndex(g=>g.id===currentGroupId),hasNext=gi>=0&&gi<gs.length-1;
+    $('explain').innerHTML='<div class="mini"><b>這一組練完了：答對 '+ok+' / '+L.length+' 題</b><p>素養題的關鍵是回本文找證據。答錯的已收進錯題本，回去對照本文再看一次。</p><div class="row">'+(hasNext?'<button class="primary" onclick="nextGroup()">下一組題組</button>':'<button class="primary" onclick="startSession(10)">隨機練10題</button>')+'<button class="ghost" onclick="go(\'wrong\')">去看錯題</button></div></div>';return}
+  if(session){const L=list(),ok=L.filter(q=>answers[q.i]).length;$('explain').innerHTML='<div class="mini"><b>這一輪練完了：答對 '+ok+' / '+L.length+' 題</b><p>答錯的已收進錯題本，回去看一次解析再重做。</p><div class="row"><button class="primary" onclick="startSession(10)">再練10題</button><button class="ghost" onclick="go(\'wrong\')">去看錯題</button></div></div>';return}return}qi++;renderQ()}
 function prevQ(){qi=Math.max(qi-1,0);renderQ()}
 
 /* ---------- 演算紙 ----------
@@ -1341,16 +1375,16 @@ function renderWrong(){const currentIds=new Set(trackQuestions().map(q=>q.i));
   $('wrongDesc').textContent='目前顯示'+currentLabel()+'錯題 '+shown.length+' 題；切換科目或分科後查看其他錯題，不混排。訂正時先分錯因：觀念／計算／看錯／時間，再用手寫演算重做。';
   $('wrongList').innerHTML=shown.length
   ?shown.map(i=>{const q=questions[i];const tag=q.subject==='science'?('自然・'+scienceFields[q.field]):q.subject==='social'?('社會・'+socialFields[q.field]):q.subject==='chinese'?'國文':q.subject==='english'?'英文':(q.t==='common'?'共同':('數'+q.t));
-    return `<div class="mini" style="margin:10px 0"><span class="tag">${tag}・${q.u}</span><p class="q">${q.q}</p><p>正解：${q.o[q.a]}</p><p class="muted">${q.e}</p><button class="ghost" onclick="openPad('錯題重做：${q.q.replace(/&lt;/g,'<').replace(/'/g,'')}')">手寫重做</button></div>`}).join('')
+    return `<div class="mini" style="margin:10px 0"><span class="tag">${tag}・${q.u}${q.passageId?'・素養題組第'+q.groupPos+'題':''}</span>${q.passage?`<details><summary>先看本文：${q.passageTitle}</summary><div class="passage-body">${q.passage}</div></details>`:''}<p class="q">${q.q}</p><p>正解：${q.o[q.a]}</p><p class="muted">${q.e}</p><button class="ghost" onclick="openPad('錯題重做：${q.q.replace(/&lt;/g,'<').replace(/'/g,'')}')">手寫重做</button></div>`}).join('')
   :'<p class="muted">目前沒有錯題。刷題答錯會自動收進來。</p>'}
 function clearWrong(){const currentIds=new Set(trackQuestions().map(q=>q.i));
   wrong=wrong.filter(i=>!currentIds.has(i));store.set('wrong',wrong);renderWrong();refresh()}
 
 let mockIdx=[],mockAns={},timer=null,left=600;
-function startMock(){const pool=trackQuestions();const step=Math.max(1,Math.floor(pool.length/5));
-  if(subject==='science'){const byField=f=>questions.map((q,i)=>({...q,i})).filter(q=>q.subject==='science'&&q.field===f);
+function startMock(){const pool=trackQuestions().filter(q=>!q.passageId);const step=Math.max(1,Math.floor(pool.length/5));
+  if(subject==='science'){const byField=f=>questions.map((q,i)=>({...q,i})).filter(q=>q.subject==='science'&&q.field===f&&!q.passageId);
     mockIdx=[byField('physics')[0].i,byField('chemistry')[0].i,byField('biology')[0].i,byField('earth')[0].i,byField(scienceField)[6].i]}
-  else if(subject==='social'){const byField=f=>questions.map((q,i)=>({...q,i})).filter(q=>q.subject==='social'&&q.field===f);
+  else if(subject==='social'){const byField=f=>questions.map((q,i)=>({...q,i})).filter(q=>q.subject==='social'&&q.field===f&&!q.passageId);
     mockIdx=[byField('history')[0].i,byField('geography')[0].i,byField('civics')[0].i,byField(socialField)[6].i,byField(socialField)[7].i]}
   else mockIdx=[0,1,2,3,4].map(n=>pool[Math.min(pool.length-1,n*step)].i);mockAns={};left=600;clearInterval(timer);
   timer=setInterval(()=>{left--;$('timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
@@ -1420,11 +1454,26 @@ const keys=shuffled(Object.keys(groups)),ids=[];
 while(ids.length<Math.min(count,pool.length)){
 let progressed=false;
 for(const k of keys){
-if(groups[k].length&&ids.length<count){ids.push(groups[k].shift().i);progressed=true}
+if(groups[k].length&&ids.length<count){const q=groups[k].shift();ids.push(q.i);progressed=true;
+/* 抽到題組題就整組一起進卷，不拆組；超出題數時後面拿單題補回 */
+if(q.passageId){const sib=groups[k].filter(x=>x.passageId===q.passageId);
+groups[k]=groups[k].filter(x=>x.passageId!==q.passageId);
+sib.sort((a,b)=>a.groupPos-b.groupPos).forEach(x=>ids.push(x.i));}}
 }
 if(!progressed)break;
 }
-return ids;
+/* 題組題在整卷中連在一起出現，如正式考卷：同組移到第一題的位置，組內照原順序 */
+const clustered=[],seenGroup=new Set();
+for(const id of ids){const q=questions[id];
+if(q.passageId){if(seenGroup.has(q.passageId))continue;seenGroup.add(q.passageId);
+ids.filter(x=>questions[x].passageId===q.passageId)
+.sort((a,b)=>questions[a].groupPos-questions[b].groupPos)
+.forEach(x=>clustered.push(x));}
+else clustered.push(id);}
+while(clustered.length>count){let cut=-1;
+for(let i=clustered.length-1;i>=0;i--){if(!questions[clustered[i]].passageId){cut=i;break}}
+if(cut<0)break;clustered.splice(cut,1);}
+return clustered.slice(0,count);
 }
 function estimateGrade(raw,interval){
 raw=Number(raw);interval=Number(interval);
@@ -1538,7 +1587,8 @@ $('examBar').style.width=(answered/examSession.ids.length*100)+'%';
 $('examNav').innerHTML=examSession.ids.map((id,n)=>
 '<button class="'+(id in examSession.ans?'answered ':'')+(n===examSession.idx?'current ':'')+(examSession.flags[id]?'flagged':'')+
 '" onclick="jumpExam('+n+')" aria-label="第 '+(n+1)+' 題">'+(n+1)+'</button>').join('');
-$('examQuestion').innerHTML='<div class="mini"><span class="tag">'+examQuestionLabel(q)+'</span>'+
+$('examQuestion').innerHTML='<div class="mini"><span class="tag">'+examQuestionLabel(q)+(q.passageId?'・素養題組第 '+q.groupPos+' / '+q.groupTotal+' 題':'')+'</span>'+
+(q.passage?'<div class="passage-box"><span class="tag">先讀本文</span><h3>'+q.passageTitle+'</h3><div class="passage-body">'+q.passage+'</div></div>':'')+
 '<p class="q">'+q.q+'</p><div class="opts">'+q.o.map((o,i)=>
 '<button class="'+(examSession.ans[idx]===i?'selected':'')+'" onclick="answerExam('+i+')">'+'ABCD'[i]+'. '+o+'</button>').join('')+
 '</div><p class="muted">交卷前不顯示正解與解析；不確定先標記待檢查，不要在一題停太久。</p></div>';
@@ -2982,6 +3032,117 @@ applyExpandLectures(lecturesEnglish,expandEnglishLectures);
 Object.values(lecturesScience).forEach(l=>applyExpandLectures(l,expandScienceLectures));
 Object.values(lecturesSocial).forEach(l=>applyExpandLectures(l,expandSocialLectures));
 questions.push(...expandMathQuestions,...expandChineseQuestions,...expandEnglishQuestions,...expandScienceQuestions,...expandSocialQuestions);
+/* ---------- 素養題組（2026-12-20）：先讀本文，再連答3題 ----------
+   學測素養題型：本文（情境/史料/數據表）+ 題組。公民6組為主，
+   史地國各2組、自然四科與英文各1組，共17組51題，全原創、數據標示意。 */
+const passageGroupsCivics=[
+{id:"civ-1",subject:"social",field:"civics",u:"公民身分與人權",title:"夜間托育券的補助與報到規定",passage:`<p>虛構的明港市推出「夜間安心托育券」，協助夜班家長把幼兒送到合格托育據點。市府表示，一般家庭每月補助新臺幣3,000元；單親、身心障礙家長或低收入家庭每月補助5,000元，理由是這些家庭較難找到親友輪替照顧，夜間托育支出占收入比例也較高。申請者須設籍明港市滿六個月並提出工作證明。</p><p>新住民阿玲在醫院上夜班，符合資格，卻發現規定要求家長每週親自到區公所報到一次，單程車程約40分鐘，且只能在平日上午辦理。她質疑：既然托育據點已有刷卡紀錄、雇主也能提供班表，為何還要她請假往返？市府回應，親自報到是為了防止冒領，但承認尚未評估改採線上查核或抽查的可行性。下表為市府公布的示意數據。</p><table><tr><th>家庭類型</th><th>每月補助</th><th>平均夜間托育支出</th></tr><tr><td>一般家庭</td><td>3,000元</td><td>6,000元</td></tr><tr><td>單親／身心障礙／低收入家庭</td><td>5,000元</td><td>6,200元</td></tr></table>`,qs:[
+{q:"市府對單親、身心障礙或低收入家庭補助5,000元，高於一般家庭的3,000元。依本文理由，此差別待遇最符合下列何種平等觀念？",o:["形式平等：所有人金額相同才算平等","實質平等：依處境與需求不同給予合理差別待遇","機會平等：只須開放申請，不必考慮實際負擔","結果平等：補助後每戶支出必須完全相同"],a:1,e:"解析：本文指出這些家庭較難輪替照顧、支出占收入比例較高，且平均支出6,200元與一般家庭相近卻負擔更重；依不同處境給予合理差別待遇，正是實質平等，而非金額一律相同的形式平等。"},
+{q:"阿玲質疑每週平日上午親自報到、單程約40分鐘的規定。從比例原則來看，市府最應先檢討的是下列何者？",o:["目的是否正當：防止冒領本身即屬違法目的","適當性：報到與防止冒領之間完全沒有任何關聯","必要性：已有刷卡與班表時，是否有侵害較小的查核方式","衡平性：補助金額應提高到與托育支出完全相同"],a:2,e:"解析：本文提到托育據點已有刷卡紀錄、雇主可提供班表，市府卻未評估線上查核或抽查；防止冒領目的正當、報到也有助查核，爭點在於是否存在侵害較小的手段，即比例原則的必要性。"},
+{q:"若明港市進一步規定「未設籍滿六個月者，即使在市內夜班工作也不得申請」，下列評論何者最恰當？",o:["社會福利給付可完全排除外來工作者，無須說明理由","只要市議會通過，任何資格限制都不受人權保障檢驗","新住民與本國公民在所有政治權利上本來就完全相同","設籍限制涉及資源分配與公民身分，仍須有合理目的且手段不過度"],a:3,e:"解析：本文申請條件已有設籍六個月與工作證明；地方福利可依財政與居住連結設定資格，但涉及基本生活與平等權，仍須說明合理目的並符合比例原則，不能僅以議會通過即免於檢驗。"}
+]},
+{id:"civ-2",subject:"social",field:"civics",u:"民主政治與政府",title:"青嶺縣體育館預算與徵收爭議",passage:`<p>虛構的青嶺縣政府編列預算興建綜合體育館，原訂兩年完工，卻因設計變更延宕一年，經費也增加。縣議會審查追加預算時，議員質詢縣長與教育處長，要求公布延誤原因與責任歸屬，並決議刪減非必要的景觀工程經費，只保留主體工程與無障礙設施。部分議員揚言「倒閣」要縣長下台，縣府幕僚提醒，縣長由縣民直接選舉產生，縣議會並無不信任投票使其去職的制度。</p><p>另一方面，體育館用地徵收時，有地主主張縣府未充分舉辦公聽會即核定徵收，向法院提起行政訴訟。法院審理後認定程序有瑕疵，撤銷該部分徵收處分，要求縣府依法重行程序。縣長隨後公開致歉，承諾每月向議會提出進度報告，並調整承辦主管職務。下表為示意時程。</p><table><tr><th>時間</th><th>事件</th></tr><tr><td>第1年</td><td>議會通過主體工程預算</td></tr><tr><td>第2年</td><td>設計變更，工期延宕一年</td></tr><tr><td>第3年</td><td>議會刪減景觀經費；法院撤銷部分徵收處分</td></tr></table>`,qs:[
+{q:"本文中議會刪減景觀經費、法院撤銷部分徵收處分，分別展現下列何種制度功能？",o:["立法機關預算監督與司法機關依法審查行政處分","行政機關自行立法與司法機關執行預算","立法機關指揮工程與行政機關審判地主","司法機關編列預算與立法機關撤銷判決"],a:0,e:"解析：本文議會在審查追加預算時刪減非必要經費，屬立法監督；法院因公聽會程序瑕疵撤銷徵收處分，屬司法審查行政行為，兩者共同體現權力分立與制衡。"},
+{q:"部分議員揚言以「倒閣」使青嶺縣長下台，依本文所述制度，下列判斷何者正確？",o:["縣議會可比照立法院對行政院長提出不信任案","縣長由議會選出，因此議會可隨時將其解職","縣長由縣民直選，議會無不信任投票去職制度，政治責任主要透過選舉等機制追究","法院撤銷徵收處分後，縣長依法自動喪失職位"],a:2,e:"解析：本文明言縣長由縣民直接選舉、縣議會無不信任投票使其去職的制度；這與中央行政院長向立法院負責的設計不同，地方首長的去留主要由選民以選舉或罷免等方式決定。"},
+{q:"縣長公開致歉、每月向議會報告進度並調整承辦主管職務，最能體現下列何種原則？",o:["責任政治：掌握權力者須說明施政並承擔政治後果","司法獨立：行政首長不得向議會報告","地方自治：縣政府施政不受任何監督","多數統治：議員人數較多即可取代法院判決"],a:0,e:"解析：本文工程延宕一年、經費增加後，縣長致歉、定期報告並調整主管職務，是向民意機關與人民說明並承擔後果，符合責任政治；這不影響法院判決的獨立性。"}
+]},
+{id:"civ-3",subject:"social",field:"civics",u:"法律與法治",title:"三件糾紛與一條校規",passage:`<p>虛構的南橋高中附近，一週內發生三件事。甲生在公開社群貼文指名某飲料店「用過期原料」，店家否認並準備提告；乙生騎機車闖紅燈，被警察開立罰鍰通知單；丙生與房東因退租押金扣除金額談不攏，雙方互傳存證信函。老師提醒，同一行為可能同時涉及不同法律關係，不能只用「違法」二字概括。</p><p>同時，學校公布新校規：「凡攜帶手機入校者，一律沒收且永不歸還。」有學生質疑，校規能否剝奪學生財產；市政府也曾想在自治條例中規定「亂丟垃圾者處六個月有期徒刑」，法制人員指出，刑罰須由法律明定，地方自治條例只能在法律授權範圍內規定罰鍰等行政罰，且不得牴觸上位法令。以下為示意整理。</p><table><tr><th>事件</th><th>主要爭點</th></tr><tr><td>甲生貼文指控店家</td><td>名譽受損與言論真實性</td></tr><tr><td>乙生闖紅燈</td><td>交通違規罰鍰</td></tr><tr><td>丙生押金糾紛</td><td>租賃契約履行</td></tr></table>`,qs:[
+{q:"依本文三件事的性質，下列分類何者最正確？",o:["甲生僅屬行政罰，乙生屬民事，丙生屬刑事","三件事都只能由警察以罰鍰處理","丙生押金糾紛應由檢察官起訴房東詐欺才算合法","甲生可能涉及民事侵權與刑事誹謗，乙生屬行政罰，丙生屬民事契約糾紛"],a:3,e:"解析：本文甲生公開指控店家用過期原料，涉及名譽與真實性，可能有民事賠償與刑事誹謗問題；乙生闖紅燈罰鍰是行政罰；丙生押金是租賃契約的民事糾紛，三者性質不同。"},
+{q:"市政府想以自治條例規定亂丟垃圾處六個月有期徒刑，法制人員反對的主要理由為何？",o:["刑罰涉及人身自由，須由法律明定，符合罪刑法定與法律保留","垃圾問題不重要，政府不得管理","自治條例位階高於憲法，所以不能再訂刑罰","只要市民投票同意，地方政府即可自創任何刑罰"],a:0,e:"解析：本文指出刑罰須由法律明定、自治條例只能在法律授權範圍內規定罰鍰等行政罰；有期徒刑剝奪人身自由，須有法律依據，這是罪刑法定與法律保留的要求。"},
+{q:"學生質疑校規「手機沒收永不歸還」，從法律位階與權利保障來看，下列主張何者最有道理？",o:["校規位階最高，學生財產權不受憲法保障","只要多數學生同意，校規即可永久剝奪少數人財產","學校為管理秩序可訂校規，但內容不得牴觸憲法與法律對財產權的保障，且手段須合比例","手機屬違禁品，學校沒收後即取得所有權"],a:2,e:"解析：本文校規規定沒收且永不歸還，涉及學生財產；校規屬學校自治規範，位階在憲法與法律之下，不得牴觸上位法令，管理手段也須符合比例原則，不能永久剝奪財產。"}
+]},
+{id:"civ-4",subject:"social",field:"civics",u:"經濟生活",title:"河濱夜市的攤位與共享單車",passage:`<p>虛構的河濱夜市共有100個攤位。去年攤位月租8,000元時，有130人申請、70人願意在該租金下實際進駐；今年觀光人潮增加，市府把月租調高到12,000元，申請者降為105人，願意進駐者增為95人。攤商阿哲說，租金變貴後，他把原本想用來添購冷藏設備的錢先拿去繳租，設備更新只好延後一年。</p><p>夜市周邊機車廢氣與噪音影響住戶，市府評估對高污染車輛收取停車附加費，並把收入用於補貼共享單車與夜間公車。有人反對，認為路燈、河濱步道既然大家都能用，就不該由政府出錢維護；也有人指出，正因無法排除他人使用、收費困難，私人企業不願提供，才需要公共部門介入。下表為示意數據。</p><table><tr><th>攤位月租</th><th>申請人數</th><th>願意進駐人數</th></tr><tr><td>8,000元</td><td>130人</td><td>70人</td></tr><tr><td>12,000元</td><td>105人</td><td>95人</td></tr></table>`,qs:[
+{q:"依本文表格，攤位月租由8,000元升至12,000元時，下列判讀何者正確？",o:["申請人數增加，顯示價格上升使需求量增加","申請人數由130人降至105人，符合價格上升、需求量減少的趨勢","願意進駐者減少，顯示供給量隨價格上升而減少","租金與申請、進駐人數之間毫無關係"],a:1,e:"解析：表格顯示月租8,000元時申請130人、12,000元時申請105人，價格上升而申請（需求量）減少；同時願意進駐者由70人增至95人，反映供給量隨價格上升而增加。"},
+{q:"市府對高污染車輛收取停車附加費、補貼共享單車與夜間公車，主要是在處理下列何種問題？",o:["公共財的搭便車問題","機會成本：攤商延後更新設備","資訊不對稱：消費者不知攤位租金","負外部性：污染成本未由行為者完全承擔"],a:3,e:"解析：本文機車廢氣與噪音影響住戶，成本落在第三人身上，屬負外部性；以附加費讓行為者承擔部分成本、再補貼較低污染的交通方式，是常見的矯正手段。"},
+{q:"阿哲把添購冷藏設備的錢先拿去繳租金、設備延後一年，以及路燈步道由政府維護，兩者分別對應下列何組概念？",o:["機會成本；公共財因非排他與非敵對易有搭便車","外部效益；私有財因可排他而無人願意提供","需求法則；獨占市場的價格歧視","比較利益；劣等財的需求變化"],a:0,e:"解析：本文阿哲繳租而放棄（延後）設備更新，放棄的次佳選擇即機會成本；路燈與步道無法排除他人使用、收費困難，屬公共財，容易出現搭便車，故常由公共部門提供。"}
+]},
+{id:"civ-5",subject:"social",field:"civics",u:"社會文化與媒體",title:"一支被轉傳的短影音",passage:`<p>虛構的「港都快訊」粉專轉傳一支短影音，標題寫著「昨夜車站外移工鬧事」，畫面中多人推擠，貼文三小時被分享8,000次。留言區有人寫「某國人就是愛鬧事」，有人主張「以後不要租房子給他們」；附近房東阿芬看完後，真的拒絕一位移工的租屋申請。隔天查證組織指出，該影片其實是三年前在國外拍攝的慶典推擠畫面，與本地車站無關，粉專隨後刪文並道歉，但截圖仍在群組流傳。</p><p>媒體識讀老師提醒，面對聳動標題應先停看聽：查原始來源與拍攝時間地點、比對其他媒體報導、留意畫面細節是否吻合。老師也區分三個層次：對某群體的固定認知、帶有好惡的態度、以及實際的差別對待行為，三者相關但不等同。下表為示意數據。</p><table><tr><th>時間</th><th>分享次數</th><th>狀態</th></tr><tr><td>發布3小時</td><td>8,000次</td><td>標題指稱昨夜本地車站</td></tr><tr><td>隔天查證後</td><td>截圖持續流傳</td><td>證實為三年前國外慶典畫面</td></tr></table>`,qs:[
+{q:"查證組織推翻「昨夜車站外移工鬧事」說法，關鍵證據是下列何者？",o:["分享次數高達8,000次，所以內容必定為真","粉專刪文道歉，代表影片從未存在","影片實為三年前國外慶典畫面，時間與地點都與標題不符","留言人數很多，代表多數人已完成查證"],a:2,e:"解析：本文查證指出影片是三年前在國外拍攝的慶典推擠，與本地車站無關；核對原始來源、拍攝時間與地點，正是媒體查證推翻誤導標題的關鍵，而非分享次數。"},
+{q:"依老師區分的三個層次，留言「某國人就是愛鬧事」、主張拒租、房東阿芬實際拒絕移工申請，依序最接近下列何者？",o:["歧視行為；刻板印象；偏見態度","刻板印象；偏見態度；歧視行為","偏見態度；歧視行為；刻板印象","三者都只是個人意見，沒有層次差別"],a:1,e:"解析：本文老師區分固定認知、好惡態度與實際差別對待：「某國人就是愛鬧事」是刻板印象，主張不要租給他們帶有偏見態度，阿芬真的拒絕申請則已成為歧視行為。"},
+{q:"粉專刪文道歉後截圖仍在群組流傳，此現象最能提醒我們下列何者？",o:["只要原始貼文刪除，錯誤資訊的影響即自動消失","截圖流傳代表查證組織的結論不可信","媒體只要道歉，就不必建立查證流程","演算法與同溫層轉傳使更正訊息未必追得上錯誤訊息，轉傳前查證更重要"],a:3,e:"解析：本文貼文三小時分享8,000次，刪文後截圖仍流傳，顯示錯誤資訊擴散快、更正不易追上；因此在轉傳前查來源、比對報導，是閱聽人與媒體共同的責任。"}
+]},
+{id:"civ-6",subject:"social",field:"civics",u:"全球化與國際關係",title:"零件廠的訂單與小鎮的調適",passage:`<p>虛構的山海鎮有一家電子零件廠，產品外銷多國。近年全球供應鏈重組，工廠接到新訂單，出口額成長，工程師與技術員薪資上升；但部分傳統包裝工作自動化，加上進口廉價同類產品競爭，約120名基層員工工時被縮減。鎮上小吃店生意變好，房租卻也上漲，租屋的年輕員工感受更深。鎮長說，全球化不是只有好或只有壞，重點是利益與成本如何分配、受衝擊者能否獲得轉職訓練與社會支持。</p><p>同年，該廠產品被某國以「補貼」為由加徵額外關稅，廠方希望政府協助申訴。官員說明，貿易爭端可循世界貿易組織（WTO）的爭端解決機制處理，臺灣是WTO會員；若是跨國傳染病防治，則屬世界衛生組織（WHO）的專業領域，臺灣參與WHO活動長期受限，需透過其他管道取得資訊與合作。下表為示意數據。</p><table><tr><th>項目</th><th>變化（示意）</th></tr><tr><td>零件廠出口額</td><td>成長18%</td></tr><tr><td>工程師平均薪資</td><td>上升9%</td></tr><tr><td>基層員工工時縮減</td><td>約120人受影響</td></tr></table>`,qs:[
+{q:"依本文數據與描述，山海鎮經驗最能說明全球化的下列何種特性？",o:["全球化使所有人同等受益，不產生分配問題","出口成長18%、工程師薪資上升9%的同時，約120名基層員工工時縮減，利益與成本分配不均","全球化只影響大城市，與小鎮就業無關","房租上漲證明全球化對當地毫無正面影響"],a:1,e:"解析：表格與本文顯示出口成長18%、工程師薪資上升9%，但約120名基層員工工時縮減、租屋者面對房租上漲；全球化創造整體機會的同時，分配效果不均，需要調適政策。"},
+{q:"零件廠產品被他國以補貼為由加徵額外關稅，政府循下列何種管道處理最符合本文說明？",o:["透過WTO爭端解決機制處理貿易爭端","向WHO提出貿易爭端申訴","要求聯合國安理會直接廢除他國關稅","由鎮長與對方工廠私下約定即可取代國際規範"],a:0,e:"解析：本文官員說明貿易爭端可循WTO爭端解決機制、臺灣是WTO會員；WHO屬傳染病防治等衛生專業領域，並非處理關稅爭端的組織。"},
+{q:"面對工時縮減的120名員工，下列哪項政策最符合本文鎮長所說的調適方向？",o:["全面禁止進口與出口，回到完全自給自足","只補貼工程師薪資，讓差距自然擴大","提供轉職訓練、就業媒合與社會安全支持，協助受衝擊者轉換工作","要求員工自行承擔，因為全球化成本不應由公共政策處理"],a:2,e:"解析：本文鎮長強調利益與成本如何分配、受衝擊者能否獲得轉職訓練與社會支持；以訓練與社會安全協助調適，比全面封閉貿易或放任不管更符合全球化治理的思路。"}
+]}
+];
+// 致知學堂・素養題組（社會：歷史／地理＋國文）
+// 全原創自寫；歷史組史料為原創擬寫節錄並標明「改寫示意，非原文」，地理與國文數據為示意並標明；古文為公版節錄，解析為自寫，不抄現代譯注。
+const passageGroupsSocialChinese=[
+{id:'his-1',subject:'social',field:'history',u:'台灣史（三）戰後台灣的政治與社會',title:'加工出口區的兩種聲音',passage:`<p>1966年，高雄加工出口區啟用，是台灣第一個加工出口區。區內工廠多從事紡織、電子零件組裝等勞力密集產業，吸引大量年輕勞工，其中不少是離鄉工作的女性。以下兩段文字為原創擬寫的史料節錄（改寫示意，非原文），分別模擬官方宣傳與勞工回憶的口吻。</p><p><strong>甲（官方宣傳口吻，改寫示意）：</strong>「加工出口區引進外資與技術，產品行銷海外，為國家賺取外匯，更為青年創造就業機會。廠房整齊、生產有序，是我國工業起飛的重要象徵，青年應以投身建設為榮。」</p><p><strong>乙（女工回憶口吻，改寫示意）：</strong>「我十幾歲離開鄉下進廠，每天在流水線前重複同樣的動作，加班是常事，薪水寄回家後所剩不多。宿舍裡擠著許多同鄉姊妹，彼此照應；能自己賺錢固然高興，但身體的疲累也是真的。」</p><p>兩段文字談的是同一段歷史，評價卻不相同。判讀時須留意：誰在說話、說給誰聽，以及材料能證明與不能證明什麼。</p>`,qs:[
+{q:'甲、乙兩段文字共同能支持下列哪一項敘述？',o:['加工出口區的勞工薪資普遍高於公務人員','加工出口區使台灣產品完全不需進口原料','加工出口區提供了青年進入工廠工作的機會','加工出口區的設立使農村人口立即停止外移'],a:2,e:'甲說加工出口區「為青年創造就業機會」，乙則親身進廠工作、寄錢回家，兩者共同支持「提供青年進廠工作機會」。薪資高低、原料來源、農村人口是否停止外移，兩段文字都沒有提供證據。'},
+{q:'甲、乙兩段文字評價不同，最主要的原因是？',o:['兩者立場與經驗位置不同，一重國家發展成就，一重個人勞動感受','兩者寫作年代相差百年，加工出口區早已完全轉型為觀光園區','甲使用中文書寫、乙使用外文書寫，翻譯造成語意完全相反','兩者談的是不同國家的工廠，彼此之間其實毫無關聯可言'],a:0,e:'甲是官方宣傳口吻，強調外匯、就業與工業起飛；乙是女工回憶，強調加班、低薪與疲累。差異來自說話者的立場與經驗位置，而非年代、語言或地點不同。'},
+{q:'若只憑乙這段回憶，下列哪一項推論最不恰當？',o:['部分年輕女性曾離鄉進入加工出口區工廠工作','流水線勞動可能伴隨加班與身體疲累的經驗','宿舍中的同鄉網絡是勞工彼此照應的生活方式','全台所有勞工在當時都領低薪且被迫長期加班'],a:3,e:'乙是個人回憶，能支持「部分女工離鄉進廠、加班疲累、宿舍同鄉互助」等有限推論；但單一個案不能證明「全台所有勞工」都如此，這是把個案過度推論到整體。'}
+]},
+{id:'his-2',subject:'social',field:'history',u:'世界史：文明交流與現代世界',title:'路線在地圖上移動：絲路與白銀',passage:`<p>若把三條貿易路線畫在同一張世界地圖上：甲線自中國長安、敦煌，經中亞綠洲城市通往西亞與地中海；乙線自中國東南沿海經麻六甲海峽、印度洋通往西亞與東非；丙線則橫越太平洋，連接美洲的墨西哥與亞洲的馬尼拉。16世紀後半，西班牙建立馬尼拉帆船的定期航線，美洲銀礦（如1545年發現的波托西銀礦）所產白銀，經丙線流入亞洲，再大量進入明代中國，成為繳稅與交易的重要貨幣。</p><p>下表以「相對重要性指數」（示意指數，非實測貿易量，數值僅供判讀趨勢）呈現三線的消長：</p><table><tr><th>路線</th><th>8世紀</th><th>15世紀</th><th>17世紀</th></tr><tr><td>甲・陸上絲路</td><td>80</td><td>40</td><td>25</td></tr><tr><td>乙・海上絲路</td><td>45</td><td>75</td><td>85</td></tr><tr><td>丙・馬尼拉帆船航線</td><td>0</td><td>0</td><td>70</td></tr></table><p>海運載量大、單位成本較低，加上造船與航海技術進步，使乙線逐漸超越甲線；丙線的出現，則把美洲與亞洲直接連進同一個貿易網絡。</p>`,qs:[
+{q:'依本文地圖描述，丙線（馬尼拉帆船航線）連接的是哪兩個地區？',o:['中國長安與西亞、東地中海沿岸地區','中國東南沿海與印度洋、西亞地區','印度洋沿岸與東非、阿拉伯半島地區','美洲墨西哥與亞洲菲律賓的馬尼拉'],a:3,e:'本文明言丙線「橫越太平洋，連接美洲的墨西哥與亞洲的馬尼拉」；甲線是陸上絲路，乙線是經麻六甲與印度洋的海上絲路。'},
+{q:'依表格指數，8世紀到17世紀三條路線的消長趨勢為何？',o:['甲線持續上升，乙線與丙線則一路下滑衰退','甲線相對重要性下降，乙線上升，丙線在16世紀後新興','三條路線指數完全不變，顯示貿易格局毫無變化','丙線自8世紀起即最重要，甲、乙兩線後來才出現'],a:1,e:'甲線由80降至25，乙線由45升至85，丙線在8、15世紀為0，17世紀升至70，顯示陸路相對衰退、海路上升，且跨太平洋航線為16世紀後的新興路線。'},
+{q:'關於下表指數，下列哪一項判讀最恰當？',o:['指數是示意值，只能判讀相對趨勢，不能當作實際貿易量','17世紀丙線指數70，代表當年恰好運送了70噸白銀到亞洲','甲線17世紀指數25，代表陸上貿易在當時已完全停止進行','乙線指數高於甲線，證明海運在所有時代都比陸運更重要'],a:0,e:'本文已標明指數為「示意指數，非實測貿易量，僅供判讀趨勢」，故不能換算成噸數；指數25也不等於完全停止，更不能推論所有時代皆然。'}
+]},
+{id:'geo-1',subject:'social',field:'geography',u:'人口與都市',title:'小鎮的人口結構變了',passage:`<p>下表為某台灣小鎮的人口結構（示意數據）。扶養比的定義是：每100名15～64歲工作年齡人口，須扶養多少名0～14歲幼年人口與65歲以上老年人口，計算方式為（幼年人口＋老年人口）÷工作年齡人口×100。</p><table><tr><th>年份</th><th>總人口</th><th>0～14歲</th><th>15～64歲</th><th>65歲以上</th></tr><tr><td>2005年</td><td>100,000人</td><td>20,000人（20%）</td><td>70,000人（70%）</td><td>10,000人（10%）</td></tr><tr><td>2025年</td><td>95,000人</td><td>11,400人（12%）</td><td>64,600人（68%）</td><td>19,000人（20%）</td></tr></table><p>二十年間，小鎮總人口略減，但組成變化明顯：幼年人口占比下降，老年人口占比上升，工作年齡人口占比則小幅下降。這種「少子化與高齡化同時發生」的結構，會牽動學校、醫療與長期照顧等公共服務的需求配置。</p>`,qs:[
+{q:'依本文定義，2025年該小鎮的扶養比約為多少？',o:['約32.0人，即每百名工作人口扶養32人','約47.1人，即每百名工作人口扶養47.1人','約68.0人，即每百名工作人口扶養68人','約88.2人，即每百名工作人口扶養88.2人'],a:1,e:'扶養比＝（11,400＋19,000）÷64,600×100＝30,400÷64,600×100≈47.1。32只是幼年與老年占比之和（12%＋20%），未除以工作年齡人口占比，故不正確。'},
+{q:'比較2005年與2025年，下列哪一項趨勢判讀正確？',o:['幼年與老年人口占比同時上升，工作人口占比也上升','總人口大幅增加，主要來自幼年人口快速成長所致','老年占比由10%升至20%，幼年占比由20%降至12%','工作年齡人口占比由68%升至70%，扶養壓力明顯減輕'],a:2,e:'表中老年占比10%→20%、幼年占比20%→12%、工作年齡占比70%→68%，總人口由100,000人略減為95,000人，呈現少子化與高齡化並存。'},
+{q:'面對這種人口結構變化，該小鎮最可能需要優先調整的公共服務是？',o:['增設長期照顧與高齡醫療服務，並檢討學校規模配置','大量新建幼稚園與國小，以因應幼年人口快速增加','全面擴建青年創業園區，因為工作人口占比大幅上升','停止所有醫療服務，因為老年人口占比已明顯下降'],a:0,e:'老年人口由10,000人增至19,000人，長照與高齡醫療需求上升；幼年人口由20,000人減至11,400人，學校規模需檢討。其餘選項與表中趨勢相反。'}
+]},
+{id:'geo-2',subject:'social',field:'geography',u:'台灣地理',title:'水庫的水從哪裡來',passage:`<p>台灣南部降雨季節分布不均，乾季長、雨季集中。下表為南部某水庫集水區的降雨與蓄水情形（示意數據）：</p><table><tr><th>時期</th><th>降雨量</th><th>占全年比例</th></tr><tr><td>1～4月（乾季）</td><td>120毫米</td><td>約7.1%</td></tr><tr><td>5～6月（梅雨季）</td><td>380毫米</td><td>約22.4%</td></tr><tr><td>7～9月（颱風季）</td><td>1,100毫米</td><td>約64.7%</td></tr><tr><td>10～12月</td><td>100毫米</td><td>約5.9%</td></tr><tr><td>全年合計</td><td>1,700毫米</td><td>100%</td></tr></table><p>同一水庫的蓄水率（示意數據）約為：1月68%、4月32%、6月55%、9月92%、12月71%。也就是說，水庫在乾季末（4月）蓄水最低，必須仰賴梅雨與颱風季降雨補充；若某年颱風多半繞過台灣、降雨不如預期，隔年乾季的供水壓力便會升高。反之，颱風帶來集中豪雨時，集水區也須面對洪水與土石流等災害風險，水資源管理因此同時是「缺水」與「防災」的課題。</p>`,qs:[
+{q:'依表中數據，7～9月颱風季降雨占全年降雨的比例約為？',o:['約22.4%，與梅雨季的占比大致相同水準','約35.3%，約占全年降雨的三分之一左右','約50.0%，恰好是全年降雨量的一半左右','約64.7%，超過全年降雨量的六成以上'],a:3,e:'1,100÷1,700×100≈64.7%，與表列相同，超過六成；梅雨季380毫米約占22.4%，兩者並不相同。'},
+{q:'該水庫蓄水率在4月降至32%為全年最低，主要原因為何？',o:['4月正值颱風季，集中豪雨使水庫被迫大量洩洪','1～4月為乾季降雨少，而用水持續消耗蓄水所致','10～12月降雨過多，迫使水庫提前放空以策安全','梅雨季降雨過於集中，導致蓄水率在4月先行下降'],a:1,e:'1～4月降雨僅120毫米、約占全年7.1%，乾季進水少而用水持續，蓄水率由1月68%降至4月32%；颱風季在7～9月、梅雨季在5～6月，時間上都晚於4月。'},
+{q:'若某年颱風季降雨只有表中數值的一半，下列推論何者最合理？',o:['全年降雨只減少約5%，對隔年乾季供水幾乎沒有影響','水庫9月蓄水率必定仍達92%，因為蓄水與降雨無關','全年降雨將減少550毫米，隔年乾季缺水風險升高','乾季降雨會自動加倍補足，完全不需調整用水策略'],a:2,e:'颱風季降雨1,100毫米減半即少550毫米，全年由1,700毫米降為1,150毫米；本文指出水庫仰賴颱風季補充，降雨不如預期將升高隔年乾季供水壓力。'}
+]},
+{id:'chi-1',subject:'chinese',u:'素養閱讀',title:'街道上的樹蔭',passage:`<p>夏日正午走在街道上，有樹蔭與沒樹蔭，體感可以差很多。某社區志工在同一天正午，以紅外線測溫計量測三種地表溫度（示意測量數據）：無遮蔭的柏油路面約52°C，行道樹樹蔭下的路面約38°C，草地約36°C。樹蔭下路面比無遮蔭柏油低了約14°C。</p><p>差異不只來自「擋住陽光」。樹葉進行蒸散作用時會釋放水氣，帶走熱量；樹冠也能減少地面吸收的太陽輻射，使路面不至於在午後持續放熱。相對地，柏油與水泥吸熱快、散熱慢，是都市熱島效應的重要來源之一。</p><p>不過，種樹並非把樹苗插進人行道就好。樹穴太小、土壤被壓實，根系伸展受限，樹木容易衰弱；樹種若不適合當地氣候，也難以形成完整樹冠。因此，城市綠化要同時考慮樹穴空間、土壤條件與後續維護，才能真正讓樹蔭發揮降溫效果。</p>`,qs:[
+{q:'本文的主旨最接近下列何者？',o:['紅外線測溫計是量測地表溫度最精確且唯一的科學儀器工具','柏油路面溫度最高，因此所有城市道路都應立即改鋪為草地','都市熱島效應完全由汽車廢氣造成，與地面材質毫無關係','行道樹能有效降低街道溫度，但須配合適當的種植與維護條件'],a:3,e:'本文先以數據呈現樹蔭降溫效果，再說明蒸散與遮蔭機制，最後提醒樹穴、土壤與維護條件，主旨是「樹蔭能降溫，但需適當種植與維護」。'},
+{q:'依本文數據與說明，下列推論何者最合理？',o:['草地溫度最低，證明草地降溫效果必然勝過所有樹木','樹蔭下路面低約14°C，顯示遮蔭與蒸散有明顯降溫作用','柏油路面達52°C，代表當天氣溫也必然高達52°C左右','只要大量種樹，都市在夏日正午便不會再出現高溫現象'],a:1,e:'52－38＝14，本文並以蒸散與減少輻射吸收解釋機制；地表溫度不等於氣溫，單次示意測量也不能證明草地必然勝過所有樹木，或種樹能完全消除高溫。'},
+{q:'本文的寫作手法，下列敘述何者最恰當？',o:['通篇抒發個人情感，未引用任何數據或科學原理說明','以小說情節鋪陳人物衝突，最後才點出綠化的重要性','先呈現測量數據與現象，再解釋機制，最後提出實作限制','逐段列舉歷史事件，藉古人的種樹經驗證明本文論點'],a:2,e:'本文結構為：示意測量數據（52°C、38°C、36°C）→蒸散與遮蔭的降溫機制→樹穴、土壤、維護等實作限制，屬先現象、後機制、再限制的說明手法。'}
+]},
+{id:'chi-2',subject:'chinese',u:'古文經典',title:'陶淵明〈桃花源記〉節錄',passage:`<p>以下節錄自東晉陶淵明〈桃花源記〉（公版古文，出處：陶淵明〈桃花源記〉）。漁人沿溪而行，意外發現桃花林，深入之後，來到一處與世隔絕的村落：</p><p>「晉太元中，武陵人捕魚為業。緣溪行，忘路之遠近。忽逢桃花林，夾岸數百步，中無雜樹，芳草鮮美，落英繽紛。漁人甚異之，復前行，欲窮其林。」</p><p>「土地平曠，屋舍儼然，有良田、美池、桑竹之屬。阡陌交通，雞犬相聞。其中往來種作，男女衣著，悉如外人。黃髮垂髫，並怡然自樂。」</p><p>陶淵明生活在政局動盪的東晉末年，這篇作品常被視為他寄託理想社會的想像：沒有戰亂與繁重賦役，人們自給自足、安居樂業。</p>`,qs:[
+{q:'「欲窮其林」與「屋舍儼然」中，「窮」與「儼然」的意思依序為何？',o:['貧窮困苦／態度嚴肅','走到盡頭／整齊的樣子','窮追不捨／高大的樣子','用盡力氣／安靜的樣子'],a:1,e:'「欲窮其林」是想走到桃花林的盡頭，「窮」在此作動詞，意為走到盡頭；「屋舍儼然」形容房屋整齊排列，「儼然」為整齊的樣子。'},
+{q:'「黃髮垂髫，並怡然自樂」一句所描寫的景象是？',o:['老人與小孩都神情愉快，自得其樂地生活','青年男女穿著華麗服飾，在田間載歌載舞','漁人看見滿地落花，心中感到十分驚異','村民聽見雞犬叫聲，紛紛出門迎接客人'],a:0,e:'「黃髮」借指老人，「垂髫」借指小孩，「怡然自樂」是愉快自得的樣子，整句描寫老幼都安樂生活的景象。'},
+{q:'依本文引導與節錄內容，桃花源所寄託的理想最接近下列何者？',o:['建立強大軍隊，以武力平定天下戰亂紛爭','追求功名富貴，使村民人人都能封侯拜相','與世隔絕、自給自足，人民安居樂業的社會','廣開貿易港口，與外界頻繁往來互通有無'],a:2,e:'節錄描寫良田美池、阡陌交通、老幼怡然自樂，引導亦明言其為「沒有戰亂與繁重賦役，人們自給自足、安居樂業」的理想社會寄託。'}
+]}
+];
+const passageGroupsScienceEnglish=[
+{id:'phy-1',subject:'science',field:'physics',u:'運動與力',title:'小車煞車距離與初速',
+passage:`<p>探究小組在水平跑道上讓同一輛小車以不同初速滑行，車輪鎖定後靠摩擦力停下。每次小車質量、跑道材質與起始位置相同，只改變初速，並量測從開始滑行到停止的距離；每種初速重複三次取平均，結果如下（示意數據）。</p><table><tr><th>初速 v（m/s）</th><th>1.0</th><th>2.0</th><th>3.0</th><th>4.0</th></tr><tr><th>平均煞車距離 d（m）</th><td>0.20</td><td>0.81</td><td>1.79</td><td>3.22</td></tr></table><p>小組注意到距離增加得比初速快，猜測 d 可能與 v 的平方成正比。</p>`,
+qs:[
+{q:'依表格，初速由 2.0 m/s 增為 4.0 m/s 時，煞車距離約變為原來的幾倍？',o:['約 2.0 倍，與初速成正比','約 4.0 倍，接近初速倍率的平方','約 6.0 倍，接近初速倍率的三倍','約 1.0 倍，幾乎不隨初速改變'],a:1,e:'3.22÷0.81≈3.98，約 4.0 倍；初速變 2 倍、距離約變 2²＝4 倍，支持 d 與 v² 成正比，而非與 v 成正比。'},
+{q:'本實驗的變因安排，下列何者正確？',o:['操縱變因是小車質量，應變變因是初速','操縱變因是煞車距離，應變變因是跑道材質','操縱變因是初速，應變變因是煞車距離，質量與跑道為控制變因','操縱變因是跑道材質，應變變因是初速，距離為控制變因'],a:2,e:'研究者主動改變的是初速（操縱變因），量測結果是煞車距離（應變變因）；質量、跑道材質與起始位置保持相同，屬控制變因，避免干擾比較。'},
+{q:'若條件不變，依 d≈0.20v² 推估初速 5.0 m/s 的煞車距離，下列何者最合理？',o:['約 5.0 m，但屬外推，仍應實測確認','約 2.5 m，因為距離只隨初速線性增加','約 12.5 m，因為係數應改用 0.50 計算','約 0.20 m，因為摩擦力會使距離固定不變'],a:0,e:'各組 d÷v² 分別約 0.20、0.20、0.20、0.20，故 d≈0.20v²；v＝5.0 時 d≈0.20×25＝5.0 m。但 5.0 m/s 超出原量測範圍，屬外推，跑道長度與摩擦狀況可能改變，須實測，不能宣稱必然精確。'}
+]},
+{id:'chem-1',subject:'science',field:'chemistry',u:'反應能量、速率與平衡',title:'鹽酸濃度與產氣速率',
+passage:`<p>學生以鋅粒與鹽酸反應產生氫氣，量測收集 50 mL 氫氣所需時間。每次鋅粒質量與顆粒大小、鹽酸體積、溫度皆相同，只改變鹽酸濃度；每組重複兩次取平均，結果如下（示意數據）。</p><table><tr><th>鹽酸濃度（mol/L）</th><th>0.50</th><th>1.00</th><th>1.50</th><th>2.00</th></tr><tr><th>收集 50 mL 氫氣時間（s）</th><td>80</td><td>42</td><td>28</td><td>21</td></tr></table><p>小組以「50 mL ÷ 時間」估計平均產氣速率，討論濃度與速率的關係。</p>`,
+qs:[
+{q:'濃度 1.50 mol/L 時，平均產氣速率約為多少？',o:['約 0.56 mL/s','約 1.19 mL/s','約 2.38 mL/s','約 1.79 mL/s'],a:3,e:'平均速率＝50 mL÷28 s≈1.79 mL/s。注意時間越短代表速率越快，不能直接把時間當速率比較。'},
+{q:'若下一組同時把溫度提高、濃度也提高，產氣變快，下列判讀何者正確？',o:['可確定變快完全是濃度提高造成的','無法分辨是溫度或濃度的作用，變因未控制好','可確定變快完全是溫度提高造成的','只要重複兩次，兩個變因同時改變也沒關係'],a:1,e:'原實驗控制溫度等條件、只改濃度，才能歸因於濃度。若溫度與濃度同時改變，兩者都可能影響速率，無法分辨各自作用，須一次只改一個操縱變因並設對照。'},
+{q:'依表格證據，下列結論何者最恰當、未超出證據？',o:['濃度加倍時速率必精確加倍，任何濃度都適用','濃度越高時間越長，所以反應速率越慢','在本實驗範圍內，濃度越高，平均產氣速率大致越快','已證明反應的微觀機制，濃度再高也不會改變趨勢'],a:2,e:'速率依序約 50÷80＝0.63、50÷42＝1.19、50÷28＝1.79、50÷21＝2.38 mL/s，隨濃度上升而大致增加。但數據只涵蓋 0.50–2.00 mol/L，不能宣稱任何濃度都精確成正比，也未證明微觀機制。'}
+]},
+{id:'bio-1',subject:'science',field:'biology',u:'生態與生物多樣性',title:'濕地植被覆蓋與蜻蜓種類',
+passage:`<p>生態社在同一濕地選四個面積相同、水深相近的樣區，以相同時間與方法調查水生植物覆蓋率與蜻蜓種類數。調查只記錄現況，未人為增減植物，結果如下（示意數據）。</p><table><tr><th>樣區</th><th>甲</th><th>乙</th><th>丙</th><th>丁</th></tr><tr><th>水生植物覆蓋率（%）</th><td>10</td><td>30</td><td>55</td><td>80</td></tr><tr><th>蜻蜓種類數（種）</th><td>3</td><td>6</td><td>9</td><td>11</td></tr></table><p>調查當天四個樣區天氣相同，調查人員也刻意避開清晨與黃昏蜻蜓活動量差異較大的時段。社員發現覆蓋率較高的樣區，蜻蜓種類也較多，討論能否直接下因果結論。</p>`,
+qs:[
+{q:'依表格，丁樣區與甲樣區相比，下列敘述何者正確？',o:['覆蓋率高 70 個百分點，蜻蜓多 8 種','覆蓋率高 70 個百分點，蜻蜓多 11 種','覆蓋率高 80 個百分點，蜻蜓多 8 種','覆蓋率高 8 個百分點，蜻蜓多 70 種'],a:0,e:'覆蓋率差＝80－10＝70 個百分點；種類差＝11－3＝8 種。整體趨勢是覆蓋率越高、種類越多，但這只是四個樣區的觀察結果。'},
+{q:'下列何者最能說明「不能直接斷定植物覆蓋造成蜻蜓種類增加」？',o:['蜻蜓種類是整數，所以不能做任何比較','樣區面積相同，因此所有干擾因素都已排除','覆蓋率以百分比表示，因此不能與種類數並列','這是觀察性調查，水質、天敵等未控制因素也可能同時影響兩者'],a:3,e:'調查未操縱植物覆蓋，也未控制水質、食物、天敵、周邊環境等因素；相關不等於因果，可能有共同影響因素。面積與水深相近只能減少部分干擾，不能排除全部。'},
+{q:'若要更嚴謹檢驗植物覆蓋的影響，下列設計何者最佳？',o:['只挑覆蓋率最高的樣區，多調查幾次即可證明因果','設多個條件相近的樣區，隨機分組增減植物並以相同方法重複調查','把四個樣區的蜻蜓全部移走，再比較覆蓋率變化','只記錄種類最多的那一天，避免低數值干擾結論'],a:1,e:'須有對照與重複：多個相近樣區隨機分組、只操縱植物覆蓋、其餘條件盡量相同並以相同努力量調查，才能較有力支持因果；挑選有利數據或只看單一樣區都會造成偏差。'}
+]},
+{id:'earth-1',subject:'science',field:'earth',u:'氣候與災害',title:'颱風豪雨與河川水位',
+passage:`<p>颱風接近時，某河川上游雨量站與下游水位站每 3 小時記錄一次。警戒水位為 3.0 m，資料如下（示意數據）。</p><table><tr><th>時刻</th><th>00 時</th><th>03 時</th><th>06 時</th><th>09 時</th></tr><tr><th>過去 3 小時雨量（mm）</th><td>5</td><td>18</td><td>42</td><td>30</td></tr><tr><th>河川水位（m）</th><td>1.2</td><td>1.5</td><td>2.4</td><td>3.1</td></tr></table><p>這條河川上游山區坡度陡、集水範圍廣，雨水先匯入支流再進入主流。防災人員提醒：雨勢減弱不代表水位立刻下降，上游逕流到達下游需要時間，住在低窪地區的居民應留意官方發布的警戒訊息。</p>`,
+qs:[
+{q:'00 時至 09 時四個時段的累積雨量與水位變化，下列何者正確？',o:['累積雨量 65 mm，水位上升 3.1 m','累積雨量 42 mm，水位上升 1.9 m','累積雨量 95 mm，水位上升 3.1 m','累積雨量 95 mm，水位上升 1.9 m'],a:3,e:'累積雨量＝5＋18＋42＋30＝95 mm；水位變化＝3.1－1.2＝1.9 m。42 mm 只是單一時段最大值，不是累積量。'},
+{q:'06 時至 09 時雨量由 42 mm 降至 30 mm，水位卻由 2.4 m 升至 3.1 m，最合理的解釋是？',o:['上游雨水逕流延遲到達下游，水位反應有時間落差','雨量減少必然使河川水位立刻同步下降','水位計在雨量減少時一定會自動歸零重測','警戒水位 3.0 m 會把河水向上吸引而升高'],a:0,e:'水位上升 3.1－2.4＝0.7 m。集水區逕流匯集與傳遞需要時間，下游水位常落後降雨高峰；因此雨勢稍減時仍不可鬆懈。'},
+{q:'09 時水位 3.1 m 已超過警戒水位 3.0 m，下列防災推論何者最恰當？',o:['已證明堤防必然潰決，全市都應立即撤離','水位只超 0.1 m，所以完全不需要任何警戒','應提高警戒並依官方指示準備疏散，但不能僅憑此斷定堤防必然潰決','只要雨量不再增加，水位保證在下一時段降回安全值'],a:2,e:'3.1 m 超過警戒值 0.1 m，代表風險升高、應依官方資訊警戒與準備疏散；但單一水位數字不能證明堤防必然潰決，也不能保證下一時段下降，結論不可過度推論。'}
+]},
+{id:'eng-1',subject:'english',u:'閱讀測驗',title:'A Rain Garden at School',
+passage:`<p>When students at a coastal high school noticed that rainwater rushed across their courtyard and flooded the bicycle area, they decided to test a small rain garden instead of asking for a larger drain. With help from a local gardener, they dug a shallow basin beside the path, filled it with gravel and soil, and planted native grasses whose roots could slow the water. A second, similar corner was left unchanged so the team could compare the two places after storms. For eight weeks, students measured how long standing water remained and counted insects visiting each corner on sunny afternoons. Their results suggested that the garden did not make rain disappear, but it held water long enough for more of it to soak into the ground. The planted corner also attracted more pollinators, although the students warned that weather and flowering time might have influenced those counts. At the end of term, they presented the project to the school and recommended expanding the garden only after another season of records. Their teacher praised the plan because it treated a familiar flood as a question that could be measured, compared, and improved step by step.</p><table><tr><th>Corner</th><th>Average standing water</th><th>Insect visits per 20 minutes</th></tr><tr><td>Rain garden</td><td>35 minutes</td><td>14</td></tr><tr><td>Unchanged corner</td><td>95 minutes</td><td>6</td></tr></table><p><small>Table: average results over eight weeks (illustrative data).</small></p>`,
+qs:[
+{q:'What is the main idea of the passage?',o:['Native grasses should replace all drains in coastal schools.','Students tested a rain garden and evaluated it with a comparison.','Insects are the main cause of flooding in school courtyards.','A larger drain is always the best answer to heavy rain.'],a:1,e:'主旨是學生以對照方式實測雨水花園：設置種植區與未改變的對照角落，量測積水時間與昆蟲造訪，再謹慎建議。並非主張全面取代排水設施。'},
+{q:'According to the table, how much less time did standing water remain in the rain garden?',o:['35 minutes less','95 minutes less','14 minutes less','60 minutes less'],a:3,e:'未改變角落平均積水 95 分鐘，雨水花園 35 分鐘，差＝95－35＝60 分鐘，故少 60 分鐘。14 是昆蟲造訪次數，不是時間。'},
+{q:'Why did the students recommend waiting before expanding the garden?',o:['They wanted more records because other factors might affect the results.','They found that the rain garden held water longer than the other corner.','They believed insects had damaged all the native grasses in the basin.','They planned to remove the unchanged corner before the next storm came.'],a:0,e:'文中提到天氣與開花時間可能影響昆蟲計數，且建議再記錄一季才擴大，顯示他們避免以八週資料過度推論；表格也顯示雨水花園積水時間較短（35 對 95 分鐘），而非較長。'}
+]}
+];
+const passageGroupsAll=[...passageGroupsCivics,...passageGroupsSocialChinese,...passageGroupsScienceEnglish];
+passageGroupsAll.forEach(g=>g.qs.forEach((qq,idx)=>questions.push({subject:g.subject,field:g.field,u:g.u,
+  q:qq.q,o:qq.o,a:qq.a,e:qq.e,passageId:g.id,passageTitle:g.title,passage:g.passage,
+  groupPos:idx+1,groupTotal:g.qs.length})));
+
 questions.forEach(q=>{if(q.subject)q.t=q.subject});
 formulas.push(...expandMathFormulas,...expandChineseFormulas,...expandEnglishFormulas,...expandScienceFormulas,...expandSocialFormulas);
 /* 答案位置平衡：確定性輪轉選項，避免猜同一字母有利；解析提到選項字母或選項為數值排序者不動 */
