@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="description" content="免費學測學習 APP：國文、英文、數學A／B、自然、社會課堂筆記、課文選讀、刷題、手寫演算、整卷模考、級分估算與國寫／英文作文練習。">
+<meta name="description" content="免費學測學習 APP：國文、英文、數學A／B、自然、社會章節筆記、課文選讀、刷題、手寫演算、完整模擬考、級分估算與國寫／英文作文練習。">
 <style>
 :root{--ink:#1b2a41;--ink2:#243650;--paper:#f6f2ea;--card:#fffdf8;--gold:#a98a5b;--gold2:#c9b083;--teal:#24565a;--muted:#68707d;--line:#e0d8c8;--soft:#efe9dc}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
@@ -189,6 +189,39 @@ input,textarea,select{border-radius:12px}
 .reading-points span{flex:1 1 30%;text-align:center;border:1px solid #cbbfa5;background:#fff;border-radius:999px;padding:8px 10px;font-weight:700;font-size:14px}
 .reading-progress{font-weight:800;color:var(--teal)}
 @media(max-width:760px){.quick-row{grid-template-columns:1fr 1fr}.quick-row button:last-child{grid-column:1/-1}.reading-body{font-size:16px}.reading-points span{flex-basis:44%}}
+
+/* ===== 學生版重構 2026-12-20：先看懂，再學習 ===== */
+.hero{display:none}
+body[data-page="home"] .hero{display:block;padding:20px 22px 16px;margin-top:12px}
+.hero h1{font-size:clamp(22px,4vw,30px)}
+.hero .stats{margin-top:14px}
+.subjectbar{display:none}
+body[data-page="home"] .subjectbar,body[data-page="notes"] .subjectbar,body[data-page="readings"] .subjectbar,
+body[data-page="formulas"] .subjectbar,body[data-page="practice"] .subjectbar,body[data-page="wrong"] .subjectbar,
+body[data-page="mock"] .subjectbar,body[data-page="exam"] .subjectbar,body[data-page="past"] .subjectbar{display:block}
+#subjects{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#subjects button{min-height:52px;font-size:16px;border-radius:12px}
+nav.tabs{grid-template-columns:repeat(5,1fr)}
+nav.tabs button{font-size:16px;padding:12px 1px}
+nav.tabs button small{display:none}
+.subnav button{flex:1 1 30%;min-height:48px;font-size:15px}
+.chapter-list{display:grid;gap:8px;margin-top:12px}
+.chapter-row{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:58px;color:var(--ink)}
+.chapter-row:hover{border-color:var(--gold)}
+.chapter-row .no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800}
+.chapter-row.done .no{background:#2e7d5b;color:#fff}
+.chapter-row b{font-size:16px}
+.chapter-row .st{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+.chapter-row.done .st{color:#2e7d5b}
+.backlink{background:none;border:0;color:var(--teal);font-weight:800;padding:8px 0;min-height:44px}
+.guide-card{background:#fff7e8;border:1px solid var(--gold2);border-radius:16px;padding:18px;margin:14px 0}
+.guide-card ol{margin:8px 0;padding-left:22px;line-height:1.9}
+.continue-card{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mode-row button{min-height:56px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:800;color:var(--ink2);padding:10px}
+.mode-row button:hover{border-color:var(--gold)}
+.mode-row button small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+@media(max-width:760px){#subjects{grid-template-columns:repeat(3,1fr)}nav.tabs button{font-size:15px}.mode-row{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <div class="topbar">
   <div class="brand"><b>致知學堂</b><span>學測備考</span></div>
@@ -196,19 +229,19 @@ input,textarea,select{border-radius:12px}
 </div>
 
 <header class="hero">
-  <div class="kicker">格物致知・循序而進</div>
-  <h1>把學測，讀成自己的節奏。</h1>
-  <p id="heroDesc">先跟上學校進度，再走向整卷模考。目前數學分流：數學A。筆記講清楚、題目練扎實、演算寫得下手，比一次塞滿更重要。</p>
+  <div class="kicker">高二自然組・學測備考</div>
+  <h1>今天讀一章、練十題，就夠了。</h1>
+  <p id="heroDesc">先跟上學校進度，再走向完整模擬考。目前數學分流：數學A。筆記講清楚、題目練扎實、演算寫得下手，比一次塞滿更重要。</p>
   <div class="stats">
     <div class="stat"><b id="countdown">—</b><span>距 2028 年 1 月學測約</span></div>
     <div class="stat"><b id="points">0</b><span>學習點數（靠學習累積）</span></div>
-    <div class="stat"><b id="done">0</b><span>已完成題數</span></div>
-    <div class="stat"><b id="accuracy">—</b><span>刷題正確率</span></div>
+    <div class="stat"><b id="done">0</b><span>已練題數</span></div>
+    <div class="stat"><b id="accuracy">—</b><span>答對率</span></div>
   </div>
 </header>
 
 <div class="subjectbar">
-  <div class="sb-head"><b>① 先選科目</b><span class="sb-now" id="sbNow">目前：數學A</span></div>
+  <div class="sb-head"><b>先選一科</b><span class="sb-now" id="sbNow">目前：數學A</span></div>
   <div class="chips" id="subjects"></div>
   <div class="trackbar" id="trackbar"><b id="trackLabel">數學分流</b><div class="chips" id="trackChips"></div>
   <p class="muted" id="trackDesc"></p></div>
@@ -217,27 +250,42 @@ input,textarea,select{border-radius:12px}
 <div class="subnav" id="subnav" aria-label="子功能"></div>
 
 <section id="home" class="show">
-  <div class="card"><h2>② 今天先做這三件事</h2><p class="muted">不用想順序，照 1 → 2 → 3 做完，就是扎實的一天。</p>
+  <div class="guide-card" id="firstGuide" style="display:none"><b>第一次來？照這樣用就好：</b>
+    <ol><li>在上面選一科（例如數學A）</li><li>按「讀一章」看筆記，不懂的地方先跳過</li><li>按「練10題」，答錯的會自動收進錯題本</li></ol>
+    <button class="primary" onclick="dismissGuide()">知道了，開始</button></div>
+  <div class="card continue-card"><div><h2 id="continueTitle">繼續上次的進度</h2>
+    <p class="muted" id="continueDesc">選好科目後，從第一章開始讀。</p></div>
+    <button class="primary" id="continueBtn" onclick="continueStudy()">開始讀 →</button></div>
+  <div class="card"><h2>今天照順序做三件事</h2><p class="muted">不用自己排進度，1 → 2 → 3 做完就可以休息。</p>
     <div class="today-grid">
-      <button class="today-card" onclick="go('notes')"><span class="step">STEP 1・讀懂</span><b>課堂筆記</b><span id="homeNotesDesc">數學A：共同第一、二冊＋第三、四冊A，共十五章。</span><span class="go">開始閱讀 →</span></button>
-      <button class="today-card" onclick="go('practice')"><span class="step">STEP 2・練熟</span><b>刷題教室</b><span id="homePracticeDesc">依目前科目出題，作答後立即看解析。</span><span class="go">開始練習 →</span></button>
-      <button class="today-card" onclick="go('wrong')"><span class="step">STEP 3・訂正</span><b>錯題本</b><span>答錯的題目自動收進來，重做一次才算真的會。</span><span class="go">去訂正 →</span></button>
+      <button class="today-card" onclick="go('notes')"><span class="step">第 1 步・讀懂</span><b>讀一章筆記</b><span id="homeNotesDesc"></span><span class="go">看章節清單 →</span></button>
+      <button class="today-card" onclick="go('practice');startSession(10)"><span class="step">第 2 步・練熟</span><b>練 10 題</b><span id="homePracticeDesc"></span><span class="go">馬上開始 →</span></button>
+      <button class="today-card" onclick="go('wrong')"><span class="step">第 3 步・訂正</span><b>看錯題</b><span id="homeWrongDesc">答錯的題目自動收進來，重做一次才算真的會。</span><span class="go">去訂正 →</span></button>
     </div>
     <div class="quick-row">
       <button onclick="go('readings')">課文選讀</button>
-      <button onclick="openPad()">✎ 手寫演算紙</button>
-      <button onclick="go('formulas')">公式・觀念圖鑑</button>
-      <button onclick="go('exam')">整卷模考</button>
-      <button onclick="go('writing')">國寫・英文作文</button>
+      <button onclick="openPad()">✎ 演算紙</button>
+      <button onclick="go('formulas')">重點整理</button>
+      <button onclick="go('mock')">計時小考</button>
+      <button onclick="go('writing')">寫作文</button>
     </div>
   </div>
   <div class="card checkin-row"><div><h2>每日簽到</h2><p id="checkinText" class="muted">簽到 +10 學習點數。點數永不過期，不急著消耗。</p></div>
     <button class="primary" onclick="checkin()">今日簽到</button></div>
+  <div class="card"><h2>我的</h2><div class="quick-row">
+    <button onclick="go('badges')">成就徽章</button>
+    <button onclick="go('identity')">帳號與邀請碼</button>
+    <button onclick="go('exam')">完整模擬考</button>
+    <button onclick="go('past')">歷屆試題</button>
+    <button onclick="go('wrong')">錯題本</button>
+  </div></div>
 </section>
 
-<section id="notes"><div class="card"><h2 id="notesTitle">數學A課堂筆記</h2>
+<section id="notes"><div class="card"><h2 id="notesTitle">數學A章節筆記</h2>
   <p class="muted" id="notesDesc"></p>
-  <div class="chips" id="chapters"></div><div id="lecture"></div>
+  <p class="reading-progress" id="chaptersProgress"></p>
+  <div id="chapterListWrap"><div class="chapter-list" id="chapters"></div></div>
+  <div id="lectureWrap" style="display:none"><button class="backlink" onclick="backToChapters()">← 回章節清單</button><div id="lecture"></div><div id="lectureFoot"></div></div>
 <div class="mini" id="inquiryCard"><h3>探究與實作（自然必修跨科・約三分之一）</h3>
 <p>自然領域部定必修共12學分，其中約三分之一（4學分量）須為跨科目主題式<b>探究與實作</b>，不是與四科完全分開的另一科。學測自然含探究題，重點不是背實驗步驟，而是：提出可檢驗問題、辨認操縱／控制／應變變因、設計對照、讀圖表趨勢、判斷結論是否超出證據、指出誤差與限制。</p>
 <p class="muted">練習法：每讀一章自然筆記，挑一個現象寫下「改變什麼、量什麼、什麼不變」，再想若結果相反能推翻什麼。相關不等於因果；單次測量不能下結論。</p>
@@ -251,7 +299,12 @@ input,textarea,select{border-radius:12px}
   <div class="chips" id="readingChips"></div><div id="readingBody"></div>
 </div></section>
 
-<section id="practice"><div class="card"><h2 id="practiceTitle">刷題教室・數學A</h2><p class="muted" id="practiceDesc"></p>
+<section id="practice"><div class="card"><h2 id="practiceTitle">練題・數學A</h2><p class="muted" id="practiceDesc"></p>
+  <div class="mode-row">
+    <button onclick="startSession(10)">隨機練 10 題<small>不知道練什麼就按這個</small></button>
+    <button onclick="endSession()">自己選章節<small>在下面挑一章，慢慢練</small></button>
+  </div>
+  <p class="muted" id="unitsLabel">想練哪一章？不選就是全部混合。</p>
   <div class="chips" id="units"></div>
   <p class="muted" id="qmeta"></p><div class="progress"><i id="qbar"></i></div>
   <p class="q" id="question"></p><div class="opts" id="options"></div>
@@ -263,7 +316,7 @@ input,textarea,select{border-radius:12px}
   </div>
 </div></section>
 
-<section id="write"><div class="card"><h2>手寫演算紙</h2>
+<section id="write"><div class="card"><h2>演算紙</h2>
   <p class="muted">平板建議用觸控筆，開啟「只接受觸控筆」可防手掌誤觸；手機直接用手指寫。筆跡自動保存在這台裝置，換頁、重新整理都不會消失。</p>
   <div class="context-note" id="padContext"></div>
 
@@ -314,7 +367,7 @@ input,textarea,select{border-radius:12px}
   <div class="write-meta"><span id="saveState">筆跡會自動保存於本機</span><span>小提醒：寫錯用橡皮擦或復原，不必整頁重來。</span></div>
 </div></section>
 
-<section id="formulas"><div class="card"><h2 id="formulasTitle">公式・觀念圖鑑・數學A</h2><p class="muted" id="formulasDesc">共同公式兩邊都看得到；A／B 專屬公式只出現在該分流，不混排。</p>
+<section id="formulas"><div class="card"><h2 id="formulasTitle">重點整理・數學A</h2><p class="muted" id="formulasDesc">共同公式兩邊都看得到；A／B 專屬公式只出現在該分流，不混排。</p>
   <input id="search" placeholder="搜尋：例如 判別式、對數、餘弦" oninput="renderFormulas()">
   <div class="grid2" id="formulaList" style="margin-top:14px"></div></div></section>
 
@@ -322,32 +375,32 @@ input,textarea,select{border-radius:12px}
   <p class="muted" id="wrongDesc">答錯自動收進來，只顯示目前分流的錯題。訂正時先分錯因：觀念／計算／看錯／時間，再用手寫演算重做一次。</p>
   <div id="wrongList"></div><button class="ghost" onclick="clearWrong()">清空錯題本</button></div></section>
 
-<section id="mock"><div class="card"><h2>學測模擬小考</h2>
-  <p class="muted" id="mockDesc">正式數學A為 100 分鐘整卷；示範先做 5 題・10 分鐘，練配速與檢查。計算請開手寫演算紙。</p>
+<section id="mock"><div class="card"><h2>學測計時小考</h2>
+  <p class="muted" id="mockDesc">正式數學A為 100 分鐘整卷；示範先做 5 題・10 分鐘，練配速與檢查。計算請開演算紙。</p>
   <h3 id="timer" class="serif">10:00</h3><div id="mockBody"></div>
   <div class="row">
     <button class="primary" onclick="startMock()">開始小考</button>
-    <button class="ghost" onclick="openPad('模擬小考演算')">手寫演算</button>
+    <button class="ghost" onclick="openPad('計時小考演算')">手寫演算</button>
     <button class="ghost" onclick="submitMock()">交卷看結果</button>
   </div>
   <div id="mockResult"></div></div></section>
 
 
 <section id="exam">
-  <div class="card"><h2>整卷模考</h2>
+  <div class="card"><h2>完整模擬考</h2>
     <p class="muted">照正式考試時間與交卷流程演練：作答中不公布答案，可標記待檢查、跳題、暫停續作；交卷後才批改，錯題自動進錯題本。</p>
     <div id="examBlueprint"></div>
     <div class="notice"><b>先講清楚：</b>目前使用站內原創題庫組卷，題型以單選為主，依答對率換算為該科原得總分尺度，再估計級分。正式歷屆卷匯入後，將依各大題配分、多選部分給分、選填與混合題規則逐題計分；國寫、英文作文與其他非選另在「寫作」練習，不會假裝由選擇題分數代表。</div>
     <div class="row">
-      <button class="primary" onclick="startExam(false)">開始整卷模考</button>
+      <button class="primary" onclick="startExam(false)">開始完整模擬考</button>
       <button class="ghost" id="resumeExamBtn" onclick="startExam(true)">續作未交卷試卷</button>
-      <button class="ghost" onclick="openPad('整卷模考演算')">手寫演算紙</button>
+      <button class="ghost" onclick="openPad('完整模擬考演算')">演算紙</button>
     </div>
     <p class="muted" id="examSessionHint"></p>
   </div>
 
   <div class="card" id="examRoom" style="display:none">
-    <div class="exam-head"><div><span class="tag" id="examRoomTag">整卷模考</span><h2 id="examRoomTitle" style="margin-top:8px">作答中</h2>
+    <div class="exam-head"><div><span class="tag" id="examRoomTag">完整模擬考</span><h2 id="examRoomTitle" style="margin-top:8px">作答中</h2>
     <p class="muted" id="examProgressText"></p></div><div style="text-align:right"><div class="exam-timer" id="examTimer">--:--</div><span class="muted">剩餘時間</span></div></div>
     <div class="progress"><i id="examBar"></i></div>
     <div class="exam-nav" id="examNav" aria-label="題號導覽"></div>
@@ -428,7 +481,7 @@ input,textarea,select{border-radius:12px}
   </div>
 </section>
 
-<section id="badges"><div class="card"><h2>學習徽章</h2>
+<section id="badges"><div class="card"><h2>成就徽章</h2>
   <p class="muted">入門 → 勤學 → 博聞 → 精進 → 首席。封頂徽章以金邊標示，未達成時保持低調。</p>
   <div class="grid" id="badgeList"></div></div></section>
 
@@ -457,7 +510,7 @@ input,textarea,select{border-radius:12px}
 <label>題分<input id="msPts" type="number" value="5" min="0" step="0.5"></label>
 </div>
 <div class="row"><button class="primary" onclick="calcMultiple()">試算多選得分</button>
-<button class="ghost" onclick="openPad('歷屆題演算')">手寫演算紙</button></div>
+<button class="ghost" onclick="openPad('歷屆題演算')">演算紙</button></div>
 <p id="msResult" class="notice">尚未試算。</p>
 <h3 class="serif">匯入 JSON 預覽（只存本機草稿，不會上線）</h3>
 <p class="muted">把一卷 JSON 貼上或選檔，先在這裡驗格式、配分、出處與自寫解析；
@@ -469,9 +522,9 @@ input,textarea,select{border-radius:12px}
 <div id="pastImportResult"></div>
 </div></section>
 
-<section id="identity"><div class="card"><h2>學員身分</h2>
+<section id="identity"><div class="card"><h2>帳號與邀請碼</h2>
   <p class="muted">免費使用、邀請制。訪客可閱讀筆記與練習；學員以邀請碼啟用，未來開雲端同步與更多 AI 助教次數。沒有價格、沒有付費牆。</p>
-  <div class="row"><input id="invite" placeholder="輸入邀請碼"><button class="primary" onclick="activate()">啟用學員身分</button></div>
+  <div class="row"><input id="invite" placeholder="輸入邀請碼"><button class="primary" onclick="activate()">啟用帳號與邀請碼</button></div>
   <p id="identityText" class="muted">目前身分：訪客</p></div>
   <div class="card"><h2>AI 助教</h2><p class="muted">正式版接 Gemini：先給提示、再給解法，不直接代寫。作文已可在「寫作」頁做本機檢核並複製 AI 回饋資料包；手寫演算可保存 PNG，未來上傳給 AI 看步驟、找錯在哪一步。</p><button class="primary" onclick="go('writing')">去寫作練習</button></div>
   <div class="card"><h2>上線準備狀態</h2>
@@ -499,14 +552,13 @@ let subject=store.get('subject','math');if(!['math','science','chinese','english
 let scienceField=store.get('scienceField','physics');if(!scienceFields[scienceField])scienceField='physics';
 let socialField=store.get('socialField','history');if(!socialFields[socialField])socialField='history';
 const groups=[
- ['home','今日','今天做什麼',[['home','今日任務']]],
- ['learn','學習','讀筆記與課文',[['notes','課堂筆記'],['readings','課文選讀'],['formulas','公式・觀念圖鑑']]],
- ['practice','練習','刷題與訂正',[['practice','刷題教室'],['wrong','錯題本'],['write','手寫演算紙']]],
- ['exam','考試','小考整卷歷屆',[['mock','模擬小考'],['exam','整卷模考・級分'],['past','歷屆試題']]],
- ['writing','寫作','國寫與作文',[['writing','寫作工作區']]],
- ['mine','我的','徽章與身分',[['badges','學習徽章'],['identity','學員身分']]]];
+ ['home','首頁','',[['home','首頁']]],
+ ['learn','讀書','',[['notes','章節筆記'],['readings','課文選讀'],['formulas','重點整理']]],
+ ['practice','練題','',[['practice','練題'],['wrong','錯題本'],['write','演算紙']]],
+ ['writing','寫作','',[['writing','寫作文']]],
+ ['exam','考試','',[['mock','計時小考'],['exam','完整模擬考・級分'],['past','歷屆試題'],['badges','成就徽章'],['identity','帳號與邀請碼']]]];
 const groupOf={};groups.forEach(([g,,,items])=>items.forEach(([id])=>groupOf[id]=g));
-$('tabs').innerHTML=groups.map(([g,n,sub,items])=>`<button data-g="${g}" onclick="go('${items[0][0]}')">${n}<small>${sub}</small></button>`).join('');
+$('tabs').innerHTML=groups.map(([g,n,sub,items])=>`<button data-g="${g}" onclick="go('${items[0][0]}')">${n}</button>`).join('');
 function renderSubnav(id){const g=groups.find(x=>x[0]===groupOf[id]);
   $('subnav').innerHTML=(!g||g[3].length<2)?'':g[3].map(([sid,n])=>`<button class="${sid===id?'on':''}" onclick="go('${sid}')">${n}</button>`).join('')}
 function go(id){document.body.dataset.page=id;
@@ -516,7 +568,7 @@ function go(id){document.body.dataset.page=id;
   window.scrollTo({top:0,behavior:'smooth'});
   if(id==='wrong')renderWrong();if(id==='badges')renderBadges();if(id==='exam'){renderExamHome();renderExamHistory()}if(id==='writing')renderWriting();
   if(id==='write')requestAnimationFrame(resizePad);}
-go('home');
+go('home');if(!store.get('seenGuide',0))$('firstGuide').style.display='block';
 function currentLabel(){return subject==='science'?'自然・'+scienceFields[scienceField]
   :subject==='social'?'社會・'+socialFields[socialField]
   :subject==='chinese'?'國文':subject==='english'?'英文':'數學'+mathTrack}
@@ -526,11 +578,11 @@ function renderSubjects(){
     `<button class="${subject==='english'?'on':''}" onclick="setSubject('english')">英文</button>`+
     `<button class="${subject==='math'&&mathTrack==='A'?'on':''}" onclick="setTrack('A')">數學A</button>`+
     `<button class="${subject==='math'&&mathTrack==='B'?'on':''}" onclick="setTrack('B')">數學B</button>`+
-    Object.entries(scienceFields).map(([k,n])=>`<button class="${subject==='science'&&scienceField===k?'on':''}" onclick="setScienceField('${k}')">自然・${n}</button>`).join('')+
-    Object.entries(socialFields).map(([k,n])=>`<button class="${subject==='social'&&socialField===k?'on':''}" onclick="setSocialField('${k}')">社會・${n}</button>`).join('');
-  if(subject==='science'){$('trackbar').style.display='flex';$('trackLabel').textContent='自然分科';
+    `<button class="${subject==='science'?'on':''}" onclick="setScienceField(scienceField)">自然</button>`+
+    `<button class="${subject==='social'?'on':''}" onclick="setSocialField(socialField)">社會</button>`;
+  if(subject==='science'){$('trackbar').style.display='flex';$('trackLabel').textContent='自然選一科';
     $('trackChips').innerHTML=Object.entries(scienceFields).map(([k,n])=>`<button class="${scienceField===k?'on':''}" onclick="setScienceField('${k}')">${n}</button>`).join('')}
-  else if(subject==='social'){$('trackbar').style.display='flex';$('trackLabel').textContent='社會分科';
+  else if(subject==='social'){$('trackbar').style.display='flex';$('trackLabel').textContent='社會選一科';
     $('trackChips').innerHTML=Object.entries(socialFields).map(([k,n])=>`<button class="${socialField===k?'on':''}" onclick="setSocialField('${k}')">${n}</button>`).join('')}
   else if(subject==='chinese'){$('trackbar').style.display='flex';$('trackLabel').textContent='國文科';
     $('trackChips').innerHTML='<button class="on" onclick="setSubject(\'chinese\')">國文綜合</button><button onclick="openWritingChapter()">國寫攻略</button>'}
@@ -540,30 +592,30 @@ function renderSubjects(){
     $('trackChips').innerHTML=['A','B'].map(t=>`<button class="${mathTrack===t?'on':''}" onclick="setTrack('${t}')">數學${t}</button>`).join('')}
   if(subject==='science'){
     const n=scienceFields[scienceField];
-    $('trackDesc').textContent='自然考科含物理、化學、生物、地球科學與探究實作，四科比例相當。目前看'+n+'；切換分科後，筆記、刷題、圖鑑與錯題只顯示該科，不與其他科混排。';
-    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：自然・'+n+'。觀念講清楚、圖表讀得懂、題目練扎實，比一次塞滿更重要。';
+    $('trackDesc').textContent='自然考科含物理、化學、生物、地球科學與探究實作，四科比例相當。目前看'+n+'；切換分科後，筆記、練題、重點整理與錯題只顯示該科，不與其他科混排。';
+    $('heroDesc').textContent='先跟上學校進度，再走向完整模擬考。目前科目：自然・'+n+'。觀念講清楚、圖表讀得懂、題目練扎實，比一次塞滿更重要。';
     $('homeNotesDesc').textContent='自然・'+n+'：六章自編整理（非課綱章名），白話說明、關鍵關係與常見陷阱。';
-    $('notesTitle').textContent='自然・'+n+'課堂筆記';
+    $('notesTitle').textContent='自然・'+n+'章節筆記';
     $('notesDesc').textContent='章名為自編整理、非108課綱章名；學測只考部定必修，加深加廣屬分科測驗範圍，站內進階內容會標示。讀的時候建議同步開手寫演算或畫圖，把關係自己推一次。';
-    $('practiceTitle').textContent='刷題教室・自然・'+n;
+    $('practiceTitle').textContent='練題・自然・'+n;
     $('practiceDesc').textContent='只出'+n+'原創練習；作答後立即看解析，答錯自動進錯題本。';
-    $('formulasTitle').textContent='公式・觀念圖鑑・'+n;
+    $('formulasTitle').textContent='重點整理・'+n;
     $('formulasDesc').textContent='只顯示'+n+'的公式與核心關係；先看懂每個符號代表什麼，再代數字。';
     $('search').placeholder='搜尋'+n+'觀念或公式';
-    $('mockDesc').textContent='正式自然考科 110 分鐘、128 分；示範先做 5 題・10 分鐘，跨物理、化學、生物、地科抽題，練配速與檢查。計算與作圖請開手寫演算紙。';
+    $('mockDesc').textContent='正式自然考科 110 分鐘、128 分；示範先做 5 題・10 分鐘，跨物理、化學、生物、地科抽題，練配速與檢查。計算與作圖請開演算紙。';
     $('pastTitle').textContent='歷屆試題・自然考科';
     $('pastDesc').textContent='111–115 學年度自然考科每卷約 56–60 題、128 分、110 分鐘：第壹部分選擇題 36 題占 72 分，第貳部分混合題或非選擇題占 56 分；物理、化學、生物、地球科學比例相當，並含探究與實作。題目匯入時逐題標年度、題號、科目、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
     $('pastExamDesc').textContent='110 分鐘倒數、交卷才批改；第壹部分選擇題，第貳部分混合題與非選書寫，多選依官方部分給分。';
     $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、物化生地四科與各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }else if(subject==='chinese'){
     $('trackDesc').textContent='國文分國綜與國寫兩節，各 90 分鐘；國綜滿分 100 分、國寫滿分 50 分，兩部分各占一半。範圍為部定必修第1–5冊（含中華文化基本教材2學分；領綱推薦選文為15篇（教科書編選參考，非保證出題清單））；筆記含字音字形、文言、古文、詩詞、現代文學、素養閱讀、應用文與國寫攻略。「國學常識」為加深加廣課名，站內僅作應用文常識整理，不列為必修核心。';
-    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：國文。文本讀懂、文言不怕、國寫寫得出自己的觀點，比死背更重要。';
+    $('heroDesc').textContent='先跟上學校進度，再走向完整模擬考。目前科目：國文。文本讀懂、文言不怕、國寫寫得出自己的觀點，比死背更重要。';
     $('homeNotesDesc').textContent='國文：八章筆記，從字音字形、文言文到國寫攻略，白話說明與關鍵對照。';
-    $('notesTitle').textContent='國文課堂筆記';
+    $('notesTitle').textContent='國文章節筆記';
     $('notesDesc').textContent='章名為自編整理、非108課綱章名（國文必修第1–5冊含中華文化基本教材）。文言章節建議同步開手寫紙逐句翻譯，國寫章節先審題再列提綱。';
-    $('practiceTitle').textContent='刷題教室・國文';
+    $('practiceTitle').textContent='練題・國文';
     $('practiceDesc').textContent='只出國文原創練習；作答後立即看解析，答錯自動進錯題本。';
-    $('formulasTitle').textContent='觀念圖鑑・國文';
+    $('formulasTitle').textContent='重點整理・國文';
     $('formulasDesc').textContent='只顯示國文觀念卡：字詞、文言虛詞、修辭與國寫架構，考前快速複習。';
     $('search').placeholder='搜尋國文觀念：例如 虛詞、修辭、國寫';
     $('mockDesc').textContent='正式國綜、國寫各 90 分鐘；示範先做 5 題・10 分鐘國綜小考，練閱讀配速。國寫請開手寫紙先列提綱再寫。';
@@ -573,13 +625,13 @@ function renderSubjects(){
     $('pastScoreDesc').textContent='成績呈現：國綜原始分、國寫自評、合併估計級分（明標估計）、各單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }else if(subject==='english'){
     $('trackDesc').textContent='英文考科 100 分鐘、滿分100分，範圍為部定必修第1–5冊，詞彙以字頻最高的4,500字詞為主，可對照大考中心參考詞彙表第1–5級，偶有第6級以上：字彙、克漏字、文意選填、篇章結構（115學年度起4空格、5選項，1個為干擾選項）、閱讀測驗、混合題、翻譯與英文作文。筆記含字彙字根、文法、閱讀策略與作文攻略；英聽只用大考中心官方示例，不自製音檔冒充。';
-    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：英文。單字每天累積、文法看懂句子結構、閱讀抓主旨，比一次背完更重要。';
+    $('heroDesc').textContent='先跟上學校進度，再走向完整模擬考。目前科目：英文。單字每天累積、文法看懂句子結構、閱讀抓主旨，比一次背完更重要。';
     $('homeNotesDesc').textContent='英文：八章筆記，從字彙字根、文法核心到閱讀策略與作文攻略。';
-    $('notesTitle').textContent='英文課堂筆記';
+    $('notesTitle').textContent='英文章節筆記';
     $('notesDesc').textContent='章名為自編整理、非108課綱章名（英文必修第1–5冊、詞彙4,500字第1–5級）。例句先自己造句一次，作文章節先列提綱再寫段落。';
-    $('practiceTitle').textContent='刷題教室・英文';
+    $('practiceTitle').textContent='練題・英文';
     $('practiceDesc').textContent='只出英文原創練習；作答後立即看中文解析，答錯自動進錯題本。';
-    $('formulasTitle').textContent='觀念圖鑑・英文';
+    $('formulasTitle').textContent='重點整理・英文';
     $('formulasDesc').textContent='只顯示英文觀念卡：句型、文法判斷與閱讀策略，考前快速複習。';
     $('search').placeholder='搜尋英文觀念：例如 關係子句、假設、轉折詞';
     $('mockDesc').textContent='正式英文 100 分鐘整卷，含翻譯與作文；示範先做 5 題・10 分鐘選擇題小考，練閱讀配速。作文請開手寫紙列提綱。';
@@ -589,14 +641,14 @@ function renderSubjects(){
     $('pastScoreDesc').textContent='成績呈現：原始分、估計級分（明標估計）、各大題與單元答對率、錯題自動進錯題本。目前為架構與匯入清單，歷屆題逐年匯入中，不假裝已收錄全文。';
   }else if(subject==='social'){
     const n=socialFields[socialField];
-    $('trackDesc').textContent='社會考科含歷史、地理、公民與社會，三科占分比例相當，110 分鐘整卷。目前看'+n+'；切換分科後，筆記、刷題、圖鑑與錯題只顯示該科，不與其他科混排。';
-    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前科目：社會・'+n+'。時間軸、圖表與概念對照讀懂，比死背名詞更重要。';
+    $('trackDesc').textContent='社會考科含歷史、地理、公民與社會，三科占分比例相當，110 分鐘整卷。目前看'+n+'；切換分科後，筆記、練題、重點整理與錯題只顯示該科，不與其他科混排。';
+    $('heroDesc').textContent='先跟上學校進度，再走向完整模擬考。目前科目：社會・'+n+'。時間軸、圖表與概念對照讀懂，比死背名詞更重要。';
     $('homeNotesDesc').textContent='社會・'+n+'：六章自編整理（非課綱章名），白話說明、關鍵對照與常見陷阱。';
-    $('notesTitle').textContent='社會・'+n+'課堂筆記';
+    $('notesTitle').textContent='社會・'+n+'章節筆記';
     $('notesDesc').textContent='章名為自編整理、非108課綱章名；歷史、地理、公民各6學分，學測只考部定必修。讀的時候建議同步開手寫紙畫時間軸、地圖或概念圖。';
-    $('practiceTitle').textContent='刷題教室・社會・'+n;
+    $('practiceTitle').textContent='練題・社會・'+n;
     $('practiceDesc').textContent='只出'+n+'原創練習；作答後立即看解析，答錯自動進錯題本。';
-    $('formulasTitle').textContent='觀念圖鑑・'+n;
+    $('formulasTitle').textContent='重點整理・'+n;
     $('formulasDesc').textContent='只顯示'+n+'的關鍵對照與概念關係；先看懂因果與比較，再記名詞。';
     $('search').placeholder='搜尋'+n+'觀念';
     $('mockDesc').textContent='正式社會考科 110 分鐘整卷，史地公占分以均衡為原則、全卷非選擇題約占20–30%（填充、問答、繪圖、製表）；示範先做 5 題・10 分鐘，跨歷史、地理、公民抽題，練圖表判讀與配速。';
@@ -608,16 +660,16 @@ function renderSubjects(){
     $('trackDesc').textContent=mathTrack==='A'
       ?'共同第一、二冊＋第三冊A（三角函數／指對數函數／平面向量）＋第四冊A（空間向量／平面與直線／條件機率／矩陣）。不含數B的圓錐曲線、平面比例、週期與成長模型專章。'
       :'共同第一、二冊＋第三冊B（週期性模型／按比例成長／平面向量與比例）＋第四冊B（空間概念／圓錐曲線／矩陣與資料表格／條件機率）。不含數A的和差角疊合、外積、空間平面與直線方程式。';
-    $('heroDesc').textContent='先跟上學校進度，再走向整卷模考。目前數學分流：數學'+mathTrack+'。筆記講清楚、題目練扎實、演算寫得下手，比一次塞滿更重要。';
+    $('heroDesc').textContent='先跟上學校進度，再走向完整模擬考。目前數學分流：數學'+mathTrack+'。筆記講清楚、題目練扎實、演算寫得下手，比一次塞滿更重要。';
     $('homeNotesDesc').textContent='數學'+mathTrack+'：共同第一、二冊＋第三、四冊'+mathTrack+'，共十五章，白話說明、公式與常見陷阱。';
-    $('notesTitle').textContent='數學'+mathTrack+'課堂筆記';
+    $('notesTitle').textContent='數學'+mathTrack+'章節筆記';
     $('notesDesc').textContent='共同冊（第一、二冊）兩邊相同；第三、四冊只顯示'+mathTrack+'版。讀的時候建議同步開手寫演算，把公式自己推一次。';
-    $('practiceTitle').textContent='刷題教室・數學'+mathTrack;
+    $('practiceTitle').textContent='練題・數學'+mathTrack;
     $('practiceDesc').textContent='只出共同單元＋數學'+mathTrack+'專屬單元；另一分流的題目不會混進來。';
-    $('formulasTitle').textContent='公式・觀念圖鑑・數學'+mathTrack;
+    $('formulasTitle').textContent='重點整理・數學'+mathTrack;
     $('formulasDesc').textContent='共同公式兩邊都看得到；A／B 專屬公式只出現在該分流，不混排。';
     $('search').placeholder='搜尋：例如 判別式、對數、餘弦';
-    $('mockDesc').textContent='正式數學'+mathTrack+'為 100 分鐘整卷；示範先做 5 題・10 分鐘，只抽目前分流題目，練配速與檢查。計算請開手寫演算紙。';
+    $('mockDesc').textContent='正式數學'+mathTrack+'為 100 分鐘整卷；示範先做 5 題・10 分鐘，只抽目前分流題目，練配速與檢查。計算請開演算紙。';
     $('pastTitle').textContent='歷屆試題・數學'+mathTrack;
     $('pastDesc').textContent='111–115 學年度為 108 課綱、數A／數B分卷後試卷；此頁只列數學'+mathTrack+'卷，不與另一分流混排。每卷 20 題、100 分、100 分鐘：'+(mathTrack==='A'?'單選 6 題、多選 6 題、選填 5 題、混合題組 3 小題（合計15分，小題配分不等）':'單選 7 題、多選 5 題、選填 5 題、混合題組 3 小題（合計15分，小題配分不等）')+'。題目匯入時逐題標年度、題號、單元、題型與大考中心出處；解析自寫，不抄補習班詳解。';
     $('pastExamDesc').textContent='100 分鐘倒數、交卷才批改；多選依官方部分給分，選填全對才給分。';
@@ -632,7 +684,7 @@ function renderSubjects(){
     :'閱讀長文與案例判讀：先抓證據與立場，再看導讀對照。';
   $('homePracticeDesc').textContent=currentLabel()+'目前 '+trackQuestions().length+' 題原創練習，作答後立即看解析。';
 }
-function rerenderSubject(){unit='全部';qi=0;mockIdx=[];mockAns={};
+function rerenderSubject(){unit='全部';qi=0;session=null;mockIdx=[];mockAns={};
   renderSubjects();renderPastProgress();renderChapters();renderReadings();renderUnits();renderQ();renderFormulas();renderWrong();renderPast();renderExamHome();refresh()}
 function setTrack(t){subject='math';mathTrack=t;store.set('subject',subject);store.set('mathTrack',t);rerenderSubject()}
 function setScienceField(f){subject='science';scienceField=f;store.set('subject',subject);store.set('scienceField',f);rerenderSubject()}
@@ -1017,13 +1069,46 @@ function currentLectures(){return subject==='science'?lecturesScience[scienceFie
   :subject==='social'?lecturesSocial[socialField]
   :subject==='chinese'?lecturesChinese:subject==='english'?lecturesEnglish
   :lecturesCommon.concat(mathTrack==='A'?lecturesA:lecturesB)}
+let readChapters=store.get('readChapters',{}),lectureIdx=0;
+function chapterKey(l){return currentLabel()+'|'+l.t}
 function renderChapters(){const L=currentLectures();
-  $('chapters').innerHTML=L.map((l,i)=>`<button data-c="${i}" onclick="showLecture(${i})">${l.t}</button>`).join('');
-  showLecture(0)}
+  const done=L.filter(l=>readChapters[chapterKey(l)]).length;
+  $('chaptersProgress').textContent=currentLabel()+'共 '+L.length+' 章・已讀完 '+done+' 章。照順序讀就好，不用一次讀完。';
+  $('chapters').innerHTML=L.map((l,i)=>{const d=readChapters[chapterKey(l)];
+    return `<button class="chapter-row${d?' done':''}" onclick="showLecture(${i})"><span class="no">${d?'✓':i+1}</span><b>${l.t}</b><span class="st">${d?'已讀完':'未讀'} ›</span></button>`}).join('');
+  $('chapterListWrap').style.display='block';$('lectureWrap').style.display='none';
+  $('inquiryCard').style.display=subject==='science'?'block':'none';
+  updateContinue()}
+function backToChapters(){renderChapters();window.scrollTo({top:0,behavior:'smooth'})}
 const ADVANCED_CHAPTERS=['物理・功與能量','物理・電與磁','物理・熱與能量','化學・原子構造與週期性','化學・化學鍵與物質性質','化學・反應能量、速率與平衡','化學・有機化學、生活與永續','生物・細胞與酵素','生物・細胞分裂與分子遺傳','生物・植物生理','生物・動物生理與免疫','生物・生態與生物多樣性','地科・岩石與地表作用','國學常識與應用文'];
-function showLecture(i){const L=currentLectures();const adv=ADVANCED_CHAPTERS.includes(L[i].t)?'<div class="notice"><b>範圍標示：</b>本章含加深加廣（分科測驗）內容，學測只考部定必修；先讀必修核心，進階段落當延伸，不要把整章當學測必背範圍。</div>':'';
-$('lecture').innerHTML='<h3 class="serif">'+L[i].t+'</h3>'+adv+L[i].b;
-  document.querySelectorAll('#chapters button').forEach((b,j)=>b.classList.toggle('on',i===j))}
+function showLecture(i){const L=currentLectures();lectureIdx=i;
+  const adv=ADVANCED_CHAPTERS.includes(L[i].t)?'<div class="notice"><b>先知道就好：</b>這章有一部分是分科測驗（加深加廣）範圍，學測只考必修。先讀懂基本觀念，太難的段落跳過沒關係。</div>':'';
+  $('lecture').innerHTML='<h3 class="serif">'+L[i].t+'</h3>'+adv+L[i].b;
+  const d=readChapters[chapterKey(L[i])];
+  $('lectureFoot').innerHTML='<div class="row"><button class="primary" onclick="markChapter()">'+(d?'已讀完 ✓':'讀完了，標記完成')+'</button>'
+    +'<button class="ghost" onclick="practiceChapter()">練這章的題目 →</button>'
+    +(i<L.length-1?'<button class="ghost" onclick="showLecture('+(i+1)+');window.scrollTo({top:0,behavior:\'smooth\'})">下一章 →</button>':'')
+    +'</div>';
+  $('chapterListWrap').style.display='none';$('lectureWrap').style.display='block'}
+function markChapter(){const L=currentLectures(),l=L[lectureIdx];if(!l)return;
+  if(!readChapters[chapterKey(l)]){readChapters[chapterKey(l)]=1;store.set('readChapters',readChapters);addPoints(5)}
+  showLecture(lectureIdx);updateContinue()}
+function practiceChapter(){const l=currentLectures()[lectureIdx];if(!l)return;
+  const units=[...new Set(trackQuestions().map(q=>q.u))];
+  const hit=units.find(u=>l.t.includes(u)||u.includes(l.t.split('・').pop()));
+  endSession();go('practice');if(hit)setUnit(hit)}
+function nextChapterIdx(){const L=currentLectures();const i=L.findIndex(l=>!readChapters[chapterKey(l)]);return i<0?0:i}
+function updateContinue(){const L=currentLectures(),i=nextChapterIdx();
+  const allDone=L.every(l=>readChapters[chapterKey(l)]);
+  $('continueTitle').textContent=allDone?currentLabel()+'全部讀完了':'繼續讀：'+L[i].t;
+  $('continueDesc').textContent=allDone?'可以去練題，或換一科繼續。':currentLabel()+'第 '+(i+1)+' / '+L.length+' 章，讀完按「標記完成」。';
+  $('continueBtn').textContent=allDone?'去練10題 →':'繼續讀 →';
+  const w=wrong.filter(idx=>trackQuestions().some(q=>q.i===idx)).length;
+  $('homeWrongDesc').textContent=w?('目前有 '+w+' 題待訂正，重做一次才算真的會。'):'目前沒有錯題，很好。答錯的會自動收進來。'}
+function continueStudy(){const L=currentLectures();
+  if(L.every(l=>readChapters[chapterKey(l)])){go('practice');startSession(10);return}
+  go('notes');showLecture(nextChapterIdx())}
+function dismissGuide(){store.set('seenGuide',1);$('firstGuide').style.display='none'}
 let readingIdx=0,readDone=store.get('readDone',{});
 function currentReadings(){return subject==='science'?{physics:readingsPhysics,chemistry:readingsChemistry,biology:readingsBiology,earth:readingsEarth}[scienceField]
   :subject==='social'?{history:readingsHistory,geography:readingsGeography,civics:readingsCivics}[socialField]
@@ -1109,7 +1194,7 @@ questions.push(...questionsPhysics,...questionsChemistry,...questionsBiology,...
 /* 題目分流標記：共同單元兩邊都出；空間向量／空間平面直線為數A專屬；
    新增題以 t 欄標 A／B。平面向量、條件機率、矩陣基礎為兩邊共同。 */
 questions.forEach(q=>{if(q.subject)q.t=q.subject;else if(!q.t)q.t=(q.u==='空間向量'||q.u==='空間平面直線')?'A':'common'});
-let unit='全部',qi=0;
+let unit='全部',qi=0,session=null;
 function trackQuestions(){return questions.map((q,i)=>({...q,i})).filter(q=>
   subject==='science'?(q.subject==='science'&&q.field===scienceField)
   :subject==='social'?(q.subject==='social'&&q.field===socialField)
@@ -1118,11 +1203,14 @@ function trackQuestions(){return questions.map((q,i)=>({...q,i})).filter(q=>
   :(!q.subject&&(q.t==='common'||q.t===mathTrack)))}
 function renderUnits(){const units=['全部',...new Set(trackQuestions().map(q=>q.u))];
   $('units').innerHTML=units.map(u=>`<button data-u="${u}" onclick="setUnit('${u}')">${u}</button>`).join('')}
-function list(){return trackQuestions().filter(q=>unit==='全部'||q.u===unit)}
-function setUnit(u){unit=u;qi=0;renderQ()}
+function list(){if(session)return session;return trackQuestions().filter(q=>unit==='全部'||q.u===unit)}
+function startSession(n){const all=[...trackQuestions()];for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  session=all.slice(0,Math.min(n,all.length));unit='全部';qi=0;renderQ()}
+function endSession(){session=null;unit='全部';qi=0;renderQ()}
+function setUnit(u){session=null;unit=u;qi=0;renderQ()}
 function currentQuestionText(){const q=list()[qi];return q?('演算題目（'+q.u+'）：'+q.q.replace(/&lt;/g,'<')):''}
 function renderQ(){document.querySelectorAll('#units button').forEach(b=>b.classList.toggle('on',b.dataset.u===unit));
-  const L=list(),q=L[qi];$('qmeta').textContent=`${q.u}・第 ${qi+1} / ${L.length} 題`;
+  const L=list(),q=L[qi];$('qmeta').textContent=(session?'隨機練習・':'')+`${q.u}・第 ${qi+1} / ${L.length} 題`;
   $('qbar').style.width=((qi+1)/L.length*100)+'%';$('question').innerHTML=q.q;$('explain').innerHTML='';
   $('options').innerHTML=q.o.map((o,i)=>`<button onclick="answer(${q.i},${i},this)">${'ABCD'[i]}. ${o}</button>`).join('')}
 function answer(idx,choice,btn){const q=questions[idx],ok=choice===q.a;const first=!(idx in answers);
@@ -1131,10 +1219,10 @@ function answer(idx,choice,btn){const q=questions[idx],ok=choice===q.a;const fir
   $('explain').innerHTML=`<div class="mini"><b>${ok?'答對了':'已收進錯題本'}</b><p>${q.e}</p><p class="muted">訂正建議：先說出這題用哪個觀念，再看解析，會記得更久。</p></div>`;
   if(!ok&&!wrong.includes(idx)){wrong.push(idx);store.set('wrong',wrong)}
   if(ok&&first)addPoints(2);refresh()}
-function nextQ(){qi=Math.min(qi+1,list().length-1);renderQ()}
+function nextQ(){if(qi>=list().length-1){if(session){const L=list(),ok=L.filter(q=>answers[q.i]).length;$('explain').innerHTML='<div class="mini"><b>這一輪練完了：答對 '+ok+' / '+L.length+' 題</b><p>答錯的已收進錯題本，回去看一次解析再重做。</p><div class="row"><button class="primary" onclick="startSession(10)">再練10題</button><button class="ghost" onclick="go(\'wrong\')">去看錯題</button></div></div>';return}return}qi++;renderQ()}
 function prevQ(){qi=Math.max(qi-1,0);renderQ()}
 
-/* ---------- 手寫演算紙 ----------
+/* ---------- 演算紙 ----------
    筆跡以向量保存（座標相對畫布寬度），平板／手機旋轉、改視窗大小都不會糊掉或遺失。 */
 let pages=store.get('padPages',[[]]);
 if(!Array.isArray(pages)||!pages.length)pages=[[]];
@@ -1277,7 +1365,7 @@ function submitMock(){if(!mockIdx.length){$('mockResult').innerHTML='<p class="m
 
 
 
-/* ---------- 整卷模考、級分估算、作文工作區 ----------
+/* ---------- 完整模擬考、級分估算、作文工作區 ----------
 目前以原創單選題組卷演練正式流程；歷屆題匯入後沿用 session/history，
 只需把題目資料換成含配分、題型與非選自評的正式卷格式。 */
 const EXAM_SPECS={
@@ -1470,9 +1558,9 @@ examSession.flags[id]=!examSession.flags[id];
 saveExamSession(false);renderExamRoom();
 }
 function currentExamQuestionText(){
-if(!examSession)return'整卷模考演算';
+if(!examSession)return'完整模擬考演算';
 const q=questions[examSession.ids[examSession.idx]];
-return'整卷模考第 '+(examSession.idx+1)+' 題（'+examQuestionLabel(q)+'）：'+q.q.replace(/&lt;/g,'<');
+return'完整模擬考第 '+(examSession.idx+1)+' 題（'+examQuestionLabel(q)+'）：'+q.q.replace(/&lt;/g,'<');
 }
 function breakdownRows(items){
 return items.map(([name,ok,total])=>{
@@ -1511,7 +1599,7 @@ if(!store.get(rewardKey,false)){reward=10;store.set(rewardKey,true);addPoints(re
 examSession.submitted=true;store.set('examSession',examSession);
 $('examRoom').style.display='none';
 const weak=Object.entries(byUnit).map(([u,v])=>[u,v[0],v[1]]).sort((a,b)=>(a[1]/a[2])-(b[1]/b[2])).slice(0,5);
-$('examResult').innerHTML='<div class="card"><h2>整卷模考結果・'+spec.label+'</h2>'+
+$('examResult').innerHTML='<div class="card"><h2>完整模擬考結果・'+spec.label+'</h2>'+
 '<div class="score-grid"><div><b>'+correct+'/'+total+'</b><span>答對題數</span></div>'+
 '<div><b>'+scaledRaw+'</b><span>換算原得總分 / '+spec.maxRaw+'</span></div>'+
 '<div><b>'+grade+'</b><span>估計級分</span></div>'+
