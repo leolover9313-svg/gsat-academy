@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // 上線檔案清單：執行期需要的才進包；內容原始檔 content-*.js 已整合進
 // index.html，不進包（保留在 repo 當內容來源）。
 const include = [
-  'index.html', 'vercel.json', 'manifest.webmanifest', 'sw.js',
+  'index.html', 'vercel.json', 'manifest.webmanifest', 'sw.js', 'icons/icon-192.png', 'icons/icon-512.png',
   'firebase.json', 'firestore.rules', '.gitignore', '.env.example',
   'api/ai-feedback.js',
   'data/past-exams/manifest.json', 'data/past-exams/schema.json',
@@ -22,7 +22,7 @@ const include = [
   'data/past-exams/sources.json',
   'tools/validate-past-exams.mjs', 'tools/scoring.mjs',
   'tools/scaffold-past-paper.mjs', 'tools/preflight.mjs',
-  'tools/package-release.mjs', 'tools/import-status.mjs',
+  'tools/package-release.mjs', 'tools/import-status.mjs', 'tools/layout-audit.mjs',
   'README.md', '上線準備清單.md', '上線打包與真題匯入流程.md', '歷屆匯入架構.md',
 ];
 const missing = include.filter(f => !existsSync(join(root, f)));

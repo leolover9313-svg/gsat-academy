@@ -1,0 +1,16 @@
+{
+  "paperId": "114-science",
+  "name": "114 自然",
+  "status": "planned",
+  "realQuestionsImported": 0,
+  "note": "工作檔：只登記流程，不含題目/答案/未核對網址。官方來源須至大考中心歷屆試題專區逐一核對後登記於 sources.json。",
+  "checklist": [
+    "登記官方試題/答案/評分原則連結",
+    "答案先行逐題登記",
+    "逐題轉錄題幹（圖表原創重繪+alt）",
+    "標單元/分科/配分",
+    "自寫解析（不抄補習班）",
+    "node tools/validate-past-exams.mjs",
+    "逐題複核答案後才標 ready"
+  ]
+}
